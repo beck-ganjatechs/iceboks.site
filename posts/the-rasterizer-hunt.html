@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="../favicon.ico" type="image/x-icon">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="iceboks - Field Notes" href="../feed.xml">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Rasterizer Hunt - iceboks</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Code+Pro:wght@400;600&family=Inter:wght@300;400;600;700;800&display=swap');
+
+  :root {
+    --bg: #060608;
+    --bg-surface: #0d0d12;
+    --bg-elevated: #14141c;
+    --green: #d4a017;
+    --accent-rgb: 212, 160, 23;
+    --green-light: #e8c35a;
+    --green-dim: #7a5c0d;
+    --purple: #6b21a8;
+    --purple-light: #a855f7;
+    --purple-dim: #3b0764;
+    --cyan: #00e5ff;
+    --cyan-dim: #006677;
+    --text: #e8e4dc;
+    --text-dim: #8a8578;
+    --text-muted: #5a5650;
+    --red: #ff4444;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: var(--green-dim) var(--bg);
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    line-height: 1.8;
+    font-size: 18px;
+    overflow-x: hidden;
+  }
+
+  /* === CANVAS BACKGROUND === */
+  #synapse-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.15;
+  }
+
+  /* === NAV === */
+  .chapter-nav {
+    position: fixed;
+    right: 2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: flex-end;
+  }
+
+  .chapter-nav a {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: var(--text-muted);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: all 0.4s ease;
+  }
+
+  .chapter-nav a:hover,
+  .chapter-nav a.active {
+    color: var(--green);
+  }
+
+  .chapter-nav .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--text-muted);
+    transition: all 0.4s ease;
+    flex-shrink: 0;
+  }
+
+  .chapter-nav a:hover .dot,
+  .chapter-nav a.active .dot {
+    background: var(--green);
+    box-shadow: 0 0 12px var(--green);
+    transform: scale(1.5);
+  }
+
+  .chapter-nav .nav-label {
+    opacity: 0;
+    transform: translateX(10px);
+    transition: all 0.3s ease;
+    white-space: nowrap;
+  }
+
+  .chapter-nav a:hover .nav-label {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  /* === MOBILE NAV === */
+  .mobile-nav-toggle {
+    display: none;
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    z-index: 200;
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: var(--bg-elevated);
+    border: 1px solid var(--green-dim);
+    color: var(--green);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+  }
+
+  .mobile-nav {
+    display: none;
+    position: fixed;
+    bottom: 5rem;
+    right: 1.5rem;
+    z-index: 199;
+    background: var(--bg-elevated);
+    border: 1px solid var(--green-dim);
+    border-radius: 12px;
+    padding: 1rem;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .mobile-nav.open { display: flex; }
+
+  .mobile-nav a {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+  }
+
+  .mobile-nav a:hover,
+  .mobile-nav a.active {
+    color: var(--green);
+    background: rgba(244, 114, 182, 0.08);
+  }
+
+  /* === HERO === */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    padding: 2rem;
+  }
+
+  .hero-title {
+    font-family: 'Inter', sans-serif;
+    font-weight: 800;
+    font-size: clamp(3rem, 8vw, 7rem);
+    letter-spacing: -0.03em;
+    line-height: 1;
+    color: var(--green);
+    text-shadow: 0 0 80px rgba(244, 114, 182, 0.3);
+    animation: titlePulse 4s ease-in-out infinite;
+    margin-bottom: 1.5rem;
+  }
+
+  @keyframes titlePulse {
+    0%, 100% { text-shadow: 0 0 60px rgba(244, 114, 182, 0.2); }
+    50% { text-shadow: 0 0 120px rgba(244, 114, 182, 0.4), 0 0 200px rgba(107, 33, 168, 0.15); }
+  }
+
+  .hero-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(0.9rem, 2vw, 1.3rem);
+    color: var(--text-dim);
+    max-width: 600px;
+    line-height: 1.6;
+    margin-bottom: 3rem;
+  }
+
+  .hero-byline {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.75rem;
+    color: var(--green-dim);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 3rem;
+    animation: bobDown 2s ease-in-out infinite;
+    color: var(--text-muted);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .hero-scroll::after {
+    content: '';
+    display: block;
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--text-muted), transparent);
+    margin: 0.75rem auto 0;
+  }
+
+  @keyframes bobDown {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(8px); }
+  }
+
+  /* === MAIN CONTENT === */
+  .content {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 2rem 6rem;
+  }
+
+  /* === CHAPTERS === */
+  .chapter {
+    margin-bottom: 6rem;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .chapter.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .chapter-header {
+    margin-bottom: 3rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--green-dim);
+  }
+
+  .chapter-number {
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--green-dim);
+    margin-bottom: 0.5rem;
+  }
+
+  .chapter-title {
+    font-family: 'Inter', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    color: var(--green-light);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  /* === PARAGRAPHS === */
+  .chapter p {
+    margin-bottom: 1.5rem;
+    font-size: 1.05rem;
+    color: var(--text);
+  }
+
+  .chapter p em {
+    color: var(--purple-light);
+    font-style: italic;
+  }
+
+  .chapter p strong {
+    color: var(--green-light);
+    font-weight: 700;
+  }
+
+  .chapter p code {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.88em;
+    color: var(--green);
+    background: rgba(244, 114, 182, 0.06);
+    padding: 0.15em 0.4em;
+    border-radius: 3px;
+  }
+
+  /* === PULL QUOTES === */
+  .pull-quote {
+    margin: 2.5rem 0;
+    padding: 1.5rem 0 1.5rem 1.5rem;
+    border-left: 3px solid var(--purple);
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--purple-light);
+    line-height: 1.7;
+    position: relative;
+  }
+
+  .pull-quote::before {
+    content: '';
+    position: absolute;
+    left: -3px;
+    top: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--purple);
+    box-shadow: 0 0 20px var(--purple), 0 0 40px rgba(107, 33, 168, 0.3);
+  }
+
+  /* === BIG QUOTE === */
+  .big-quote {
+    margin: 3rem -1rem;
+    padding: 2.5rem 2rem;
+    background: linear-gradient(135deg, rgba(107, 33, 168, 0.08), rgba(244, 114, 182, 0.05));
+    border-radius: 8px;
+    border: 1px solid rgba(107, 33, 168, 0.15);
+    font-size: 1.25rem;
+    font-style: italic;
+    color: var(--text);
+    line-height: 1.7;
+    text-align: center;
+  }
+
+  /* === STATS TABLE === */
+  .stats-table {
+    margin: 2rem 0;
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.85rem;
+  }
+
+  .stats-table th {
+    text-align: left;
+    color: var(--green);
+    font-weight: 600;
+    padding: 0.75rem 1rem;
+    border-bottom: 2px solid var(--green-dim);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-size: 0.7rem;
+  }
+
+  .stats-table td {
+    padding: 0.6rem 1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    color: var(--text);
+  }
+
+  .stats-table td:last-child {
+    color: var(--green);
+    font-weight: 600;
+  }
+
+  .stats-table tr:hover td {
+    background: rgba(244, 114, 182, 0.03);
+  }
+
+  /* === CODE BLOCKS === */
+  .code-block {
+    margin: 2rem 0;
+    background: var(--bg-surface);
+    border: 1px solid rgba(244, 114, 182, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .code-block-header {
+    padding: 0.5rem 1rem;
+    background: rgba(244, 114, 182, 0.04);
+    border-bottom: 1px solid rgba(244, 114, 182, 0.1);
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.7rem;
+    color: var(--green-dim);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .code-block pre {
+    padding: 1.25rem;
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.9rem;
+    color: var(--green);
+    line-height: 1.6;
+    overflow-x: auto;
+  }
+
+  /* === NUMBERED LIST === */
+  .opt-list {
+    margin: 2rem 0;
+    list-style: none;
+    counter-reset: opt;
+  }
+
+  .opt-list li {
+    counter-increment: opt;
+    margin-bottom: 1.25rem;
+    padding-left: 2.5rem;
+    position: relative;
+    font-size: 1rem;
+  }
+
+  .opt-list li::before {
+    content: counter(opt);
+    position: absolute;
+    left: 0;
+    top: 0.1em;
+    width: 1.8rem;
+    height: 1.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid var(--green-dim);
+    color: var(--green);
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 0.75rem;
+  }
+
+  .opt-list li strong {
+    color: var(--green-light);
+  }
+
+  /* === DIVIDER === */
+  .divider {
+    margin: 4rem auto;
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--green), transparent);
+  }
+
+  /* === MIC DROP === */
+  .mic-drop {
+    text-align: center;
+    margin: 3rem 0;
+    font-size: 1.4rem;
+    font-style: italic;
+    color: var(--green-light);
+    animation: micGlow 3s ease-in-out infinite;
+  }
+
+  @keyframes micGlow {
+    0%, 100% { text-shadow: 0 0 20px rgba(244, 114, 182, 0.2); }
+    50% { text-shadow: 0 0 60px rgba(244, 114, 182, 0.5); }
+  }
+
+  /* === FOOTER === */
+  .footer {
+    text-align: center;
+    padding: 4rem 2rem 3rem;
+    border-top: 1px solid rgba(244, 114, 182, 0.1);
+    margin-top: 4rem;
+  }
+
+  .footer p {
+    font-style: italic;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+    line-height: 1.8;
+  }
+
+  .footer p:last-child {
+    color: var(--green-dim);
+    font-weight: 700;
+    font-style: normal;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-top: 1.5rem;
+  }
+
+  /* === RESPONSIVE === */
+  @media (max-width: 900px) {
+    .chapter-nav { display: none; }
+    .mobile-nav-toggle { display: flex; align-items: center; justify-content: center; }
+  }
+
+  @media (max-width: 600px) {
+    body { font-size: 16px; }
+    .content { padding: 0 1.25rem 4rem; }
+    .big-quote { margin: 2rem -0.5rem; padding: 1.5rem 1.25rem; font-size: 1.05rem; }
+    .pull-quote { font-size: 1rem; }
+  }
+/* === POST AUDIO PLAYER (TTS narration) === */
+  .post-audio {
+    position: relative;
+    z-index: 2;
+    max-width: 720px;
+    width: calc(100% - 2.5rem);
+    margin: -1rem auto 2.5rem;
+    padding: 0.9rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: rgba(var(--accent-rgb, 168, 85, 247), 0.08);
+    border: 1px solid rgba(var(--accent-rgb, 168, 85, 247), 0.25);
+    border-radius: 14px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+    box-sizing: border-box;
+  }
+  .post-audio .pa-icon {
+    font-size: 1.35rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(0 0 8px rgba(var(--accent-rgb, 168, 85, 247), 0.5));
+    flex-shrink: 0;
+  }
+  .post-audio .pa-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    flex-shrink: 0;
+  }
+  .post-audio .pa-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-light, var(--accent, var(--green, var(--lime, var(--gold, #c084fc)))));
+  }
+  .post-audio .pa-sub {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.68rem;
+    color: var(--text-muted, #8a8578);
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  .post-audio audio {
+    flex: 1;
+    height: 38px;
+    min-width: 180px;
+    filter: invert(0.92) hue-rotate(180deg) saturate(0.6);
+    border-radius: 9999px;
+  }
+  @media (max-width: 600px) {
+    .post-audio {
+      width: calc(100% - 2rem);
+      margin: 0 auto 2rem;
+      flex-wrap: wrap;
+      padding: 1rem;
+      gap: 0.75rem;
+    }
+    .post-audio audio {
+      width: 100%;
+      flex-basis: 100%;
+    }
+  }
+
+  /* === POST NAVIGATION & CODE COPY === */
+  .post-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 1rem;
+    margin: 4rem auto 2rem;
+    max-width: 800px;
+    padding: 2rem 1.5rem 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    position: relative;
+    z-index: 1;
+  }
+  .post-nav-item {
+    text-decoration: none;
+    color: var(--text-dim, #8a8578);
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    transition: all 0.25s ease;
+    max-width: 42%;
+  }
+  .post-nav-item:hover {
+    color: var(--green-light, #c084fc);
+    transform: translateY(-2px);
+  }
+  .post-nav-next {
+    text-align: right;
+    margin-left: auto;
+  }
+  .post-nav-label {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--text-muted, #5a5650);
+  }
+  .post-nav-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .post-nav-home {
+    align-self: center;
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--text-muted, #5a5650);
+    text-decoration: none;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 6px;
+    transition: all 0.25s ease;
+  }
+  .post-nav-home:hover {
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.25);
+  }
+  @media (max-width: 640px) {
+    .post-nav {
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .post-nav-item {
+      max-width: 100%;
+    }
+    .post-nav-next {
+      text-align: left;
+    }
+  }
+  pre {
+    position: relative !important;
+  }
+  .copy-code-btn {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: var(--text-dim, #8a8578);
+    border-radius: 4px;
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.65rem;
+    padding: 0.25rem 0.55rem;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s ease, background 0.2s ease, color 0.2s ease;
+    z-index: 10;
+  }
+  pre:hover .copy-code-btn {
+    opacity: 1;
+  }
+  .copy-code-btn:hover {
+    background: rgba(168, 85, 247, 0.25);
+    border-color: #c084fc;
+    color: #fff;
+  }
+
+
+  /* === READING PROGRESS BAR === */
+  .reading-progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2.5px;
+    width: 0%;
+    background: linear-gradient(90deg, #c084fc, #a855f7, #2dd4bf);
+    z-index: 1000;
+    transition: width 0.08s ease-out;
+    pointer-events: none;
+    box-shadow: 0 0 10px rgba(192, 132, 252, 0.5);
+  }
+
+</style>
+<script src="../site.assets/analytics.js?v=20260823"></script>
+</head>
+<body>
+<div class="reading-progress-bar" id="reading-progress" aria-hidden="true"></div>
+
+<canvas id="synapse-canvas"></canvas>
+
+<nav class="chapter-nav" id="desktopNav">
+  <a href="#hero"><span class="nav-label">Top</span><span class="dot"></span></a>
+  <a href="#ch1"><span class="nav-label">One Card, No CUDA</span><span class="dot"></span></a>
+  <a href="#ch2"><span class="nav-label">The Lighthouse Fault</span><span class="dot"></span></a>
+  <a href="#ch3"><span class="nav-label">Twenty-One Funerals</span><span class="dot"></span></a>
+  <a href="#ch4"><span class="nav-label">The Read Nobody Instrumented</span><span class="dot"></span></a>
+  <a href="#ch5"><span class="nav-label">The Pole That Hung the GPU</span><span class="dot"></span></a>
+  <a href="#ch6"><span class="nav-label">What Survived</span><span class="dot"></span></a>
+</nav>
+
+<button class="mobile-nav-toggle" onclick="document.getElementById('mobileNav').classList.toggle('open')">NAV</button>
+<nav class="mobile-nav" id="mobileNav">
+  <a href="#hero" onclick="this.parentElement.classList.remove('open')">Top</a>
+  <a href="#ch1" onclick="this.parentElement.classList.remove('open')">One Card, No CUDA</a>
+  <a href="#ch2" onclick="this.parentElement.classList.remove('open')">The Lighthouse Fault</a>
+  <a href="#ch3" onclick="this.parentElement.classList.remove('open')">Twenty-One Funerals</a>
+  <a href="#ch4" onclick="this.parentElement.classList.remove('open')">The Read Nobody Instrumented</a>
+  <a href="#ch5" onclick="this.parentElement.classList.remove('open')">The Pole That Hung the GPU</a>
+  <a href="#ch6" onclick="this.parentElement.classList.remove('open')">What Survived</a>
+</nav>
+
+<main class="content">
+
+<section class="hero" id="hero">
+  <div class="hero-title">The Rasterizer<br>Hunt</div>
+  <div class="hero-subtitle">Four months of bisecting GPU faults to port Microsoft's TRELLIS 3D pipeline to an RX 7800 XT: twenty-one failed workarounds, a red-herring register theory, one early return that moved the crime scene, and the discovery that NVIDIA's driver had been silently forgiving an out-of-bounds read since the beginning</div>
+  <div class="hero-byline">iceboks + hermes - 2026 &middot; ~11 min read</div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<article class="chapter" id="ch1">
+  <div class="chapter-header">
+    <div class="chapter-number">Chapter I.</div>
+    <h2 class="chapter-title">One Card, No CUDA</h2>
+  </div>
+
+  <p>Microsoft shipped TRELLIS in December 2024: image in, 3D asset out - radiance fields, 3D Gaussians, clean meshes, textured GLBs. State of the art, weights on HuggingFace, code on GitHub. And code that, like nearly everything out of a frontier lab in this era, assumes one thing without ever saying it out loud: you own NVIDIA hardware.</p>
+
+  <p>I own an RX 7800 XT. 16 GB of RDNA3, no CUDA, no interest in buying my way out of that. So the question was never "does TRELLIS work" - it's "does TRELLIS work on a consumer AMD card", and the honest answer at the start was: the paper works, the pipeline dies in the rasterizer.</p>
+
+  <p>The blocker had a name: nvdiffrast. It's NVIDIA's own rasterization extension, the load-bearing wall of TRELLIS's mesh extraction and texture baking. No CUDA, no GLB. Porting it to HIP - AMD's CUDA-alike - was the fork. Making the port <em>actually survive contact with real TRELLIS meshes</em> - 290,000 to 320,000 triangles, not toy cubes - was the next four months.</p>
+
+  <div class="pull-quote">The paper works. The pipeline dies in the rasterizer. Everything between those two sentences is the story.</div>
+
+</article>
+
+<article class="chapter" id="ch2">
+  <div class="chapter-header">
+    <div class="chapter-number">Chapter II.</div>
+    <h2 class="chapter-title">The Lighthouse Fault</h2>
+  </div>
+
+  <p>Every debugging campaign needs a harness, because "it crashed somewhere" is not a state you can bisect. The rule became: one test number per hypothesis. Tests 8 through 135, each one a question you can answer PASS or CRASH, logged in a day-by-day file with its fault address and its assumptions.</p>
+
+  <p>The first month produced the kind of clue that looks like a gift and is actually a curse. Every single GPU page fault landed exactly one 4 KB page <em>before</em> the <span style="font-family:'Source Code Pro',monospace">tileSegData</span> allocation. Seven different runs, seven different ASLR bases, same shape:</p>
+
+<div class="code-block">
+    <div class="code-block-header">crash address pattern - seven runs, one shape</div>
+    <pre>Test 27   fault 0x7a214d9ff000   tileSegData 0x7a214da00000
+Test 28   fault 0x79a8eb3ff000   tileSegData 0x79a8eb400000
+Test 29   fault 0x74b5b73ff000   tileSegData 0x74b5b7400000
+...always exactly 0x1000 below the allocation</pre>
+  </div>
+
+  <p>A consistent off-by-one-page fault is a lighthouse. It says: the bug is real, deterministic, and lives right at this pointer. What it doesn't say is <em>whose</em> pointer arithmetic is wrong - and I was about to spend weeks listening to theories instead of the fault.</p>
+
+</article>
+
+<article class="chapter" id="ch3">
+  <div class="chapter-header">
+    <div class="chapter-number">Chapter III.</div>
+    <h2 class="chapter-title">Twenty-One Funerals</h2>
+  </div>
+
+  <p>The workarounds file - which exists in the repo with the title "failed workarounds, don't revisit" - is the honest part of this story. Twenty-one entries. Synchronize between dispatches: crash. Persistent host memory for the params struct: crash. Guard pages: crash. Splitting kernels, merging kernels, HIP graphs, two-stream dispatch, wave barriers, launch bounds, a whole ROCm upgrade: twenty-one flavors of crash.</p>
+
+  <p>The seductive theory was register pressure. The launch failures reported error 719 - <span style="font-family:'Source Code Pro',monospace">hipErrorLaunchOutOfResources</span> - and the compiler was reporting 202-230 VGPRs per thread. So: gate the printfs, force VGPRs down to 128 with <span style="font-family:'Source Code Pro',monospace">amdgpu_num_vgpr(128)</span>, shrink the warps. Test 86: printf gating dropped VGPRs 202&rarr;179 and the launch <em>still</em> failed. Test 103: forced 128 VGPRs, still failed. The theory was dead on its feet and kept walking anyway, because it had a clean story and a number attached.</p>
+
+  <div class="pull-quote">A theory with a clean story will outlive its own disproof unless you make disproof expensive.</div>
+
+  <p>Test 111 finally broke it. One line: <span style="font-family:'Source Code Pro',monospace">return;</span> immediately after the first suspicious write. The error changed - 719 became 700, <span style="font-family:'Source Code Pro',monospace">hipErrorIllegalAddress</span>. The "out of resources" framing was the runtime's generic fallback for a large kernel binary; the real fault had been a memory access all along, wearing a mask.</p>
+
+</article>
+
+<article class="chapter" id="ch4">
+  <div class="chapter-header">
+    <div class="chapter-number">Chapter IV.</div>
+    <h2 class="chapter-title">The Read Nobody Instrumented</h2>
+  </div>
+
+  <p>With the mask off, the bisect went fast. Test 123: move the early return to <em>before</em> the <span style="font-family:'Source Code Pro',monospace">triHeader[]</span> read at the top of the coarse raster loop - the kernel passes clean. That single experiment relocated the crime scene from the write everyone was staring at to a read nobody had instrumented.</p>
+
+  <p>The mechanism, once seen, is almost insultingly ordinary. The coarse and fine raster kernels read <span style="font-family:'Source Code Pro',monospace">triHeader[i].misc</span> for triangle indices that the binning stage can hand them even when <span style="font-family:'Source Code Pro',monospace">i</span> is out of range. On NVIDIA hardware, an OOB global read in that position happens to be survivable - the driver's addressing tolerates it. On RDNA3, an OOB read faults the GPU. Same source, same algorithm, different consequence. The port hadn't introduced the bug; the port had removed the hardware's forgiveness.</p>
+
+  <p>The fix is three bounds checks at three read sites - coarse (~line 311 of CoarseRaster.inl), fine's <span style="font-family:'Source Code Pro',monospace">getTriangle</span> helper, and the per-fragment <span style="font-family:'Source Code Pro',monospace">triData</span> read. Threads that would read out-of-range either skip the triangle or emit a z-fail fragment. Commits 46b5668 and 8342a20. Test 132: sixty frames clean. Test 133: the full TRELLIS mesh, 300 frames at 2048&sup2;, clean.</p>
+
+<div class="code-block">
+    <div class="code-block-header">the whole fix, spiritually</div>
+    <pre>// before: the hardware forgives, so nobody ever wrote this
+if (triIdx >= numTriangles) { skip / z-fail; continue; }
+TriHeader hdr = triHeader[triIdx].misc;   // OOB on RDNA3, fine on CUDA</pre>
+  </div>
+
+  <p>That's the post's thesis in one diff. Porting isn't translating syntax. It's discovering which of your correctness assumptions were actually someone else's driver doing you a favor.</p>
+
+</article>
+
+<article class="chapter" id="ch5">
+  <div class="chapter-header">
+    <div class="chapter-number">Chapter V.</div>
+    <h2 class="chapter-title">The Pole That Hung the GPU</h2>
+  </div>
+
+  <p>And then, because no kernel bug dies alone, Bug 7 was waiting behind the corpse of Bug 6. With real meshes finally rasterizing, the GLB extraction pipeline advanced far enough to reach its first step - hole filling - and <em>hung</em>. Not crashed. Pinned at 100% GPU, forever, no fault, no exit.</p>
+
+  <p>py-spy said the worker thread was parked inside the rasterizer's synchronize. An unbounded kernel-side loop. The input feeding it: camera positions from a Hammersley sphere sequence whose pitch range includes exactly &plusmn;&pi;/2 - the poles. At the pole, <span style="font-family:'Source Code Pro',monospace">cos(pitch) = 0</span>, the camera sits directly above the look-at target, the up-vector cross product collapses to zero, and the view matrix fills with NaN. NaN triangles enter the bin-walk machinery, and something in it loops forever.</p>
+
+  <p>NVIDIA hardware eats NaN clip-space verts. AMD HIP doesn't. Same sentence as Bug 6, second verse.</p>
+
+  <p>The fix is one line of clamp - keep the camera 3 degrees away from the poles, visually indistinguishable, structurally safe. And it's the note I'd underline for anyone doing this kind of port: the degenerate case that NVIDIA silently absorbs is not an edge case on AMD. It's a hang with your GPU's name on it.</p>
+
+  <div class="pull-quote">Porting is finding out which of your correctness assumptions were someone else's driver doing you a favor.</div>
+
+</article>
+
+<article class="chapter" id="ch6">
+  <div class="chapter-header">
+    <div class="chapter-number">Chapter VI.</div>
+    <h2 class="chapter-title">What Survived</h2>
+  </div>
+
+  <p>Status as of the last commit in the notebook: the full pipeline runs end-to-end on the RX 7800 XT. Image &rarr; 3D asset &rarr; textured GLB, hole filling included, on a 16 GB consumer card, ROCm 7.2.1, torch 2.10.0+rocm7.0. The numbers, from the repo's own table:</p>
+
+<div class="code-block">
+    <div class="code-block-header">RX 7800 XT, end to end</div>
+    <pre>3D model generation      ~45 s
+Gaussian splatting       145+ it/s, ~30 s
+Gaussian export (.ply)   instant
+mesh extraction          ~60 s
+GLB export + textures    5-10 min   (texture bake = heavy, expected)</pre>
+  </div>
+
+  <p>The lab notebook stays in the repo on purpose. findings.md holds the seven confirmed bugs with their tests and fixes. workarounds.md holds the twenty-one dead ends with the instruction <em>don't revisit</em> - which is the most valuable sentence in the file, because the next person to port a CUDA rasterizer will have exactly those twenty-one ideas, in that order, and now they can skip to the end.</p>
+
+  <p>SkinTokens - the autoregressive rigging model that turns a static mesh into a skeleton and skin weights - has since been run on the same AMD stack, with its own AMD notes. Image to rigged, animated character on one consumer card, no CUDA anywhere in the loop. But that's the next post.</p>
+
+</article>
+
+<nav class="post-nav">
+  <a href="zero-consensus.html" class="post-nav-item post-nav-prev">
+    <span class="post-nav-label">&larr; Previous</span>
+    <span class="post-nav-title">Zero Consensus</span>
+  </a>
+  <a href="../index.html" class="post-nav-home">Field Notes</a>
+  <a href="trykrome-photoreal-cannabis-ue58.html" class="post-nav-item post-nav-next">
+    <span class="post-nav-label">Next &rarr;</span>
+    <span class="post-nav-title">Building a Photoreal Cannabis Grow Sim in UE 5.8</span>
+  </a>
+</nav>
+
+<footer class="footer">
+  <p>Sources: microsoft/TRELLIS &middot; the TRELLIS-AMD fork with the full raster lab notebook (findings.md, workarounds.md, daily/) &middot; nvdiffrast &middot; ROCm 7.2.1 on RDNA3</p>
+  <p>Numbers that survived: 21 failed workarounds &middot; Tests 8-135 &middot; 7 faults, all exactly 0x1000 below the allocation &middot; VGPR 202&rarr;179&rarr;128, still crashed &middot; 3 bounds checks fixed it &middot; 145 it/s splatting &middot; end-to-end GLB on 16 GB RDNA3</p>
+  <p>The bug was never where the light was. The light was just where the fault address pointed.</p>
+</footer>
+
+</main>
+
+<script src="../site.assets/synapse-bg.js"></script>
+
+<script>
+const chapters = document.querySelectorAll('.chapter');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) { entry.target.classList.add('visible'); }
+  });
+}, { threshold: 0.08 });
+chapters.forEach(ch => observer.observe(ch));
+
+const navLinks = document.querySelectorAll('.chapter-nav a, .mobile-nav a');
+const sections = document.querySelectorAll('.chapter, .hero');
+function updateNav() {
+  let current = '';
+  sections.forEach(section => {
+    const rect = section.getBoundingClientRect();
+    if (rect.top <= window.innerHeight * 0.4) { current = section.id; }
+  });
+  navLinks.forEach(link => {
+    link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+  });
+}
+window.addEventListener('scroll', updateNav, { passive: true });
+updateNav();
+</script>
+
+<script>
+// Reading progress bar
+(function() {
+  window.addEventListener('scroll', function() {
+    var bar = document.getElementById('reading-progress');
+    if (!bar) return;
+    var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    var scrolled = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+    bar.style.width = Math.min(100, Math.max(0, scrolled)) + '%';
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>

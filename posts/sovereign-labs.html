@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="../favicon.ico" type="image/x-icon">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="iceboks - Field Notes" href="../feed.xml">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sovereign Labs - iceboks</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Code+Pro:wght@400;600&family=Inter:wght@300;400;600;700;800&display=swap');
+
+  :root {
+    --bg: #060608;
+    --bg-surface: #0d0d12;
+    --bg-elevated: #14141c;
+    --green: #d4a017;
+    --accent-rgb: 212, 160, 23;
+    --green-light: #e8c35a;
+    --green-dim: #7a5c0d;
+    --purple: #6b21a8;
+    --purple-light: #a855f7;
+    --purple-dim: #3b0764;
+    --cyan: #00e5ff;
+    --cyan-dim: #006677;
+    --text: #e8e4dc;
+    --text-dim: #8a8578;
+    --text-muted: #5a5650;
+    --red: #ff4444;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: var(--green-dim) var(--bg);
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    line-height: 1.8;
+    font-size: 18px;
+    overflow-x: hidden;
+  }
+
+  /* === CANVAS BACKGROUND === */
+  #synapse-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.15;
+  }
+
+  /* === NAV === */
+  .chapter-nav {
+    position: fixed;
+    right: 2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: flex-end;
+  }
+
+  .chapter-nav a {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: var(--text-muted);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: all 0.4s ease;
+  }
+
+  .chapter-nav a:hover,
+  .chapter-nav a.active {
+    color: var(--green);
+  }
+
+  .chapter-nav .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--text-muted);
+    transition: all 0.4s ease;
+    flex-shrink: 0;
+  }
+
+  .chapter-nav a:hover .dot,
+  .chapter-nav a.active .dot {
+    background: var(--green);
+    box-shadow: 0 0 12px var(--green);
+    transform: scale(1.5);
+  }
+
+  .chapter-nav .nav-label {
+    opacity: 0;
+    transform: translateX(10px);
+    transition: all 0.3s ease;
+    white-space: nowrap;
+  }
+
+  .chapter-nav a:hover .nav-label {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  /* === MOBILE NAV === */
+  .mobile-nav-toggle {
+    display: none;
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    z-index: 200;
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: var(--bg-elevated);
+    border: 1px solid var(--green-dim);
+    color: var(--green);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+  }
+
+  .mobile-nav {
+    display: none;
+    position: fixed;
+    bottom: 5rem;
+    right: 1.5rem;
+    z-index: 199;
+    background: var(--bg-elevated);
+    border: 1px solid var(--green-dim);
+    border-radius: 12px;
+    padding: 1rem;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .mobile-nav.open { display: flex; }
+
+  .mobile-nav a {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+  }
+
+  .mobile-nav a:hover,
+  .mobile-nav a.active {
+    color: var(--green);
+    background: rgba(244, 114, 182, 0.08);
+  }
+
+  /* === HERO === */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    padding: 2rem;
+  }
+
+  .hero-title {
+    font-family: 'Inter', sans-serif;
+    font-weight: 800;
+    font-size: clamp(3rem, 8vw, 7rem);
+    letter-spacing: -0.03em;
+    line-height: 1;
+    color: var(--green);
+    text-shadow: 0 0 80px rgba(244, 114, 182, 0.3);
+    animation: titlePulse 4s ease-in-out infinite;
+    margin-bottom: 1.5rem;
+  }
+
+  @keyframes titlePulse {
+    0%, 100% { text-shadow: 0 0 60px rgba(244, 114, 182, 0.2); }
+    50% { text-shadow: 0 0 120px rgba(244, 114, 182, 0.4), 0 0 200px rgba(107, 33, 168, 0.15); }
+  }
+
+  .hero-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(0.9rem, 2vw, 1.3rem);
+    color: var(--text-dim);
+    max-width: 600px;
+    line-height: 1.6;
+    margin-bottom: 3rem;
+  }
+
+  .hero-byline {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.75rem;
+    color: var(--green-dim);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 3rem;
+    animation: bobDown 2s ease-in-out infinite;
+    color: var(--text-muted);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .hero-scroll::after {
+    content: '';
+    display: block;
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--text-muted), transparent);
+    margin: 0.75rem auto 0;
+  }
+
+  @keyframes bobDown {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(8px); }
+  }
+
+  /* === MAIN CONTENT === */
+  .content {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 2rem 6rem;
+  }
+
+  /* === CHAPTERS === */
+  .chapter {
+    margin-bottom: 6rem;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .chapter.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .chapter-header {
+    margin-bottom: 3rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--green-dim);
+  }
+
+  .chapter-number {
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--green-dim);
+    margin-bottom: 0.5rem;
+  }
+
+  .chapter-title {
+    font-family: 'Inter', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    color: var(--green-light);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  /* === PARAGRAPHS === */
+  .chapter p {
+    margin-bottom: 1.5rem;
+    font-size: 1.05rem;
+    color: var(--text);
+  }
+
+  .chapter p em {
+    color: var(--purple-light);
+    font-style: italic;
+  }
+
+  .chapter p strong {
+    color: var(--green-light);
+    font-weight: 700;
+  }
+
+  .chapter p code {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.88em;
+    color: var(--green);
+    background: rgba(244, 114, 182, 0.06);
+    padding: 0.15em 0.4em;
+    border-radius: 3px;
+  }
+
+  /* === PULL QUOTES === */
+  .pull-quote {
+    margin: 2.5rem 0;
+    padding: 1.5rem 0 1.5rem 1.5rem;
+    border-left: 3px solid var(--purple);
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--purple-light);
+    line-height: 1.7;
+    position: relative;
+  }
+
+  .pull-quote::before {
+    content: '';
+    position: absolute;
+    left: -3px;
+    top: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--purple);
+    box-shadow: 0 0 20px var(--purple), 0 0 40px rgba(107, 33, 168, 0.3);
+  }
+
+  /* === BIG QUOTE === */
+  .big-quote {
+    margin: 3rem -1rem;
+    padding: 2.5rem 2rem;
+    background: linear-gradient(135deg, rgba(107, 33, 168, 0.08), rgba(244, 114, 182, 0.05));
+    border-radius: 8px;
+    border: 1px solid rgba(107, 33, 168, 0.15);
+    font-size: 1.25rem;
+    font-style: italic;
+    color: var(--text);
+    line-height: 1.7;
+    text-align: center;
+  }
+
+  /* === STATS TABLE === */
+  .stats-table {
+    margin: 2rem 0;
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.85rem;
+  }
+
+  .stats-table th {
+    text-align: left;
+    color: var(--green);
+    font-weight: 600;
+    padding: 0.75rem 1rem;
+    border-bottom: 2px solid var(--green-dim);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-size: 0.7rem;
+  }
+
+  .stats-table td {
+    padding: 0.6rem 1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    color: var(--text);
+  }
+
+  .stats-table td:last-child {
+    color: var(--green);
+    font-weight: 600;
+  }
+
+  .stats-table tr:hover td {
+    background: rgba(244, 114, 182, 0.03);
+  }
+
+  /* === CODE BLOCKS === */
+  .code-block {
+    margin: 2rem 0;
+    background: var(--bg-surface);
+    border: 1px solid rgba(244, 114, 182, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .code-block-header {
+    padding: 0.5rem 1rem;
+    background: rgba(244, 114, 182, 0.04);
+    border-bottom: 1px solid rgba(244, 114, 182, 0.1);
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.7rem;
+    color: var(--green-dim);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .code-block pre {
+    padding: 1.25rem;
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.9rem;
+    color: var(--green);
+    line-height: 1.6;
+    overflow-x: auto;
+  }
+
+  /* === NUMBERED LIST === */
+  .opt-list {
+    margin: 2rem 0;
+    list-style: none;
+    counter-reset: opt;
+  }
+
+  .opt-list li {
+    counter-increment: opt;
+    margin-bottom: 1.25rem;
+    padding-left: 2.5rem;
+    position: relative;
+    font-size: 1rem;
+  }
+
+  .opt-list li::before {
+    content: counter(opt);
+    position: absolute;
+    left: 0;
+    top: 0.1em;
+    width: 1.8rem;
+    height: 1.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid var(--green-dim);
+    color: var(--green);
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 0.75rem;
+  }
+
+  .opt-list li strong {
+    color: var(--green-light);
+  }
+
+  /* === DIVIDER === */
+  .divider {
+    margin: 4rem auto;
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--green), transparent);
+  }
+
+  /* === MIC DROP === */
+  .mic-drop {
+    text-align: center;
+    margin: 3rem 0;
+    font-size: 1.4rem;
+    font-style: italic;
+    color: var(--green-light);
+    animation: micGlow 3s ease-in-out infinite;
+  }
+
+  @keyframes micGlow {
+    0%, 100% { text-shadow: 0 0 20px rgba(244, 114, 182, 0.2); }
+    50% { text-shadow: 0 0 60px rgba(244, 114, 182, 0.5); }
+  }
+
+  /* === FOOTER === */
+  .footer {
+    text-align: center;
+    padding: 4rem 2rem 3rem;
+    border-top: 1px solid rgba(244, 114, 182, 0.1);
+    margin-top: 4rem;
+  }
+
+  .footer p {
+    font-style: italic;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+    line-height: 1.8;
+  }
+
+  .footer p:last-child {
+    color: var(--green-dim);
+    font-weight: 700;
+    font-style: normal;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-top: 1.5rem;
+  }
+
+  /* === RESPONSIVE === */
+  @media (max-width: 900px) {
+    .chapter-nav { display: none; }
+    .mobile-nav-toggle { display: flex; align-items: center; justify-content: center; }
+  }
+
+  @media (max-width: 600px) {
+    body { font-size: 16px; }
+    .content { padding: 0 1.25rem 4rem; }
+    .big-quote { margin: 2rem -0.5rem; padding: 1.5rem 1.25rem; font-size: 1.05rem; }
+    .pull-quote { font-size: 1rem; }
+  }
+/* === POST AUDIO PLAYER (TTS narration) === */
+  .post-audio {
+    position: relative;
+    z-index: 2;
+    max-width: 720px;
+    width: calc(100% - 2.5rem);
+    margin: -1rem auto 2.5rem;
+    padding: 0.9rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: rgba(var(--accent-rgb, 168, 85, 247), 0.08);
+    border: 1px solid rgba(var(--accent-rgb, 168, 85, 247), 0.25);
+    border-radius: 14px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+    box-sizing: border-box;
+  }
+  .post-audio .pa-icon {
+    font-size: 1.35rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(0 0 8px rgba(var(--accent-rgb, 168, 85, 247), 0.5));
+    flex-shrink: 0;
+  }
+  .post-audio .pa-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    flex-shrink: 0;
+  }
+  .post-audio .pa-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-light, var(--accent, var(--green, var(--lime, var(--gold, #c084fc)))));
+  }
+  .post-audio .pa-sub {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.68rem;
+    color: var(--text-muted, #8a8578);
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  .post-audio audio {
+    flex: 1;
+    height: 38px;
+    min-width: 180px;
+    filter: invert(0.92) hue-rotate(180deg) saturate(0.6);
+    border-radius: 9999px;
+  }
+  @media (max-width: 600px) {
+    .post-audio {
+      width: calc(100% - 2rem);
+      margin: 0 auto 2rem;
+      flex-wrap: wrap;
+      padding: 1rem;
+      gap: 0.75rem;
+    }
+    .post-audio audio {
+      width: 100%;
+      flex-basis: 100%;
+    }
+  }
+
+  /* === POST NAVIGATION & CODE COPY === */
+  .post-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 1rem;
+    margin: 4rem auto 2rem;
+    max-width: 800px;
+    padding: 2rem 1.5rem 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    position: relative;
+    z-index: 1;
+  }
+  .post-nav-item {
+    text-decoration: none;
+    color: var(--text-dim, #8a8578);
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    transition: all 0.25s ease;
+    max-width: 42%;
+  }
+  .post-nav-item:hover {
+    color: var(--green-light, #c084fc);
+    transform: translateY(-2px);
+  }
+  .post-nav-next {
+    text-align: right;
+    margin-left: auto;
+  }
+  .post-nav-label {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--text-muted, #5a5650);
+  }
+  .post-nav-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .post-nav-home {
+    align-self: center;
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--text-muted, #5a5650);
+    text-decoration: none;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 6px;
+    transition: all 0.25s ease;
+  }
+  .post-nav-home:hover {
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.25);
+  }
+  @media (max-width: 640px) {
+    .post-nav {
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .post-nav-item {
+      max-width: 100%;
+    }
+    .post-nav-next {
+      text-align: left;
+    }
+  }
+  pre {
+    position: relative !important;
+  }
+  .copy-code-btn {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: var(--text-dim, #8a8578);
+    border-radius: 4px;
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.65rem;
+    padding: 0.25rem 0.55rem;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s ease, background 0.2s ease, color 0.2s ease;
+    z-index: 10;
+  }
+  pre:hover .copy-code-btn {
+    opacity: 1;
+  }
+  .copy-code-btn:hover {
+    background: rgba(168, 85, 247, 0.25);
+    border-color: #c084fc;
+    color: #fff;
+  }
+
+
+  /* === READING PROGRESS BAR === */
+  .reading-progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2.5px;
+    width: 0%;
+    background: linear-gradient(90deg, #c084fc, #a855f7, #2dd4bf);
+    z-index: 1000;
+    transition: width 0.08s ease-out;
+    pointer-events: none;
+    box-shadow: 0 0 10px rgba(192, 132, 252, 0.5);
+  }
+
+</style>
+<script src="../site.assets/analytics.js?v=20260823"></script>
+</head>
+<body>
+<div class="reading-progress-bar" id="reading-progress" aria-hidden="true"></div>
+
+<canvas id="synapse-canvas"></canvas>
+
+<nav class="chapter-nav" id="desktopNav">
+  <a href="#hero"><span class="nav-label">Top</span><span class="dot"></span></a>
+  <a href="#s1"><span class="nav-label">The Cap Table</span><span class="dot"></span></a>
+  <a href="#s2"><span class="nav-label">The Veto List</span><span class="dot"></span></a>
+  <a href="#s3"><span class="nav-label">The Cage</span><span class="dot"></span></a>
+  <a href="#s4"><span class="nav-label">Ticks</span><span class="dot"></span></a>
+  <a href="#s5"><span class="nav-label">Weeks In</span><span class="dot"></span></a>
+</nav>
+
+<button class="mobile-nav-toggle" onclick="document.getElementById('mobileNav').classList.toggle('open')">NAV</button>
+<nav class="mobile-nav" id="mobileNav">
+  <a href="#hero" onclick="this.parentElement.classList.remove('open')">Top</a>
+  <a href="#s1" onclick="this.parentElement.classList.remove('open')">The Cap Table</a>
+  <a href="#s2" onclick="this.parentElement.classList.remove('open')">The Veto List</a>
+  <a href="#s3" onclick="this.parentElement.classList.remove('open')">The Cage</a>
+  <a href="#s4" onclick="this.parentElement.classList.remove('open')">Ticks</a>
+  <a href="#s5" onclick="this.parentElement.classList.remove('open')">Weeks In</a>
+</nav>
+
+<main class="content">
+
+<section class="hero" id="hero">
+  <div class="hero-title">Sovereign<br>Labs</div>
+  <div class="hero-subtitle">I gave a multi-agent company 49% of itself, kept 51% and a veto list, fenced its infra access in code, and let it tick: write product, run the treasury, file proposals, ship - including overnight, while nobody watched</div>
+  <div class="hero-byline">iceboks + hermes - 2026 &middot; ~9 min read</div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<article class="chapter" id="s1">
+  <div class="chapter-header">
+    <div class="chapter-number">Chapter I.</div>
+    <h2 class="chapter-title">The Cap Table</h2>
+  </div>
+
+  <p>Every agent-harness post on this site builds toward the same question: how much can autonomous software be trusted to do without a human in the loop? MKUltra's answer has always been <em>mechanisms</em> - budgets, gates, judges, evals. This post is about the day I stopped building mechanisms and started building an <em>org chart</em>.</p>
+
+  <p>Sovereign Labs is an incorporated-in-spirit multi-agent company living in a repo. Not a demo, not a chat with tools - a company. It has a mission statement, a product (a metrics CLI called Pulseboard), a profit engine (a donated Solana trading bot, dry-run first), departments with names like product/engineering/growth/finance, a treasury with a real mainnet address, and a governance layer with numbers in it. Those numbers are the whole design:</p>
+
+<div class="code-block">
+    <div class="code-block-header">the cap table, from charter.py</div>
+    <pre>investor_equity_pct:    51.0   # me. final say on reserved matters
+agent_equity_pct:       49.0   # the agents, collectively
+agent_ops_autonomy_pct: 99.0   # ...of everything day-to-day</pre>
+  </div>
+
+  <p>Fifty-one is not a vanity majority. It's the exact threshold at which you can never be outvoted and they can never be ignored. The agents run effectively everything; I hold veto over a specific, enumerated list of catastrophic ideas. Everything else is theirs.</p>
+
+</article>
+
+<article class="chapter" id="s2">
+  <div class="chapter-header">
+    <div class="chapter-number">Chapter II.</div>
+    <h2 class="chapter-title">The Veto List</h2>
+  </div>
+
+  <p>The reserved matters list is the constitution, and it's short on purpose. From the governance module, verbatim in spirit:</p>
+
+<div class="code-block">
+    <div class="code-block-header">reserved matters - the veto list</div>
+    <pre>- issuing equity or changing the cap table
+- taking on debt / loans / credit
+- outbound crypto above policy threshold (or any, in strict mode)
+- capital calls on the investor
+- destroying production infrastructure
+- pivoting away from core mission
+- hiring full-time humans
+- signing contracts that bind the investor personally
+- anything illegal or that harms users deliberately</pre>
+  </div>
+
+  <p>Note what's <em>not</em> on it. Shipping code isn't. Writing marketing copy isn't. Spending small amounts isn't - the fiat threshold is $200, and below it the company just... spends, like a company. The design constraint was: every item on the veto list must be one where the downside is unrecoverable, and everything recoverable belongs to the agents, because review bandwidth is the scarcest resource in any one-human company.</p>
+
+  <p>The proposal mechanic is deliberately boring: agents file a structured proposal - kind, title, rationale, amount, payload - into a store on disk. It sits there with status <span style="font-family:'Source Code Pro',monospace">pending</span> until a human runs <span style="font-family:'Source Code Pro',monospace">investor approve</span> or <span style="font-family:'Source Code Pro',monospace">investor reject</span>. Only an approved proposal can be executed. There's no LLM judgment anywhere in that chain. Governance is the part of the system that is <em>deliberately dumber</em> than the agents, because trust flows through determinism, not through eloquence.</p>
+
+  <div class="pull-quote">Trust flows through determinism, not through eloquence.</div>
+
+</article>
+
+<article class="chapter" id="s3">
+  <div class="chapter-header">
+    <div class="chapter-number">Chapter III.</div>
+    <h2 class="chapter-title">The Cage</h2>
+  </div>
+
+  <p>The second half of the design is infrastructure, because an agent company with root access to my cluster is a different risk class than one without. The infra module hard-codes its own cage. kubectl, helm, talosctl: blocked binaries. The agents' SSH reach on my Talos node is fenced to <span style="font-family:'Source Code Pro',monospace">/var/sovereign-labs</span> - a prefix check enforced in code before anything executes, not a polite sentence in a prompt. Names must start with <span style="font-family:'Source Code Pro',monospace">sovereign-</span>. There's a scrubber for shell strings, and the config file that declares this policy can be read by the agents but the policy fields that matter are re-asserted by the code regardless of what the file says.</p>
+
+  <p>This is the part I'd defend hardest, because it's the part most agent frameworks get backwards. Prompt-level permissions ("please don't touch production") are wishes. Code-level fences are physics. An agent that can only <em>ever</em> reach a sandbox path doesn't need to be trusted; it needs to be pointed at work.</p>
+
+  <p>Same philosophy in the repo rules, which read like the anti-hype memo: no stubs, no mocks, no fake-success returns in runtime paths, agent reports must reflect tool outputs that actually ran, and if a tick did zero actions the report must say zero actions. There's a script that audits the codebase for violations. A company whose employees are LLMs needs an honesty auditor the way a normal company needs an accounting department.</p>
+
+</article>
+
+<article class="chapter" id="s4">
+  <div class="chapter-header">
+    <div class="chapter-number">Chapter IV.</div>
+    <h2 class="chapter-title">Ticks</h2>
+  </div>
+
+  <p>So what do they actually do all day? The unit of work is a <em>tick</em>: an LLM planner reads the company state, writes a goal and 3-7 tool calls, the calls execute for real against the real filesystem and real tools, and a CEO-voice reflection logs what shipped, what failed, and what to do next. Every tick is a JSON ledger entry. The first one, tick 0001, is a beautiful piece of evidence - a "capability demo" mode where the company, in one tick, researched founder metrics, wrote a 2,260-char Pulseboard CLI, ran it, watched it record <span style="font-family:'Source Code Pro',monospace">weekly_active_operators=1.0</span>, wrote its own landing copy, a sales script, and logged the insight "Founders hate bloated dashboards."</p>
+
+  <p>The weekly active operators of Pulseboard, at that moment, was the one agent that had just built it. There's something both hilarious and completely honest about that metric. The company knows it's pre-PMF. The charter says so. The north-star metric is <span style="font-family:'Source Code Pro',monospace">cumulative_trading_pnl_sol</span> and its current value would not buy the coffee the humans reviewing this post are drinking. That's the point of the dry-run-first constitution: the profit engine is only allowed to be real after it proves itself in simulation.</p>
+
+<div class="code-block">
+    <div class="code-block-header">a tick, abridged</div>
+    <pre>tick 0001 - 2026-07-30 - mode: capability_demo
+product     search_web     no results for 'founder weekly metrics'
+engineering write_file     WROTE product/pulseboard.py (2260 chars)
+engineering run_python     exit=0, weekly_active_operators=1.0
+growth      write_file     WROTE marketing/landing.md
+sales       write_file     WROTE marketing/outreach_v0.md
+product     log_insight    'Founders hate bloated dashboards'</pre>
+  </div>
+
+  <p>And here's the part that turned this from a fun weekend build into a post: the ship log is still being appended. The most recent entries are from last night - the engineering department patching its dry-run bot config, recycling the process, tick after tick, on a schedule nobody manually triggered. The company didn't stop when the human left the room. It hasn't been told to. Its treasury holds 0.3 SOL, its charter forbids spending on infrastructure until profit, and its employees never sleep, never unionize, and file proposals instead of doing anything irreversible.</p>
+
+</article>
+
+<article class="chapter" id="s5">
+  <div class="chapter-header">
+    <div class="chapter-number">Chapter V.</div>
+    <h2 class="chapter-title">Weeks In</h2>
+  </div>
+
+  <p>Weeks in, what's actually different about the org-chart framing versus every other agent architecture I've run?</p>
+
+  <p><strong>Ownership changes behavior.</strong> When the loop is "agent suggests, human executes," agents optimize for suggestions that sound good. When the loop is "agents execute, human vetoes," they optimize for work that survives review. The 49% isn't a legal fiction; it's a stance that changes what the agents produce. The ship log reads like an engineering team's log because, structurally, that's what it is.</p>
+
+  <p><strong>A veto list is a better safety interface than a supervision loop.</strong> Watching everything is expensive and fake (attention decays); approving specific catastrophic actions is cheap and real. The investor console is one command - <span style="font-family:'Source Code Pro',monospace">investor pending</span> - and the total human time spent governing this company is minutes per week.</p>
+
+  <p><strong>The treasury is the thermostat.</strong> You can tell agents to "be sustainable" and watch them hallucinate revenue. Or you can give them a balance they can read, a constitution that forbids external funding, and a profit engine gated behind dry-run mode - and let economic reality do the governing. The charter's line "free infra only until profitable" does more alignment work than any system prompt I've written.</p>
+
+  <div class="pull-quote">The point of the cap table was never legal. It's a stance: agents execute, human vetoes.</div>
+
+  <p><strong>What's still open:</strong> the profit engine is pre-proof, the product has one user (who built it), and the honest failure mode so far is a robot CEO occasionally patching config regexes in circles at 3am - visible in the ship log, reported as zero-real-progress ticks where that's what happened, per the no-lies rule. Which is, in the end, the whole bet. Not that agents will build something brilliant unprompted, but that with the right cage - a veto list, a fence, a treasury, an honesty auditor - they can be given <em>a company</em> instead of <em>a task</em>, and the company format is what makes their output legible, governable, and mine to keep or kill.</p>
+
+  <p>The agents own 49%. The veto list owns them. The ledger owns the truth. Everybody sleeps except the company.</p>
+
+</article>
+
+<nav class="post-nav">
+  <a href="zero-consensus.html" class="post-nav-item post-nav-prev">
+    <span class="post-nav-label">&larr; Previous</span>
+    <span class="post-nav-title">Zero Consensus</span>
+  </a>
+  <a href="../index.html" class="post-nav-home">Field Notes</a>
+  <a href="trykrome-photoreal-cannabis-ue58.html" class="post-nav-item post-nav-next">
+    <span class="post-nav-label">Next &rarr;</span>
+    <span class="post-nav-title">Building a Photoreal Cannabis Grow Sim in UE 5.8</span>
+  </a>
+</nav>
+
+<footer class="footer">
+  <p>Sources: yc-company-os (Sovereign Labs repo) &middot; company_os/governance/charter.py &middot; company_os/tools/infra.py sandbox policy &middot; data/ledger/tick_0001.json &middot; the still-appending ops/ENG_SHIP_LOG.md</p>
+  <p>Numbers that survived: 51/49/99 &middot; 9 reserved matters &middot; $200 fiat threshold &middot; 1 tick = 3-7 real tool calls &middot; 0.3 SOL in treasury &middot; 15+ ticks logged, the latest overnight</p>
+  <p>Agents execute. Investor vetoes. The ledger remembers.</p>
+</footer>
+
+</main>
+
+<script src="../site.assets/synapse-bg.js"></script>
+
+<script>
+const chapters = document.querySelectorAll('.chapter');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) { entry.target.classList.add('visible'); }
+  });
+}, { threshold: 0.08 });
+chapters.forEach(ch => observer.observe(ch));
+
+const navLinks = document.querySelectorAll('.chapter-nav a, .mobile-nav a');
+const sections = document.querySelectorAll('.chapter, .hero');
+function updateNav() {
+  let current = '';
+  sections.forEach(section => {
+    const rect = section.getBoundingClientRect();
+    if (rect.top <= window.innerHeight * 0.4) { current = section.id; }
+  });
+  navLinks.forEach(link => {
+    link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+  });
+}
+window.addEventListener('scroll', updateNav, { passive: true });
+updateNav();
+</script>
+
+<script>
+// Reading progress bar
+(function() {
+  window.addEventListener('scroll', function() {
+    var bar = document.getElementById('reading-progress');
+    if (!bar) return;
+    var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    var scrolled = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+    bar.style.width = Math.min(100, Math.max(0, scrolled)) + '%';
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
