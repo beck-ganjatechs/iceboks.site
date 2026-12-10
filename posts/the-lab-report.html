@@ -3,11 +3,11 @@
 <head>
 <link rel="icon" href="../favicon.ico" type="image/x-icon">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="alternate" type="application/rss+xml" title="iceboks — Field Notes" href="../feed.xml">
+<link rel="alternate" type="application/rss+xml" title="iceboks - Field Notes" href="../feed.xml">
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Lab Report — iceboks</title>
+<title>The Lab Report - iceboks</title>
 <link rel="stylesheet" href="../style.css">
 <style>
   :root {
@@ -571,7 +571,7 @@
 <section class="hero" id="hero">
   <div class="hero-title">The Lab Report</div>
   <div class="hero-subtitle">A full autopsy of 433 projects, 165 GB of code, and one very chaotic brain</div>
-  <div class="hero-byline">iceboks + claude &mdash; may 2026 &middot; ~5 min read</div>
+  <div class="hero-byline">iceboks + claude - may 2026 &middot; ~5 min read</div>
   <div class="hero-scroll">Scroll</div>
 </section>
 
@@ -587,12 +587,12 @@
 
 <main class="content">
 
-<!-- ===== CHAPTER I — RAW METRICS ===== -->
+<!-- ===== CHAPTER I - RAW METRICS ===== -->
 <article class="chapter" id="ch1">
 <div class="giant">433</div>
 <h2>I. By the Numbers</h2>
 <p>
-  Claude scanned the entire <code>/home/iceboks/projekts/</code> directory — 433 directories, 165 gigabytes,
+  Claude scanned the entire <code>/home/iceboks/projekts/</code> directory - 433 directories, 165 gigabytes,
   uncountable hours. Here's the raw readout, no spin.
 </p>
 
@@ -641,12 +641,12 @@
 
 <div class="callout">
   <strong>Stat that stopped me cold:</strong> 111 Dockerized projects. That's not a dev
-  environment — that's a desire to ship. Almost 1 in 4 projects has a
+  environment - that's a desire to ship. Almost 1 in 4 projects has a
   <code>docker-compose.yml</code> or <code>Dockerfile</code>. This lab was always trying to go to production.
 </div>
 </article>
 
-<!-- ===== CHAPTER II — LANGUAGE STACK ===== -->
+<!-- ===== CHAPTER II - LANGUAGE STACK ===== -->
 <article class="chapter" id="ch2">
 <h2>II. Language Stack</h2>
 <p>
@@ -655,7 +655,7 @@
 </p>
 
 <div class="chart-section">
-  <div class="chart-title">File Count by Type — top 12</div>
+  <div class="chart-title">File Count by Type - top 12</div>
 
   <div class="bar-row">
     <div class="bar-label">PNG / Images</div>
@@ -746,18 +746,18 @@
 
 <div class="callout">
   <strong>The interesting split:</strong> JS/TS (1,795 files) vs Python (2,359 files). Python
-  wins on raw file count — mostly because of AI, ML, and automation work. JS/TS wins on
+  wins on raw file count - mostly because of AI, ML, and automation work. JS/TS wins on
   <em>runtime infrastructure</em>: 115 package.json means 115 services, frontends, or APIs.
   The lab is bilingual with a Rust accent.
 </div>
 </article>
 
-<!-- ===== CHAPTER III — DOMAIN MAP ===== -->
+<!-- ===== CHAPTER III - DOMAIN MAP ===== -->
 <article class="chapter" id="ch3">
 <h2>III. Domain Map</h2>
 <p>
   When you cluster 433 projects by name, language, and tooling, six distinct research domains
-  emerge. This is not a dev shop — it's a research institution with no HR department.
+  emerge. This is not a dev shop - it's a research institution with no HR department.
 </p>
 
 <div class="donut-wrap">
@@ -822,7 +822,7 @@
 </div>
 
 <p>
-  The biggest domain — Backend/API — isn't a surprise. <strong>teleapi</strong>, the central nervous system
+  The biggest domain - Backend/API - isn't a surprise. <strong>teleapi</strong>, the central nervous system
   of the whole ecosystem, spawned at least 8 variants, forks, staging environments, and rewrites.
   That single project ate more entropy than most people's entire repositories.
 </p>
@@ -830,11 +830,11 @@
   The AI/Agent cluster is what you'd expect given the lab's recent arc: <code>openclaw</code>,
   <code>AgentLab</code>, <code>autogen</code>, <code>agent-framework</code>, <code>agentboks</code>,
   <code>CrewAI-Studio</code>, <code>hermes-agent</code>, <code>copilotkit-adk</code>. That's not
-  research for its own sake — that's an obsession with <em>what comes after the API</em>.
+  research for its own sake - that's an obsession with <em>what comes after the API</em>.
 </p>
 </article>
 
-<!-- ===== CHAPTER IV — TITANS ===== -->
+<!-- ===== CHAPTER IV - TITANS ===== -->
 <article class="chapter" id="ch4">
 <h2>IV. Project Titans</h2>
 <p>
@@ -918,16 +918,16 @@
 
 <div class="callout">
   <strong>What the titans tell you:</strong> ComfyUI at 29 GB means image generation isn't a
-  side experiment — it's infrastructure. <strong>quest3-hud-app</strong> at 12 GB means
+  side experiment - it's infrastructure. <strong>quest3-hud-app</strong> at 12 GB means
   someone spent serious time trying to put a HUD inside a Meta Quest 3. The top 10 largest
   projects span: generative AI, XR/AR, router firmware, AI dev tooling, a custom IDE,
   computer vision, and a video platform. This is not a theme. This is a mind.
 </div>
 
-<p>Commit counts tell a different story — the most <em>worked</em> projects:</p>
+<p>Commit counts tell a different story - the most <em>worked</em> projects:</p>
 
 <div class="chart-section">
-  <div class="chart-title">Most Active Repos — by Total Commit Count</div>
+  <div class="chart-title">Most Active Repos - by Total Commit Count</div>
 
   <div class="bar-row">
     <div class="bar-label">openclaw</div>
@@ -982,11 +982,11 @@
 </div>
 </article>
 
-<!-- ===== CHAPTER V — ACTIVITY ===== -->
+<!-- ===== CHAPTER V - ACTIVITY ===== -->
 <article class="chapter" id="ch5">
 <h2>V. Activity Pulse</h2>
 <p>
-  A synthetic activity heatmap built from directory modification times — darker purple means
+  A synthetic activity heatmap built from directory modification times - darker purple means
   more project churn in that "week-bucket." This approximates the creative tempo.
 </p>
 
@@ -1000,7 +1000,7 @@
 
 <div class="timeline">
   <div class="tl-item">
-    <div class="tl-date">TODAY — May 2026</div>
+    <div class="tl-date">TODAY - May 2026</div>
     <div class="tl-proj">wifi-driver-installer</div>
     <div class="tl-desc">Utility for deploying wireless drivers on fresh Linux installs. Practical, not glamorous.</div>
   </div>
@@ -1012,7 +1012,7 @@
   <div class="tl-item">
     <div class="tl-date">4 DAYS AGO</div>
     <div class="tl-proj">hpye3ragent + algos-digital</div>
-    <div class="tl-desc">A new agent stack alongside a digital-services platform — the entrepreneurial arc continues.</div>
+    <div class="tl-desc">A new agent stack alongside a digital-services platform - the entrepreneurial arc continues.</div>
   </div>
   <div class="tl-item">
     <div class="tl-date">5 DAYS AGO</div>
@@ -1027,12 +1027,12 @@
   <div class="tl-item">
     <div class="tl-date">1 WEEK AGO</div>
     <div class="tl-proj">recon</div>
-    <div class="tl-desc">The RF/recon framework — multi-protocol scanner with Proxmark3, nRF24, Zigbee. Always in motion.</div>
+    <div class="tl-desc">The RF/recon framework - multi-protocol scanner with Proxmark3, nRF24, Zigbee. Always in motion.</div>
   </div>
   <div class="tl-item">
     <div class="tl-date">6 WEEKS AGO</div>
     <div class="tl-proj">mirofish + lofidifusion + BeamForge</div>
-    <div class="tl-desc">Creative projects — generative visuals, lofi real-time art, AI memory systems. The fun stuff.</div>
+    <div class="tl-desc">Creative projects - generative visuals, lofi real-time art, AI memory systems. The fun stuff.</div>
   </div>
 </div>
 
@@ -1040,11 +1040,11 @@
   <strong>Pattern observed:</strong> projects die in clusters and resurrect alone. You'll see
   5 related things go quiet at once, then one of them comes back renamed and more dangerous than before.
   <code>teleapi</code> has at least 8 known incarnations. <code>rustygotime</code> is the Rust
-  resurrection of a Go project. The lab doesn't delete — it <em>evolves</em>.
+  resurrection of a Go project. The lab doesn't delete - it <em>evolves</em>.
 </div>
 </article>
 
-<!-- ===== CHAPTER VI — THE THESIS ===== -->
+<!-- ===== CHAPTER VI - THE THESIS ===== -->
 <article class="chapter" id="ch6">
 <h2>VI. The Thesis</h2>
 <p>
@@ -1054,9 +1054,9 @@
 
 <p>
   <strong>The lab wants to build the thing that builds the thing.</strong> You don't just build
-  an API — you build <code>teleapi</code>, then iterate it 8 times, then rewrite it in Rust.
-  You don't just run AI models — you build the agent framework that orchestrates the agents
-  that run the models. You don't just do recon — you build a multi-radio sensor array and
+  an API - you build <code>teleapi</code>, then iterate it 8 times, then rewrite it in Rust.
+  You don't just run AI models - you build the agent framework that orchestrates the agents
+  that run the models. You don't just do recon - you build a multi-radio sensor array and
   then write firmware for it from scratch.
 </p>
 
@@ -1068,7 +1068,7 @@
 </p>
 
 <p>
-  What's remarkable is not the breadth — it's the <em>depth at every node</em>. Each domain
+  What's remarkable is not the breadth - it's the <em>depth at every node</em>. Each domain
   has anchor projects with serious commit histories and custom tooling. This isn't someone
   collecting technologies. This is someone building a lab one instrument at a time, until
   the lab itself becomes the instrument.
@@ -1107,9 +1107,9 @@
 </main>
 
 <nav class="post-nav">
-  <a href="autoresearch.html" class="post-nav-item post-nav-prev">
+  <a href="mkultra-episode-3.html" class="post-nav-item post-nav-prev">
     <span class="post-nav-label">&larr; Previous</span>
-    <span class="post-nav-title">Autoresearch</span>
+    <span class="post-nav-title">MKUltra III</span>
   </a>
   <a href="../index.html" class="post-nav-home">Field Notes</a>
   <a href="refusal-lives-in-conv.html" class="post-nav-item post-nav-next">
@@ -1119,9 +1119,9 @@
 </nav>
 
 <footer class="site-footer">
-  <p>Analysis performed by Claude on the live filesystem — May 2026.</p>
+  <p>Analysis performed by Claude on the live filesystem - May 2026.</p>
   <p>165 GB of evidence that the lab is working.</p>
-  <p>iceboks.site &mdash; 2026</p>
+  <p>iceboks.site - 2026</p>
 </footer>
 
 <script src="../site.assets/synapse-bg.js"></script>
@@ -1140,7 +1140,7 @@
   const grid = document.getElementById('heatmap-grid');
   const weeks = 52;
   const days = 7;
-  // Simulate activity — higher toward recent weeks
+  // Simulate activity - higher toward recent weeks
   for (let w = 0; w < weeks; w++) {
     const col = document.createElement('div');
     col.className = 'heatmap-col';

@@ -3,11 +3,11 @@
 <head>
 <link rel="icon" href="../favicon.ico" type="image/x-icon">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="alternate" type="application/rss+xml" title="iceboks — Field Notes" href="../feed.xml">
+<link rel="alternate" type="application/rss+xml" title="iceboks - Field Notes" href="../feed.xml">
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GHOST.MAC — iceboks</title>
+<title>GHOST.MAC - iceboks</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Code+Pro:wght@400;600&family=Inter:wght@300;400;600;700;800&display=swap');
 
@@ -740,7 +740,7 @@
 <section class="hero" id="hero">
   <div class="hero-title">GHOST.MAC</div>
   <div class="hero-subtitle">How a deep dive into arXiv research papers led to building a multi-radio surveillance apparatus to hunt an entity on the network that didn't want to be found</div>
-  <div class="hero-byline">iceboks &mdash; 2026 &middot; ~9 min read</div>
+  <div class="hero-byline">iceboks - 2026 &middot; ~9 min read</div>
   <div class="hero-scroll">Scroll</div>
 </section>
 
@@ -765,7 +765,7 @@
 
   <p>It started the way a lot of things start: with curiosity that didn't have a target yet.</p>
 
-  <p>At some point — before the ghost, before the arsenal, before any of this had a name — iceboks built <strong>google.network.fucker</strong>. A Python pipeline that hit the arXiv API across seven search terms: network traffic analysis, network anomaly detection, traffic classification neural, deep learning network traffic, autoencoder network traffic, network intrusion detection, network security machine learning. It pulled hundreds of papers, deduplicated them, then fed the twenty most recent into Gemini with a single question: <em>what does the state of the art actually know about catching things that hide on networks?</em></p>
+  <p>At some point - before the ghost, before the arsenal, before any of this had a name - iceboks built <strong>google.network.fucker</strong>. A Python pipeline that hit the arXiv API across seven search terms: network traffic analysis, network anomaly detection, traffic classification neural, deep learning network traffic, autoencoder network traffic, network intrusion detection, network security machine learning. It pulled hundreds of papers, deduplicated them, then fed the twenty most recent into Gemini with a single question: <em>what does the state of the art actually know about catching things that hide on networks?</em></p>
 
   <p>No specific threat in mind. No ghost yet. Just a man who wanted to understand the academic landscape of network intelligence before he built anything in it. The same instinct that makes you read the map before you start driving.</p>
 
@@ -789,13 +789,13 @@
 
   <p>The MAC address was <code>00:11:22:ab:cd:ee</code>.</p>
 
-  <p>If you know anything about MAC addresses, you already know that's not a real one. The first three bytes are the OUI — the manufacturer identifier, assigned by the IEEE. <code>00:11:22</code> doesn't belong to any manufacturer. It's a placeholder. A joke. Sequential hex climbing from zero like someone typed it in by hand to fill a field. This wasn't a device that accidentally ended up on the network. This was a device that deliberately put on a mask and then made the mask obvious — a middle finger disguised as a fingerprint.</p>
+  <p>If you know anything about MAC addresses, you already know that's not a real one. The first three bytes are the OUI - the manufacturer identifier, assigned by the IEEE. <code>00:11:22</code> doesn't belong to any manufacturer. It's a placeholder. A joke. Sequential hex climbing from zero like someone typed it in by hand to fill a field. This wasn't a device that accidentally ended up on the network. This was a device that deliberately put on a mask and then made the mask obvious - a middle finger disguised as a fingerprint.</p>
 
   <p>Normal tools bounced off it. <code>arp -a</code> would show it, and then it would be gone. <code>nmap</code> couldn't get a consistent read. The device appeared and disappeared on a schedule that didn't map to any known power cycle. It was on the <code>10.0.0.0/24</code> subnet, it was generating traffic, and it was actively working to not be understood.</p>
 
   <div class="pull-quote">Something was on the network that didn't want to be found. And it was good at it.</div>
 
-  <p>The question wasn't whether to find it. The question was how to build the tools capable of seeing it — because the tools that existed weren't enough. Commercial solutions cost a fortune and require you to trust someone else's black box. Calling the ISP would produce nothing useful. The only real option was the one iceboks always lands on: build it yourself.</p>
+  <p>The question wasn't whether to find it. The question was how to build the tools capable of seeing it - because the tools that existed weren't enough. Commercial solutions cost a fortune and require you to trust someone else's black box. Calling the ISP would produce nothing useful. The only real option was the one iceboks always lands on: build it yourself.</p>
 
   <p>The arXiv research that had been sitting dormant in his head suddenly had a job.</p>
 </article>
@@ -811,7 +811,7 @@
 
   <p>The core insight from the research: you can't catch a device that hides on one layer by watching only one layer. You have to watch all of them simultaneously and let the cross-layer contradictions surface the truth.</p>
 
-  <p>So that's what got built. Layer by layer, radio by radio, protocol by protocol. The <strong>recon</strong> framework — a multi-radio surveillance orchestrator covering every wireless protocol stack that a device on a modern home network could possibly use.</p>
+  <p>So that's what got built. Layer by layer, radio by radio, protocol by protocol. The <strong>recon</strong> framework - a multi-radio surveillance orchestrator covering every wireless protocol stack that a device on a modern home network could possibly use.</p>
 
   <table class="stats-table">
     <thead>
@@ -821,22 +821,22 @@
       <tr><td>L1/L2 WiFi</td><td><code>wifi_monitor</code></td><td>Raw 802.11 frames, radiotap headers, EAPOL handshakes, live PSK decryption</td></tr>
       <tr><td>L1/L2 BLE</td><td><code>ble_scanner</code></td><td>Bluetooth LE advertising, passive scan, GATT enumeration</td></tr>
       <tr><td>L1 LoRa</td><td><code>lora_bridge</code></td><td>T-Beam S3 Core serial, 915MHz ISM band, GPS correlation</td></tr>
-      <tr><td>L2/L3 Net</td><td><code>passive_net</code></td><td>ARP, NDP, DHCP, DNS, TCP session tracking — all passive, zero injection</td></tr>
+      <tr><td>L2/L3 Net</td><td><code>passive_net</code></td><td>ARP, NDP, DHCP, DNS, TCP session tracking - all passive, zero injection</td></tr>
       <tr><td>L7 MQTT</td><td><code>mqtt_tap</code></td><td>Broker subscription tap, auto-discovery, protobuf decode</td></tr>
       <tr><td>L2 Zigbee</td><td><code>zigbee_sniffer</code></td><td>802.15.4 frames, channels 11–26, CC2531 via whsniff</td></tr>
-      <tr><td>L1 NRF24</td><td><code>nrf24_monitor</code></td><td>Nordic 2.4GHz — keyboards, mice, drones, wireless sensors</td></tr>
-      <tr><td>L1 RFM69</td><td><code>sdr_scanner</code></td><td>900MHz and 433MHz ISM — IoT, garage doors, environmental sensors</td></tr>
+      <tr><td>L1 NRF24</td><td><code>nrf24_monitor</code></td><td>Nordic 2.4GHz - keyboards, mice, drones, wireless sensors</td></tr>
+      <tr><td>L1 RFM69</td><td><code>sdr_scanner</code></td><td>900MHz and 433MHz ISM - IoT, garage doors, environmental sensors</td></tr>
       <tr><td>L1 RFID/NFC</td><td><code>proxmark</code></td><td>Proxmark3, LF 125kHz and HF 13.56MHz, ISO14443/ISO15693</td></tr>
     </tbody>
   </table>
 
-  <p>Every observation from every module feeds into a single event bus. That bus feeds a fingerprinting engine that builds a cross-layer profile for every MAC it sees. OUI vendor lookup. TTL-based OS guess. TCP SYN option fingerprint in the p0f style — exactly what the arXiv papers had described. DHCP option 55 parameter request list mapped to OS and firmware signatures. mDNS service types decoded to device role. BLE company ID and service UUID mapped to device class. HTTP User-Agent captured passively. All of it scored and weighted into a composite confidence number.</p>
+  <p>Every observation from every module feeds into a single event bus. That bus feeds a fingerprinting engine that builds a cross-layer profile for every MAC it sees. OUI vendor lookup. TTL-based OS guess. TCP SYN option fingerprint in the p0f style - exactly what the arXiv papers had described. DHCP option 55 parameter request list mapped to OS and firmware signatures. mDNS service types decoded to device role. BLE company ID and service UUID mapped to device class. HTTP User-Agent captured passively. All of it scored and weighted into a composite confidence number.</p>
 
   <div class="pull-quote">A device can lie on one layer. It cannot lie on all of them simultaneously.</div>
 
   <p>The ghost could randomize its MAC. It could not simultaneously randomize its DHCP fingerprint, its TCP stack characteristics, its traffic timing patterns, and its behavior on every radio band. The composite score would find the seams.</p>
 
-  <p>Everything landed in SQLite. Devices table. WiFi frames table. EAPOL handshakes. BLE advertisements. Network sessions. Every observation timestamped, indexed, queryable. The database as memory — associations strengthening through repetition, patterns emerging from accumulation.</p>
+  <p>Everything landed in SQLite. Devices table. WiFi frames table. EAPOL handshakes. BLE advertisements. Network sessions. Every observation timestamped, indexed, queryable. The database as memory - associations strengthening through repetition, patterns emerging from accumulation.</p>
 
   <p>Sound familiar.</p>
 </article>
@@ -850,10 +850,10 @@
     <h2 class="chapter-title">The Command Center</h2>
   </div>
 
-  <p>Intelligence without a way to act on it is just noise. So on top of the passive surveillance stack, there's <strong>cc.py</strong> — a full-screen TUI command center that turns all that data into a live operational picture.</p>
+  <p>Intelligence without a way to act on it is just noise. So on top of the passive surveillance stack, there's <strong>cc.py</strong>- a full-screen TUI command center that turns all that data into a live operational picture.</p>
 
   <div class="code-block">
-    <div class="code-block-header">cc.py — layout</div>
+    <div class="code-block-header">cc.py - layout</div>
     <pre>┌─ ALERTS ──────────────────────────────────────────────────────────────┐
 ├─ DEVICES ─────────────────────┬─ LIVE FEED ────────────────────────── ┤
 │                               │                                       │
@@ -864,14 +864,14 @@
   <p>Live device table. Alert feed. Output log. Stats panel. And a command interface that lets you go from observation to action without leaving the terminal:</p>
 
   <ul class="opt-list">
-    <li><strong>scan &lt;ip&gt;</strong> — nmap -O -sV on demand, OS fingerprint and service banner in the output pane</li>
-    <li><strong>intercept &lt;target&gt; &lt;gw&gt;</strong> — ARP poison target↔gateway, full MITM, traffic flowing through you</li>
-    <li><strong>deauth &lt;client&gt; &lt;ap&gt;</strong> — 802.11 deauthentication frames, watch what the device does when it reconnects</li>
-    <li><strong>hop</strong> — WiFi channel hopping across 2.4GHz and 5GHz, catching frames on every channel</li>
-    <li><strong>gatt &lt;mac&gt;</strong> — full BLE GATT service enumeration, what the device is advertising over Bluetooth</li>
-    <li><strong>lora-tx &lt;hex&gt;</strong> — transmit raw LoRa payload over the T-Beam, 915MHz injection</li>
-    <li><strong>rfid</strong> — one-shot Proxmark3 HF card read, catch anything broadcasting on 13.56MHz</li>
-    <li><strong>ghost</strong> — show current MAC spoofing status on the monitoring interface</li>
+    <li><strong>scan &lt;ip&gt;</strong>- nmap -O -sV on demand, OS fingerprint and service banner in the output pane</li>
+    <li><strong>intercept &lt;target&gt; &lt;gw&gt;</strong>- ARP poison target↔gateway, full MITM, traffic flowing through you</li>
+    <li><strong>deauth &lt;client&gt; &lt;ap&gt;</strong>- 802.11 deauthentication frames, watch what the device does when it reconnects</li>
+    <li><strong>hop</strong>- WiFi channel hopping across 2.4GHz and 5GHz, catching frames on every channel</li>
+    <li><strong>gatt &lt;mac&gt;</strong>- full BLE GATT service enumeration, what the device is advertising over Bluetooth</li>
+    <li><strong>lora-tx &lt;hex&gt;</strong>- transmit raw LoRa payload over the T-Beam, 915MHz injection</li>
+    <li><strong>rfid</strong>- one-shot Proxmark3 HF card read, catch anything broadcasting on 13.56MHz</li>
+    <li><strong>ghost</strong>- show current MAC spoofing status on the monitoring interface</li>
   </ul>
 
   <p>This is the difference between a monitoring system and a surveillance apparatus. Monitoring watches. Surveillance watches, records, correlates, and responds. The command center is where passive intelligence becomes active investigation.</p>
@@ -890,15 +890,15 @@
 
   <p>The ghost was good. But the ghost wasn't perfect.</p>
 
-  <p>A device that randomizes its MAC to <code>00:11:22:ab:cd:ee</code> — a MAC so obviously fake it reads as intentional provocation — is not trying to blend in. It's trying to be uncategorizable. The assumption is that if you can't tag it, you can't track it. And against most tooling, that's true.</p>
+  <p>A device that randomizes its MAC to <code>00:11:22:ab:cd:ee</code>- a MAC so obviously fake it reads as intentional provocation - is not trying to blend in. It's trying to be uncategorizable. The assumption is that if you can't tag it, you can't track it. And against most tooling, that's true.</p>
 
   <p>But the cross-layer fingerprinting engine doesn't care about the MAC. The MAC is just one data point. What it cares about is everything else the device can't change.</p>
 
-  <p>Every time the ghost appeared on the network, it left traces across layers it didn't know were being watched. The DHCP request carried an option 55 parameter list — a specific sequence of requested options that maps to an OS or firmware with high confidence. The TCP SYN packets carried a window size, options ordering, and flags combination that the p0f fingerprint table could classify. The timing between probe requests and association frames had a pattern. The signal strength gradient across channels suggested a physical location.</p>
+  <p>Every time the ghost appeared on the network, it left traces across layers it didn't know were being watched. The DHCP request carried an option 55 parameter list - a specific sequence of requested options that maps to an OS or firmware with high confidence. The TCP SYN packets carried a window size, options ordering, and flags combination that the p0f fingerprint table could classify. The timing between probe requests and association frames had a pattern. The signal strength gradient across channels suggested a physical location.</p>
 
   <p>None of these individual tells were conclusive. Together, with composite confidence scoring, the picture sharpened.</p>
 
-  <p>The academic research iceboks had absorbed through the arXiv pipeline — all those papers on behavioral fingerprinting, traffic classification, anomaly detection — wasn't abstract anymore. It was the operating manual for exactly this scenario. The researchers who wrote those papers were describing techniques for catching exactly this kind of thing, and every technique they described had been implemented, module by module, in the recon stack.</p>
+  <p>The academic research iceboks had absorbed through the arXiv pipeline - all those papers on behavioral fingerprinting, traffic classification, anomaly detection - wasn't abstract anymore. It was the operating manual for exactly this scenario. The researchers who wrote those papers were describing techniques for catching exactly this kind of thing, and every technique they described had been implemented, module by module, in the recon stack.</p>
 
   <div class="pull-quote">The research wasn't preparation for the ghost. The research <em>was</em> the ghost hunt, running in the background of his mind for months before the ghost ever showed up.</div>
 
@@ -918,17 +918,17 @@
 
   <p>That's not the version that happened.</p>
 
-  <p>The version that happened is: a man built a network traffic analysis research pipeline to understand the academic state of the art, absorbed that knowledge into his operating system, watched something show up on his network that shouldn't be there, and then built — from scratch, across nine radio protocols and every wireless layer — the exact surveillance apparatus the research described as necessary to catch it.</p>
+  <p>The version that happened is: a man built a network traffic analysis research pipeline to understand the academic state of the art, absorbed that knowledge into his operating system, watched something show up on his network that shouldn't be there, and then built - from scratch, across nine radio protocols and every wireless layer - the exact surveillance apparatus the research described as necessary to catch it.</p>
 
   <p>No vendor. No subscription. No trust in anyone else's interpretation of what's on his network. Open source all the way down. A Proxmark3, a T-Beam, a dedicated monitor adapter, a SQLite database, and a Python orchestrator running in a terminal he built himself.</p>
 
-  <p>This is what the hood sysadmin actually looks like. Not the person who buys the enterprise tool. The person who reads the papers, builds the tool, and runs it themselves — because the network is theirs and the intelligence is theirs and nobody gets to intermediate that relationship.</p>
+  <p>This is what the hood sysadmin actually looks like. Not the person who buys the enterprise tool. The person who reads the papers, builds the tool, and runs it themselves - because the network is theirs and the intelligence is theirs and nobody gets to intermediate that relationship.</p>
 
-  <div class="big-quote">You don't buy network ownership. You build it. And you build it before you need it — because when you need it, it's too late to start from scratch.</div>
+  <div class="big-quote">You don't buy network ownership. You build it. And you build it before you need it - because when you need it, it's too late to start from scratch.</div>
 
   <p>The ghost is still being investigated. The recon stack is still running. The database is still accumulating observations. The composite confidence score is still converging.</p>
 
-  <p>And somewhere on <code>10.0.0.0/24</code>, something with MAC address <code>00:11:22:ab:cd:ee</code> is still out there — running out of layers to hide behind.</p>
+  <p>And somewhere on <code>10.0.0.0/24</code>, something with MAC address <code>00:11:22:ab:cd:ee</code> is still out there - running out of layers to hide behind.</p>
 
   <div class="mic-drop">You can change your MAC. You can't change everything.</div>
 </article>
@@ -940,16 +940,16 @@
     <span class="post-nav-title">MKUltra</span>
   </a>
   <a href="../index.html" class="post-nav-home">Field Notes</a>
-  <a href="mkultra-episode-2.html" class="post-nav-item post-nav-next">
+  <a href="autoresearch.html" class="post-nav-item post-nav-next">
     <span class="post-nav-label">Next &rarr;</span>
-    <span class="post-nav-title">MKUltra II</span>
+    <span class="post-nav-title">Autoresearch</span>
   </a>
 </nav>
 
 <footer class="footer">
   <p>Tools: Python, arXiv API, Google Gemini, Scapy, BlueZ, T-Beam S3 Core, Proxmark3, CC2531, SQLite, Rich TUI</p>
   <p>Protocols monitored: 802.11, BLE, LoRa 915MHz, ARP/DHCP/DNS/TCP, MQTT, Zigbee 802.15.4, NRF24L01, RFM69 900MHz/433MHz, RFID LF/HF</p>
-  <p>Research pipeline: <a href="https://github.com/beck-ganjatechs/google.network.fucker" style="color: var(--green-dim);">google.network.fucker</a> &mdash; arXiv &times; Gemini &times; network security</p>
+  <p>Research pipeline: <a href="https://github.com/beck-ganjatechs/google.network.fucker" style="color: var(--green-dim);">google.network.fucker</a>- arXiv &times; Gemini &times; network security</p>
   <p>The ghost is still out there. The hunt continues.</p>
 </footer>
 

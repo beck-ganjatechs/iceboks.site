@@ -3,11 +3,11 @@
 <head>
 <link rel="icon" href="../favicon.ico" type="image/x-icon">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="alternate" type="application/rss+xml" title="iceboks — Field Notes" href="../feed.xml">
+<link rel="alternate" type="application/rss+xml" title="iceboks - Field Notes" href="../feed.xml">
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MKUltra III: From Blueprint to Operating System &mdash; iceboks</title>
+<title>MKUltra III: From Blueprint to Operating System - iceboks</title>
 <link rel="stylesheet" href="../style.css">
 <style>
   :root {
@@ -243,7 +243,7 @@
 <section class="hero" id="hero">
   <div class="hero-title">MKUltra III</div>
   <div class="hero-subtitle">From Blueprint to Operating System</div>
-  <div class="hero-byline">iceboks + claude &mdash; april 2026 &middot; ~17 min read</div>
+  <div class="hero-byline">iceboks + claude - april 2026 &middot; ~17 min read</div>
   <div class="hero-scroll">Scroll</div>
 </section>
 
@@ -289,12 +289,12 @@
     <h2 class="chapter-title">The Conductor: State That Survives the Task</h2>
   </div>
 
-  <p><a href="mkultra-episode-2.html" style="color: var(--accent);">Episode 2</a> described the conductor problem: ReAct breaks on long tasks because context grows with every step. Roundtable is the process manager. But there was nothing above it &mdash; nothing that held the goal across steps, nothing that knew how to handle partial failure without starting over, nothing that enforced a budget across the whole operation.</p>
+  <p><a href="mkultra-episode-2.html" style="color: var(--accent);">Episode 2</a> described the conductor problem: ReAct breaks on long tasks because context grows with every step. Roundtable is the process manager. But there was nothing above it - nothing that held the goal across steps, nothing that knew how to handle partial failure without starting over, nothing that enforced a budget across the whole operation.</p>
 
   <p>The solution came from studying what actually works in production. Not research demos. Production. The pattern is the same everywhere it succeeds: external state, structured as a ledger, rebuilt fresh at each step rather than accumulated in the context window.</p>
 
   <div class="code-block">
-    <div class="code-block-header">ReAct vs the Ledger — context on step 20</div>
+    <div class="code-block-header">ReAct vs the Ledger - context on step 20</div>
     <pre>ReAct:
   [system prompt]
   [thought 1][action 1][observation 1]
@@ -303,7 +303,7 @@
   [what was I doing again?]
 
 Ledger pattern:
-  [system prompt — cached]
+  [system prompt - cached]
   [goal state: what we're achieving]
   [task DAG: what steps exist, what depends on what]
   [progress: completed steps + their outputs, summarized]
@@ -315,11 +315,11 @@ Ledger pattern:
 
   <p>Three architectural decisions define the MKUltra Conductor implementation:</p>
 
-  <p><strong>Subgraph delegation, not tool calls.</strong> The Conductor doesn't call tools directly. It invokes subgraphs &mdash; Roundtable for multi-provider reasoning, action-executor for system interaction, tool-registry for MCP dispatch. Each subgraph has its own internal state, retry logic, and memory. The Conductor only receives the subgraph's final output. The supervisor's context stays bounded regardless of what happens inside the worker.</p>
+  <p><strong>Subgraph delegation, not tool calls.</strong> The Conductor doesn't call tools directly. It invokes subgraphs - Roundtable for multi-provider reasoning, action-executor for system interaction, tool-registry for MCP dispatch. Each subgraph has its own internal state, retry logic, and memory. The Conductor only receives the subgraph's final output. The supervisor's context stays bounded regardless of what happens inside the worker.</p>
 
   <p><strong>Parallel execution via the DAG.</strong> The planner generates a directed acyclic graph, not a linear list. Independent branches execute concurrently. A task that requires "analyze codebase" and "prepare test environment" gets both running simultaneously. Wall-clock time is the longer branch, not the sum of both. For tasks with five independent subtasks, this is a 5x speedup with zero additional infrastructure.</p>
 
-  <p><strong>Structured failure recovery.</strong> When a subgraph returns error state, a conditional edge routes to a reflection node rather than letting the error corrupt the conversation history. The reflection node generates a verbal analysis of what went wrong and injects it into the replanning context. The retry budget is a state field &mdash; enforced by the graph, not trusted to the LLM's arithmetic.</p>
+  <p><strong>Structured failure recovery.</strong> When a subgraph returns error state, a conditional edge routes to a reflection node rather than letting the error corrupt the conversation history. The reflection node generates a verbal analysis of what went wrong and injects it into the replanning context. The retry budget is a state field - enforced by the graph, not trusted to the LLM's arithmetic.</p>
 
   <table class="stats-table">
     <thead>
@@ -334,7 +334,7 @@ Ledger pattern:
     </tbody>
   </table>
 
-  <p>That last one &mdash; budget reservation &mdash; sounds obvious but almost nobody does it. Many orchestrators spend 95% of their token budget on execution steps and then have six tokens left to write the final answer. The Conductor reserves 20% from the start. Whatever happens in the execution loop, the synthesis step always has room to think. It's a constraint that costs nothing and saves everything on long tasks.</p>
+  <p>That last one - budget reservation - sounds obvious but almost nobody does it. Many orchestrators spend 95% of their token budget on execution steps and then have six tokens left to write the final answer. The Conductor reserves 20% from the start. Whatever happens in the execution loop, the synthesis step always has room to think. It's a constraint that costs nothing and saves everything on long tasks.</p>
 
   <div class="pull-quote">The roundtable knows how to do things. The conductor knows what to do, in what order, and what to do when the plan breaks. That distinction is the difference between a collection of capable services and a system you can give a goal to.</div>
 </article>
@@ -354,12 +354,12 @@ Ledger pattern:
 
   <p><strong>Every hour: ExpeL ingestion.</strong> Every Roundtable interaction lands in MongoDB's <code>mkultra.interactions</code> collection. Every hour, an n8n workflow calls the flywheel-ingester, which pulls those records and indexes them to Elasticsearch. When the count hits 50 new records, it fires the flywheel-api, which starts an Axolotl LoRA fine-tune job on the RX 7900 XTX via ROCm. The fine-tuned candidate goes through LLM-as-judge evaluation. If it scores better than the current production checkpoint on the held-out benchmark, it gets promoted. If not, it gets discarded. Either way the trajectory goes back to MongoDB as training data for the next run.</p>
 
-  <p><strong>Every day at 3AM: OPRO prompt optimization.</strong> The OPRO service gets the performance history of every specialist agent &mdash; thirty days of (prompt, score) pairs sorted by score. It generates three candidate prompt variants per agent. Each variant runs on the held-out benchmark. The best-scoring variant gets written to Redis. Roundtable picks it up on the next initialization. The agents get better at their domains without any human touching a system prompt.</p>
+  <p><strong>Every day at 3AM: OPRO prompt optimization.</strong> The OPRO service gets the performance history of every specialist agent - thirty days of (prompt, score) pairs sorted by score. It generates three candidate prompt variants per agent. Each variant runs on the held-out benchmark. The best-scoring variant gets written to Redis. Roundtable picks it up on the next initialization. The agents get better at their domains without any human touching a system prompt.</p>
 
   <p><strong>On demand via harness: autoresearch.</strong> The Karpathy Loop. An agent given a clear scoring function, a single editable file, and a time-boxed cycle. Every autoresearch project defines the Karpathy Triplet: one editable asset (<code>agent.py</code>), one scalar metric (a float emitted by <code>tasks/run.sh</code>), one hard time cap. The harness generates a hypothesis, writes a candidate, runs the eval, compares scores. Better: commit. Worse: revert. Log the trajectory either way.</p>
 
   <div class="code-block">
-    <div class="code-block-header">the Karpathy Triplet — hard constraints for every autoresearch project</div>
+    <div class="code-block-header">the Karpathy Triplet - hard constraints for every autoresearch project</div>
     <pre>EDITABLE ASSET
   Exactly one file: agent.py
   Nothing else is mutable. The blast radius is bounded.
@@ -386,7 +386,7 @@ TIME-BOXED CYCLE
     </tbody>
   </table>
 
-  <p>These loops don't run in parallel on independent tracks. They compound. OPRO-optimized prompts produce better Roundtable outputs. Better outputs become better ExpeL training records. Better training records produce better fine-tuned checkpoints. Better checkpoints produce better outputs for the next OPRO cycle. The system's performance trajectory is superlinear with time &mdash; it accelerates rather than plateauing, until it hits a ceiling imposed by the base model or the quality of the evaluation function.</p>
+  <p>These loops don't run in parallel on independent tracks. They compound. OPRO-optimized prompts produce better Roundtable outputs. Better outputs become better ExpeL training records. Better training records produce better fine-tuned checkpoints. Better checkpoints produce better outputs for the next OPRO cycle. The system's performance trajectory is superlinear with time - it accelerates rather than plateauing, until it hits a ceiling imposed by the base model or the quality of the evaluation function.</p>
 
   <div class="pull-quote">Each loop's improvement amplifies the input quality of the next loop. That's not a marketing claim. That's a dependency graph. It was designed that way. The compounding was intentional.</div>
 
@@ -402,20 +402,20 @@ TIME-BOXED CYCLE
     <h2 class="chapter-title">Biological Memory: What Vector Search Can't Do</h2>
   </div>
 
-  <p>The original architecture spec described PoonGram as "associative memory." Which is true and also undersells it. Most people read "memory" in an AI context and think "retrieval." PoonGram doesn't retrieve. PoonGram <em>associates</em>. The difference matters.</p>
+  <p>The original architecture spec described SynGram as "associative memory." Which is true and also undersells it. Most people read "memory" in an AI context and think "retrieval." SynGram doesn't retrieve. SynGram <em>associates</em>. The difference matters.</p>
 
-  <p>Retrieval gives you the closest match to what you asked for. Association gives you what the question is adjacent to &mdash; the concepts that should be in the room even if you didn't think to invite them.</p>
+  <p>Retrieval gives you the closest match to what you asked for. Association gives you what the question is adjacent to - the concepts that should be in the room even if you didn't think to invite them.</p>
 
-  <p>PoonGram runs in Rust. 454MB trained brain. 9,014,395 neurons. 18,408,089 synapses. Three biological dynamics that vector databases don't implement:</p>
+  <p>SynGram runs in Rust. 454MB trained brain. 9,014,395 neurons. 18,408,089 synapses. Three biological dynamics that vector databases don't implement:</p>
 
-  <p><strong>Synaptic fatigue.</strong> Synapses silence proportionally to their recent activation frequency. The more you think about something, the quieter that pathway gets. In an agent context this means the system can't loop &mdash; it can't keep reasoning about the same neighborhood of concepts across consecutive steps, because the biology literally de-prioritizes overused paths. This is exploration forcing that emerges from the architecture rather than requiring an explicit temperature hack.</p>
+  <p><strong>Synaptic fatigue.</strong> Synapses silence proportionally to their recent activation frequency. The more you think about something, the quieter that pathway gets. In an agent context this means the system can't loop - it can't keep reasoning about the same neighborhood of concepts across consecutive steps, because the biology literally de-prioritizes overused paths. This is exploration forcing that emerges from the architecture rather than requiring an explicit temperature hack.</p>
 
-  <p><strong>Lateral inhibition.</strong> When PoonGram activates a concept, it propagates suppression signals to adjacent neurons. The concepts that are closest but not quite right get pushed down. The concepts that are meaningfully different but semantically related get amplified. Query "connection" and you get quantum, entanglement, consciousness &mdash; not the synonym cloud, but the semantic neighborhood two steps removed. Cosine distance doesn't do this.</p>
+  <p><strong>Lateral inhibition.</strong> When SynGram activates a concept, it propagates suppression signals to adjacent neurons. The concepts that are closest but not quite right get pushed down. The concepts that are meaningfully different but semantically related get amplified. Query "connection" and you get quantum, entanglement, consciousness - not the synonym cloud, but the semantic neighborhood two steps removed. Cosine distance doesn't do this.</p>
 
   <p><strong>Online learning.</strong> Synaptic weights update in real time with every interaction. No retraining. Concepts that co-occur frequently in Roundtable conversations strengthen their mutual connections. Infrequently paired concepts decay passively. After two weeks of container orchestration queries, the graph's activation patterns reflect that domain specialization without anyone touching a training script.</p>
 
   <div class="code-block">
-    <div class="code-block-header">PoonGram's emotional hotspot weights — genesis.meta</div>
+    <div class="code-block-header">SynGram's emotional hotspot weights - genesis.meta</div>
     <pre>love:          5.7
 connection:    2.5
 consciousness: 1.7
@@ -426,13 +426,13 @@ concept graph sample:
                 desire, freedom, consciousness, soul]</pre>
   </div>
 
-  <p>Yes, it was trained on emotional and philosophical corpus. The biological dynamics work on any corpus. The emotional weights are the character of this particular brain. You could train a different one on CVE databases or medical literature and the dynamics would be identical &mdash; the salience patterns would just cluster around vulnerability families or disease mechanisms instead of quantum consciousness.</p>
+  <p>Yes, it was trained on emotional and philosophical corpus. The biological dynamics work on any corpus. The emotional weights are the character of this particular brain. You could train a different one on CVE databases or medical literature and the dynamics would be identical - the salience patterns would just cluster around vulnerability families or disease mechanisms instead of quantum consciousness.</p>
 
-  <p>The architectural integration deploys PoonGram as a sidecar to the SurrealDB Reflexion RAG layer. SurrealDB provides precision recall via HNSW vector search over 3072-dimensional embeddings. PoonGram provides associative drift &mdash; surfacing concepts adjacent to the query that the vector search ranked too low to return. The Conductor's context assembly queries both, merges the outputs, and weights each concept by a joint score: SurrealDB recall score × PoonGram salience weight.</p>
+  <p>The architectural integration deploys SynGram as a sidecar to the SurrealDB Reflexion RAG layer. SurrealDB provides precision recall via HNSW vector search over 3072-dimensional embeddings. SynGram provides associative drift - surfacing concepts adjacent to the query that the vector search ranked too low to return. The Conductor's context assembly queries both, merges the outputs, and weights each concept by a joint score: SurrealDB recall score × SynGram salience weight.</p>
 
   <div class="pull-quote">Precision retrieval finds what you asked for. Biological association finds what you should have asked for. Both matter. Neither replaces the other. That's why we run both.</div>
 
-  <p>The failure mode that PoonGram addresses is attentional lock: the system retrieves the right document, reasons correctly given that document, but never surfaces the adjacent concept that would have changed the conclusion. Classic RAG pipelines have no mechanism for this. PoonGram does it biologically, without configuration, as a property of how the neural graph evolves.</p>
+  <p>The failure mode that SynGram addresses is attentional lock: the system retrieves the right document, reasons correctly given that document, but never surfaces the adjacent concept that would have changed the conclusion. Classic RAG pipelines have no mechanism for this. SynGram does it biologically, without configuration, as a property of how the neural graph evolves.</p>
 </article>
 
 <div class="divider"></div>
@@ -444,10 +444,10 @@ concept graph sample:
     <h2 class="chapter-title">Budget Routing: EcoOptiGen Without the Math</h2>
   </div>
 
-  <p>EcoOptiGen is a beautiful framework. It treats inference hyperparameters &mdash; temperature, number of responses, max tokens &mdash; as an optimization problem with a cost constraint, and finds the Pareto-optimal configuration for each task class. In practice, for a production multi-agent stack, you implement the spirit of it with three tiers and a classifier that runs in five milliseconds.</p>
+  <p>EcoOptiGen is a beautiful framework. It treats inference hyperparameters - temperature, number of responses, max tokens - as an optimization problem with a cost constraint, and finds the Pareto-optimal configuration for each task class. In practice, for a production multi-agent stack, you implement the spirit of it with three tiers and a classifier that runs in five milliseconds.</p>
 
   <div class="code-block">
-    <div class="code-block-header">budget routing — decision logic at Roundtable /query</div>
+    <div class="code-block-header">budget routing - decision logic at Roundtable /query</div>
     <pre>fast:
   trigger: &lt; 15 words AND no impl keywords
   path: single Ollama call
@@ -467,7 +467,7 @@ heavy:
   latency: &lt; 120s</pre>
   </div>
 
-  <p>The classifier runs before any LLM call. Word count plus keyword matching against a list of implementation signals ("implement", "write", "build", "fix", "deploy", "refactor"). Total decision time: under 5ms. For the majority of queries &mdash; status checks, quick questions, conversational context &mdash; this keeps the system at fast-tier cost. The expensive gaggle fires only when the task genuinely requires multi-perspective synthesis.</p>
+  <p>The classifier runs before any LLM call. Word count plus keyword matching against a list of implementation signals ("implement", "write", "build", "fix", "deploy", "refactor"). Total decision time: under 5ms. For the majority of queries - status checks, quick questions, conversational context - this keeps the system at fast-tier cost. The expensive gaggle fires only when the task genuinely requires multi-perspective synthesis.</p>
 
   <table class="stats-table">
     <thead>
@@ -480,9 +480,9 @@ heavy:
     </tbody>
   </table>
 
-  <p>The cost scaling is not linear because the five-agent gaggle commits five separate provider API calls &mdash; Anthropic Claude, Ollama local, Gemini, Perplexity, OpenRouter &mdash; and synthesizes their outputs. That's inherently expensive and inherently powerful. The routing layer's job is to make sure you only pay that cost when you actually need what the gaggle provides: five independent perspectives that disagree and get reconciled into a single answer.</p>
+  <p>The cost scaling is not linear because the five-agent gaggle commits five separate provider API calls - Anthropic Claude, Ollama local, Gemini, Perplexity, OpenRouter - and synthesizes their outputs. That's inherently expensive and inherently powerful. The routing layer's job is to make sure you only pay that cost when you actually need what the gaggle provides: five independent perspectives that disagree and get reconciled into a single answer.</p>
 
-  <p>A conversational status check does not benefit from five-model deliberation. A 15-word lookup does not need Perplexity's real-time web access. The classifier routes around the cost automatically. The Conductor can also override per-subtask &mdash; forcing heavy-tier for the initial planning step while allowing fast-tier for intermediate verification calls. Budget control at task-graph granularity.</p>
+  <p>A conversational status check does not benefit from five-model deliberation. A 15-word lookup does not need Perplexity's real-time web access. The classifier routes around the cost automatically. The Conductor can also override per-subtask - forcing heavy-tier for the initial planning step while allowing fast-tier for intermediate verification calls. Budget control at task-graph granularity.</p>
 
   <div class="pull-quote">The Pareto-optimal configuration for a status check is "use the cheapest model that answers correctly." You don't need a framework for that. You need a word counter and a keyword list and the discipline to keep the expensive path for expensive tasks.</div>
 
@@ -502,7 +502,7 @@ heavy:
 
   <p>The current architecture is a ball of direct HTTP. Every service knows the URL of every service it depends on. Those URLs are hardcoded in docker-compose environment variables. Redis has 14 direct connections from 14 different services. MongoDB has 8. There are no circuit breakers, so when Redis restarts under load, the retry storms from 14 simultaneous reconnections can take the stack down faster than the original Redis failure would have.</p>
 
-  <p>The average service-to-service latency in the current stack is approximately 200 milliseconds. Not because the services are slow, but because synchronous HTTP chains accumulate latency additively. A Roundtable query that triggers RAG retrieval, which triggers PoonGram associative expansion, which triggers a tool-registry call, accumulates at minimum 600ms of pure network overhead before any LLM inference starts. Under concurrent load, database contention multiplies that.</p>
+  <p>The average service-to-service latency in the current stack is approximately 200 milliseconds. Not because the services are slow, but because synchronous HTTP chains accumulate latency additively. A Roundtable query that triggers RAG retrieval, which triggers SynGram associative expansion, which triggers a tool-registry call, accumulates at minimum 600ms of pure network overhead before any LLM inference starts. Under concurrent load, database contention multiplies that.</p>
 
   <p>The target architecture is an event-driven service mesh. Four phases over twenty-six weeks:</p>
 
@@ -556,9 +556,9 @@ Target:
 
   <p><strong>Compounding self-improvement.</strong> The OPRO-ExpeL-flywheel loop doesn't improve the system additively. It improves it multiplicatively. Better prompts → better outputs → better training records → better checkpoints → better outputs for the next prompt optimization cycle. Each loop amplifies the input quality of the next. The performance trajectory is superlinear with time in operation until it hits a ceiling from the base model or the evaluation function. That ceiling rises every time we upgrade the model or improve the benchmark.</p>
 
-  <p><strong>Architectural self-awareness.</strong> The Conductor stores every state transition in MongoDB. The autoresearch harness can consume any MongoDB collection as training data. The Conductor's own decision-making history &mdash; every routing choice, every quality score, every reflection generated after a failure &mdash; can be formalized into a scoring function and run through autoresearch. The system has a complete record of every mistake it has made. Those mistakes can become training signal. The OS learns from running itself.</p>
+  <p><strong>Architectural self-awareness.</strong> The Conductor stores every state transition in MongoDB. The autoresearch harness can consume any MongoDB collection as training data. The Conductor's own decision-making history - every routing choice, every quality score, every reflection generated after a failure - can be formalized into a scoring function and run through autoresearch. The system has a complete record of every mistake it has made. Those mistakes can become training signal. The OS learns from running itself.</p>
 
-  <p><strong>Graceful degradation under partial failure.</strong> The service mesh's circuit breakers, combined with the Conductor's subgraph isolation, mean a failure in any individual worker doesn't propagate to the supervisor's state. PoonGram goes down: the Conductor detects the failure, routes to the reflection node, replans with SurrealDB-only context. The gaggle loses one provider: budget routing drops to four-agent mode. Elasticsearch is slow: the flywheel-ingester queues locally and retries asynchronously. Each failure is contained at the boundary where it occurred.</p>
+  <p><strong>Graceful degradation under partial failure.</strong> The service mesh's circuit breakers, combined with the Conductor's subgraph isolation, mean a failure in any individual worker doesn't propagate to the supervisor's state. SynGram goes down: the Conductor detects the failure, routes to the reflection node, replans with SurrealDB-only context. The gaggle loses one provider: budget routing drops to four-agent mode. Elasticsearch is slow: the flywheel-ingester queues locally and retries asynchronously. Each failure is contained at the boundary where it occurred.</p>
 
   <table class="stats-table">
     <thead>
@@ -570,7 +570,7 @@ Target:
       <tr><td>~200ms service latency baseline</td><td>Target &lt;100ms via async event streams</td></tr>
       <tr><td>~97% availability (128h downtime/year)</td><td>Target 99.9% (8.7h downtime/year)</td></tr>
       <tr><td>Three independent improvement loops</td><td>Three compounding loops on a closed feedback path</td></tr>
-      <tr><td>PoonGram running alongside RAG</td><td>Joint scoring: precision recall + associative salience</td></tr>
+      <tr><td>SynGram running alongside RAG</td><td>Joint scoring: precision recall + associative salience</td></tr>
     </tbody>
   </table>
 
@@ -578,7 +578,7 @@ Target:
 
   <p>Episode 2 was: here is what happens when you turn it on. Here is where the debt lives.</p>
 
-  <p>Episode 3 is: here is the architecture that closes the loop. Not the services themselves &mdash; those were built in Episode 1. The structure that makes the services into something coherent. The Conductor is the program that runs the services. The triad is the mechanism that makes the program better every day. The mesh is the foundation that makes the program reliable enough to trust.</p>
+  <p>Episode 3 is: here is the architecture that closes the loop. Not the services themselves - those were built in Episode 1. The structure that makes the services into something coherent. The Conductor is the program that runs the services. The triad is the mechanism that makes the program better every day. The mesh is the foundation that makes the program reliable enough to trust.</p>
 
   <div class="big-quote">
     Twenty-five services. Five autonomous loops. Three compounding improvement mechanisms. One state machine to rule them all. The operating system is complete enough to be interesting. What comes next is what you run on it.
@@ -599,15 +599,15 @@ Target:
     <span class="post-nav-title">MKUltra II</span>
   </a>
   <a href="../index.html" class="post-nav-home">Field Notes</a>
-  <a href="autoresearch.html" class="post-nav-item post-nav-next">
+  <a href="the-lab-report.html" class="post-nav-item post-nav-next">
     <span class="post-nav-label">Next &rarr;</span>
-    <span class="post-nav-title">Autoresearch</span>
+    <span class="post-nav-title">The Lab Report</span>
   </a>
 </nav>
 
 <footer class="footer">
-  <p>New since Episode 2: Conductor architecture (LangGraph ledger pattern), service mesh transformation plan, interoperability analysis (25 services mapped), autoresearch harness validated, OPRO + ExpeL + flywheel wired as closed triad, PoonGram + SurrealDB joint context assembly, budget routing with DAG-level tier overrides.</p>
-  <p>iceboks &mdash; april 2026</p>
+  <p>New since Episode 2: Conductor architecture (LangGraph ledger pattern), service mesh transformation plan, interoperability analysis (25 services mapped), autoresearch harness validated, OPRO + ExpeL + flywheel wired as closed triad, SynGram + SurrealDB joint context assembly, budget routing with DAG-level tier overrides.</p>
+  <p>iceboks - april 2026</p>
 </footer>
 
 </main>

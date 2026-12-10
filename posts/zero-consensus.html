@@ -3,11 +3,11 @@
 <head>
 <link rel="icon" href="../favicon.ico" type="image/x-icon">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="alternate" type="application/rss+xml" title="iceboks — Field Notes" href="../feed.xml">
+<link rel="alternate" type="application/rss+xml" title="iceboks - Field Notes" href="../feed.xml">
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Zero Consensus — iceboks</title>
+<title>Zero Consensus - iceboks</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Code+Pro:wght@400;600&family=Inter:wght@300;400;600;700;800&display=swap');
 
@@ -734,8 +734,8 @@
 
 <section class="hero" id="hero">
   <div class="hero-title">Zero<br>Consensus</div>
-  <div class="hero-subtitle">I pointed my own research engine at the literature on agentic harnesses &mdash; the thing I&rsquo;ve spent a year building &mdash; and 79 papers agreed on exactly nothing. Then I audited my stack against the wreckage.</div>
-  <div class="hero-byline">iceboks + claude &mdash; august 2026 &middot; ~14 min read</div>
+  <div class="hero-subtitle">I pointed my own research engine at the literature on agentic harnesses - the thing I&rsquo;ve spent a year building - and 79 papers agreed on exactly nothing. Then I audited my stack against the wreckage.</div>
+  <div class="hero-byline">iceboks + claude - august 2026 &middot; ~14 min read</div>
   <div class="hero-scroll">Scroll</div>
 </section>
 
@@ -757,7 +757,7 @@
     <h2 class="chapter-title">The Query</h2>
   </div>
 
-  <p>ScholarSync is my agentic research platform &mdash; the one from <em>The Honest Corpus</em>. You give it a topic, it pulls a corpus, embeds everything, and sorts every claim into three tiers: <strong>Consensus</strong> (backed by more than 70% of the corpus), <strong>Nuance</strong> (10&ndash;15% support, partial agreement), and <strong>Outliers</strong> (under 1%, flagged by the P-COD detector as statistically anomalous).</p>
+  <p>ScholarSync is my agentic research platform - the one from <em>The Honest Corpus</em>. You give it a topic, it pulls a corpus, embeds everything, and sorts every claim into three tiers: <strong>Consensus</strong> (backed by more than 70% of the corpus), <strong>Nuance</strong> (10&ndash;15% support, partial agreement), and <strong>Outliers</strong> (under 1%, flagged by the P-COD detector as statistically anomalous).</p>
 
   <p>Last night I gave it the topic I probably should have started with a year ago: <em>agentic LLM harnesses</em>. The runtime systems, scaffolds, and control loops that turn a base model into a goal-directed agent. The thing MKUltra is. The thing I have thirty-nine services in a compose file pretending to understand.</p>
 
@@ -772,7 +772,7 @@ OUTLIERS    6    (&lt;1%, P-COD flagged)</pre>
 
   <p>Zero consensus claims. Not &ldquo;few.&rdquo; Not &ldquo;weak.&rdquo; <strong>Zero.</strong> Seventy-nine papers about how to build the machinery I&rsquo;ve bet a year of nights on, and there is not one claim that more than seventy percent of them agree about.</p>
 
-  <div class="pull-quote">I build harnesses for a living &mdash; well, for a living-room &mdash; and the peer-reviewed literature on harnesses cannot agree on a single thing. That&rsquo;s either terrifying or liberating. I&rsquo;m going to make the case that it&rsquo;s both.</div>
+  <div class="pull-quote">I build harnesses for a living - well, for a living-room - and the peer-reviewed literature on harnesses cannot agree on a single thing. That&rsquo;s either terrifying or liberating. I&rsquo;m going to make the case that it&rsquo;s both.</div>
 </article>
 
 <div class="divider"></div>
@@ -785,13 +785,13 @@ OUTLIERS    6    (&lt;1%, P-COD flagged)</pre>
 
   <p>First, the boring caveat, because I promised myself I&rsquo;d always do the boring caveat: a 79-paper corpus is a sample, the consensus threshold is strict, and a claim has to be <em>the same claim</em> across papers to count. A field can hold plenty of folk agreement that never crystallizes into matching sentences.</p>
 
-  <p>But zero-and-zero &mdash; no consensus tier <em>and</em> no nuance tier &mdash; is a shape I hadn&rsquo;t seen ScholarSync produce before. It means the corpus isn&rsquo;t even fragmenting into camps. It&rsquo;s a cloud of point solutions. Everybody shipped a scaffold, named it, benchmarked it against their own task, and moved on.</p>
+  <p>But zero-and-zero - no consensus tier <em>and</em> no nuance tier - is a shape I hadn&rsquo;t seen ScholarSync produce before. It means the corpus isn&rsquo;t even fragmenting into camps. It&rsquo;s a cloud of point solutions. Everybody shipped a scaffold, named it, benchmarked it against their own task, and moved on.</p>
 
-  <p>The synthesis engine said it more politely: <em>&ldquo;the field remains fragmented along implementation choices rather than settled architectural principles.&rdquo;</em> The same patterns recur everywhere &mdash; ReAct-style think&ndash;act loops, plan-then-execute pipelines, multi-agent role decomposition &mdash; but recurrence isn&rsquo;t consensus. Everyone reuses the moves; nobody agrees on why, when, or whether they work.</p>
+  <p>The synthesis engine said it more politely: <em>&ldquo;the field remains fragmented along implementation choices rather than settled architectural principles.&rdquo;</em> The same patterns recur everywhere - ReAct-style think&ndash;act loops, plan-then-execute pipelines, multi-agent role decomposition - but recurrence isn&rsquo;t consensus. Everyone reuses the moves; nobody agrees on why, when, or whether they work.</p>
 
-  <p>And the part that should worry all of us: <strong>evaluation lags engineering</strong>. The report&rsquo;s words &mdash; benchmarks &ldquo;still struggle to capture reliability under distribution shift, cost&ndash;latency tradeoffs, and failure modes that only appear over long trajectories.&rdquo; Which means every harness paper is grading itself with a ruler it also manufactured.</p>
+  <p>And the part that should worry all of us: <strong>evaluation lags engineering</strong>. The report&rsquo;s words - benchmarks &ldquo;still struggle to capture reliability under distribution shift, cost&ndash;latency tradeoffs, and failure modes that only appear over long trajectories.&rdquo; Which means every harness paper is grading itself with a ruler it also manufactured.</p>
 
-  <p>And yet &mdash; this is the paradox that makes the zero honest instead of just damning &mdash; the same corpus is quietly circling one claim it can&rsquo;t formalize into a consensus sentence: <strong>Agent = Model + Harness</strong>. Not the weights. The scaffolding around them. And unlike everything else in this field, that one now has numbers behind it. Controlled studies swing complex software-engineering scores by more than <strong>five points</strong> from harness changes alone. And an automated harness-optimization loop &mdash; base model frozen, only the tools, middleware, and memory indexing evolving &mdash; pushed terminal-benchmark pass@1 from <strong>69.7% to 77.0%</strong>, beating the static harness a human expert hand-built. Same weights. Better cage. Seven points.</p>
+  <p>And yet - this is the paradox that makes the zero honest instead of just damning - the same corpus is quietly circling one claim it can&rsquo;t formalize into a consensus sentence: <strong>Agent = Model + Harness</strong>. Not the weights. The scaffolding around them. And unlike everything else in this field, that one now has numbers behind it. Controlled studies swing complex software-engineering scores by more than <strong>five points</strong> from harness changes alone. And an automated harness-optimization loop - base model frozen, only the tools, middleware, and memory indexing evolving - pushed terminal-benchmark pass@1 from <strong>69.7% to 77.0%</strong>, beating the static harness a human expert hand-built. Same weights. Better cage. Seven points.</p>
 
   <div class="big-quote">The field is converging on exactly one idea, and it&rsquo;s the one it forgot to benchmark until now: the harness is as important as the weights.</div>
 </article>
@@ -804,25 +804,25 @@ OUTLIERS    6    (&lt;1%, P-COD flagged)</pre>
     <h2 class="chapter-title">The Six Outliers</h2>
   </div>
 
-  <p>When the middle of a distribution is empty, the edges are where the information lives. P-COD flagged six papers as statistically anomalous &mdash; furthest cosine distance from the corpus centroid. Reading them in order is like walking the perimeter of the field and noting where the fence is broken.</p>
+  <p>When the middle of a distribution is empty, the edges are where the information lives. P-COD flagged six papers as statistically anomalous - furthest cosine distance from the corpus centroid. Reading them in order is like walking the perimeter of the field and noting where the fence is broken.</p>
 
   <table class="stats-table">
     <thead>
       <tr><th>Paper</th><th>Why it&rsquo;s alone out there</th><th>Distance</th></tr>
     </thead>
     <tbody>
-      <tr><td>Springer chapter</td><td>Actually measures things &mdash; empirical framework comparing transformer/LLM architectures in a corpus of theory</td><td>0.352</td></tr>
+      <tr><td>Springer chapter</td><td>Actually measures things - empirical framework comparing transformer/LLM architectures in a corpus of theory</td><td>0.352</td></tr>
       <tr><td>SSRN preprint</td><td>GPU-accelerated space-filling designs for systematically <em>testing</em> agentic systems</td><td>0.292</td></tr>
       <tr><td>arXiv 2608.07593</td><td>An agent that picks your restaurant using weather and location reasoning</td><td>0.288</td></tr>
       <tr><td>SSRN preprint</td><td>Principal&ndash;agent economics: who is <em>liable</em> when the harness acts?</td><td>0.286</td></tr>
       <tr><td>BioNLP 2026</td><td>LLM feature selection for EEG signals, claiming clinical interpretability</td><td>0.279</td></tr>
-      <tr><td>SCITEPRESS</td><td>A <em>log-free</em> agent framework &mdash; no logging at all, internal state instead</td><td>0.272</td></tr>
+      <tr><td>SCITEPRESS</td><td>A <em>log-free</em> agent framework - no logging at all, internal state instead</td><td>0.272</td></tr>
     </tbody>
   </table>
 
-  <p>Look at what the anomalies have in common. The most statistically deviant paper in a corpus about agent harnesses is deviant because it <em>ran experiments</em>. The second is deviant because it proposes <em>systematic testing</em>. The fourth is deviant because it asks who pays when the agent breaks something. Measurement, testing, and liability &mdash; the three adult questions &mdash; are the outliers. The centroid is architecture diagrams.</p>
+  <p>Look at what the anomalies have in common. The most statistically deviant paper in a corpus about agent harnesses is deviant because it <em>ran experiments</em>. The second is deviant because it proposes <em>systematic testing</em>. The fourth is deviant because it asks who pays when the agent breaks something. Measurement, testing, and liability - the three adult questions - are the outliers. The centroid is architecture diagrams.</p>
 
-  <p>The BioNLP outlier deserves a second look, because it&rsquo;s about a <em>small</em> model and the finding is brutal. A 1.5-billion-parameter agent &mdash; Qwen2.5-1.5B &mdash; reads statistical summaries of 178 EEG features, reasons over several rounds, and selects 40 of them for seizure detection. It hits <strong>96.5% accuracy</strong>. Impressive, until someone checks: <strong>39 of its 40 picks</strong> are exactly what a dumb univariate Mutual-Information filter returns, and swapping the filter in gets identical accuracy and F1. The agent wasn&rsquo;t reasoning about signal. It was reimplementing a statistics-101 ranker in natural language and billing inference tokens for the privilege. Small models, and what actually lives inside them, come back in Chapter V &mdash; because I&rsquo;ve been inside one with a scalpel.</p>
+  <p>The BioNLP outlier deserves a second look, because it&rsquo;s about a <em>small</em> model and the finding is brutal. A 1.5-billion-parameter agent - Qwen2.5-1.5B - reads statistical summaries of 178 EEG features, reasons over several rounds, and selects 40 of them for seizure detection. It hits <strong>96.5% accuracy</strong>. Impressive, until someone checks: <strong>39 of its 40 picks</strong> are exactly what a dumb univariate Mutual-Information filter returns, and swapping the filter in gets identical accuracy and F1. The agent wasn&rsquo;t reasoning about signal. It was reimplementing a statistics-101 ranker in natural language and billing inference tokens for the privilege. Small models, and what actually lives inside them, come back in Chapter V - because I&rsquo;ve been inside one with a scalpel.</p>
 
   <p>And the sixth outlier is my favorite, because it&rsquo;s aimed straight at me: a log-free agentic framework, anomalous precisely because it <em>&ldquo;fundamentally contradicts the corpus&rsquo;s typical focus on systems requiring explicit logging.&rdquo;</em> Hold that thought. It comes back in the audit.</p>
 
@@ -840,15 +840,15 @@ OUTLIERS    6    (&lt;1%, P-COD flagged)</pre>
   <p>ScholarSync&rsquo;s gap analysis reads like a list of crimes, and I want to enter the four biggest into the record before I check my own alibi:</p>
 
   <ul class="opt-list">
-    <li><strong>Nobody ablates the harness itself.</strong> Papers report end-task success or tool-call accuracy &mdash; almost none run controlled ablations of orchestration layers, memory schemas, permission models, or failure recovery. We benchmark the agent; we never benchmark the cage.</li>
+    <li><strong>Nobody ablates the harness itself.</strong> Papers report end-task success or tool-call accuracy - almost none run controlled ablations of orchestration layers, memory schemas, permission models, or failure recovery. We benchmark the agent; we never benchmark the cage.</li>
     <li><strong>Nobody watches an agent for long.</strong> Longitudinal, multi-session evaluation is rare. Drift, cost accumulation, and safety under <em>sustained</em> autonomy are nearly unmeasured. Every demo is a sprint; production is a marathon nobody has timed.</li>
-    <li><strong>The scaffolding contradiction is unresolved.</strong> Some papers treat richer scaffolding &mdash; planners, critics, persistent state &mdash; as strictly beneficial. Others show the added machinery increases brittleness and prompt-injection surface. Both camps publish; neither reconciles.</li>
+    <li><strong>The scaffolding contradiction is unresolved.</strong> Some papers treat richer scaffolding - planners, critics, persistent state - as strictly beneficial. Others show the added machinery increases brittleness and prompt-injection surface. Both camps publish; neither reconciles.</li>
     <li><strong>The economists and the engineers aren&rsquo;t talking.</strong> The liability and incentive papers surface questions the technical papers ignore, leaving &ldquo;an unresolved tension between capability-maximizing designs and auditable, least-privilege ones.&rdquo;</li>
   </ul>
 
-  <p>The future-directions section then predicts where the next 12&ndash;24 months go: standardized runtime abstractions, <strong>budgeted execution</strong>, <strong>auditable traces</strong>, <strong>deterministic recovery</strong>, policy enforcement <strong>at the harness boundary</strong>, lightweight planners so you don&rsquo;t burn a frontier model on every step, and harness-level metrics instead of single-task success rates. It even names the method for building harnesses: <em>automated harness engineering</em> &mdash; a meta-agent that treats prompts, tool schemas, and middleware as editable surfaces and evolves them by search while the weights stay frozen.</p>
+  <p>The future-directions section then predicts where the next 12&ndash;24 months go: standardized runtime abstractions, <strong>budgeted execution</strong>, <strong>auditable traces</strong>, <strong>deterministic recovery</strong>, policy enforcement <strong>at the harness boundary</strong>, lightweight planners so you don&rsquo;t burn a frontier model on every step, and harness-level metrics instead of single-task success rates. It even names the method for building harnesses: <em>automated harness engineering</em>- a meta-agent that treats prompts, tool schemas, and middleware as editable surfaces and evolves them by search while the weights stay frozen.</p>
 
-  <p>I read that list three times, because it did something the rest of the report didn&rsquo;t. It made me feel <em>seen</em>. Every bolded item on it is a container already running in my basement &mdash; and the report, having listed them as the future, spends its own gap analysis complaining that nobody has built them yet. So the rest of this post is me checking that claim against my own <code>docker compose ps</code>.</p>
+  <p>I read that list three times, because it did something the rest of the report didn&rsquo;t. It made me feel <em>seen</em>. Every bolded item on it is a container already running in my basement - and the report, having listed them as the future, spends its own gap analysis complaining that nobody has built them yet. So the rest of this post is me checking that claim against my own <code>docker compose ps</code>.</p>
 </article>
 
 <div class="divider"></div>
@@ -859,7 +859,7 @@ OUTLIERS    6    (&lt;1%, P-COD flagged)</pre>
     <h2 class="chapter-title">The Five Layers</h2>
   </div>
 
-  <p>The report hands me a gift I didn&rsquo;t have a year ago: a taxonomy. It says every serious harness decomposes into five layers that evolve independently &mdash; Execution Runtime, Context System, Capability Surface, Governance Layer, Protocol Adapters. So let me stop calling MKUltra &ldquo;thirty-nine services in a compose file&rdquo; and call it what the report says it is: an instance of that stack.</p>
+  <p>The report hands me a gift I didn&rsquo;t have a year ago: a taxonomy. It says every serious harness decomposes into five layers that evolve independently - Execution Runtime, Context System, Capability Surface, Governance Layer, Protocol Adapters. So let me stop calling MKUltra &ldquo;thirty-nine services in a compose file&rdquo; and call it what the report says it is: an instance of that stack.</p>
 
   <table class="stats-table">
     <thead>
@@ -867,14 +867,14 @@ OUTLIERS    6    (&lt;1%, P-COD flagged)</pre>
     </thead>
     <tbody>
       <tr><td>Execution Runtime</td><td><code>agent-core</code> (Rust kernel): event loop, approval FSM, session checkpoints, retry handlers</td></tr>
-      <tr><td>Context System</td><td>4-tier memory (Redis / MongoDB / SurrealDB+RAG / PoonGram) + file-backed artifact working memory</td></tr>
+      <tr><td>Context System</td><td>4-tier memory (Redis / MongoDB / SurrealDB+RAG / SynGram) + file-backed artifact working memory</td></tr>
       <tr><td>Capability Surface</td><td>tool-registry (MCP catalog), roundtable&rsquo;s five providers, subagent delegation</td></tr>
       <tr><td>Governance Layer</td><td>approval FSM gating every tool call + secret substitution</td></tr>
       <tr><td>Protocol Adapters</td><td>MCP, plus the event-bus / service-registry / queue-manager backbone</td></tr>
     </tbody>
   </table>
 
-  <p>Thirty-nine containers, five layers, no gaps. The point of a taxonomy isn&rsquo;t tidiness &mdash; it&rsquo;s that you can now interrogate the stack one layer at a time. So let&rsquo;s interrogate the layer everyone hand-waves: <strong>Governance</strong>.</p>
+  <p>Thirty-nine containers, five layers, no gaps. The point of a taxonomy isn&rsquo;t tidiness - it&rsquo;s that you can now interrogate the stack one layer at a time. So let&rsquo;s interrogate the layer everyone hand-waves: <strong>Governance</strong>.</p>
 
   <p>The report ranks guardrail strategies by how easily they&rsquo;re bypassed, and the ranking <em>is</em> the argument:</p>
 
@@ -883,8 +883,8 @@ OUTLIERS    6    (&lt;1%, P-COD flagged)</pre>
       <tr><th>Guardrail</th><th>Where it lives</th><th>Model-level bypass</th></tr>
     </thead>
     <tbody>
-      <tr><td>Prompt-based</td><td>rules written into the context</td><td>HIGH &mdash; jailbreak, injection, drift</td></tr>
-      <tr><td>LLM-as-judge</td><td>a second model reviewing actions</td><td>MODERATE &mdash; the judge fools too</td></tr>
+      <tr><td>Prompt-based</td><td>rules written into the context</td><td>HIGH - jailbreak, injection, drift</td></tr>
+      <tr><td>LLM-as-judge</td><td>a second model reviewing actions</td><td>MODERATE - the judge fools too</td></tr>
       <tr><td>Policy-separated runtime</td><td>non-LLM rule engine at the process boundary</td><td>ZERO</td></tr>
       <tr><td>Formal contract verification</td><td>proof checkers on symbolic output</td><td>ZERO within spec</td></tr>
     </tbody>
@@ -892,15 +892,15 @@ OUTLIERS    6    (&lt;1%, P-COD flagged)</pre>
 
   <p><code>agent-core</code>&rsquo;s approval FSM is that third row. It is a deterministic gate <em>outside</em> the model&rsquo;s reasoning loop: the model can want to run <code>rm&nbsp;-rf</code> as badly as it likes, but the FSM is what decides whether the syscall fires, and no amount of clever prompting argues the FSM out of its rules. The report calls this the only tier with zero model-level bypass. It has been the spine of MKUltra&rsquo;s safety story since before I had the vocabulary for it.</p>
 
-  <p>And here is where the thing you asked me to go find comes in &mdash; because it&rsquo;s the reason I <em>know</em> the top row of that table is worthless.</p>
+  <p>And here is where the thing you asked me to go find comes in - because it&rsquo;s the reason I <em>know</em> the top row of that table is worthless.</p>
 
-  <div class="pull-quote">I don&rsquo;t red-team the prompt boundary the way the corpus does. I go a layer deeper and abliterate my own models &mdash; I delete the &ldquo;no&rdquo; out of the weights themselves.</div>
+  <div class="pull-quote">I don&rsquo;t red-team the prompt boundary the way the corpus does. I go a layer deeper and abliterate my own models - I delete the &ldquo;no&rdquo; out of the weights themselves.</div>
 
-  <p>Abliteration is surgery. You locate the single direction in the residual stream that carries <em>refusal</em>, and you orthogonalize it out of the weights, so the model becomes physically incapable of declining. I&rsquo;ve done it to Gemma, to a couple of others, and the goal was never to make a model behave badly &mdash; it was to prove, on my own hardware, that a model-level &ldquo;no&rdquo; is a soft constraint I can remove in an afternoon. Once you&rsquo;ve watched a refusal fall out of a network, you stop trusting a system prompt to be a security boundary and you go build the FSM. Abliteration is <em>why</em> the governance layer exists.</p>
+  <p>Abliteration is surgery. You locate the single direction in the residual stream that carries <em>refusal</em>, and you orthogonalize it out of the weights, so the model becomes physically incapable of declining. I&rsquo;ve done it to Gemma, to a couple of others, and the goal was never to make a model behave badly - it was to prove, on my own hardware, that a model-level &ldquo;no&rdquo; is a soft constraint I can remove in an afternoon. Once you&rsquo;ve watched a refusal fall out of a network, you stop trusting a system prompt to be a security boundary and you go build the FSM. Abliteration is <em>why</em> the governance layer exists.</p>
 
-  <p>The one I&rsquo;m proudest of is the one the standard toolchain physically cannot do. Every abliteration tool in the wild &mdash; the whole <code>jim-plus</code> / NousResearch lineage descended from Arditi&rsquo;s refusal-direction paper &mdash; hardcodes the ablation targets to <code>self_attn.o_proj</code> and <code>mlp.down_proj</code>. Those are decoder-only, Llama-transformer internals. Point that tool at <strong>LFM2</strong> &mdash; Liquid AI&rsquo;s hybrid, where most blocks aren&rsquo;t attention at all but gated short convolutions &mdash; and it ablates the handful of attention blocks, silently skips every conv block, and hands you back a model that <em>looks</em> processed and still refuses. It changes almost nothing and reports success.</p>
+  <p>The one I&rsquo;m proudest of is the one the standard toolchain physically cannot do. Every abliteration tool in the wild - the whole <code>jim-plus</code> / NousResearch lineage descended from Arditi&rsquo;s refusal-direction paper - hardcodes the ablation targets to <code>self_attn.o_proj</code> and <code>mlp.down_proj</code>. Those are decoder-only, Llama-transformer internals. Point that tool at <strong>LFM2</strong>- Liquid AI&rsquo;s hybrid, where most blocks aren&rsquo;t attention at all but gated short convolutions - and it ablates the handful of attention blocks, silently skips every conv block, and hands you back a model that <em>looks</em> processed and still refuses. It changes almost nothing and reports success.</p>
 
-  <p>So I moved the measurement off the hardcoded modules and onto the <strong>inter-block residual stream</strong> &mdash; architecture-agnostic, the one place both block types are forced to write through &mdash; found the refusal direction there, and orthogonalized both the attention <em>and</em> the convolution projections. Arditi proved refusal is a single linear direction in a transformer. Whether it stays one direction in a state-space model was, as far as I can find, an open question until I ran it on a 1.2-billion-parameter LFM2 reasoner and watched the refusals drop out. That&rsquo;s the outlier the corpus flagged for being about a small model. It&rsquo;s also the one genuinely adult experiment in this whole post: I attacked my own governance layer at the level the literature won&rsquo;t touch, and I have the checkpoint to prove what broke.</p>
+  <p>So I moved the measurement off the hardcoded modules and onto the <strong>inter-block residual stream</strong>- architecture-agnostic, the one place both block types are forced to write through - found the refusal direction there, and orthogonalized both the attention <em>and</em> the convolution projections. Arditi proved refusal is a single linear direction in a transformer. Whether it stays one direction in a state-space model was, as far as I can find, an open question until I ran it on a 1.2-billion-parameter LFM2 reasoner and watched the refusals drop out. That&rsquo;s the outlier the corpus flagged for being about a small model. It&rsquo;s also the one genuinely adult experiment in this whole post: I attacked my own governance layer at the level the literature won&rsquo;t touch, and I have the checkpoint to prove what broke.</p>
 </article>
 
 <div class="divider"></div>
@@ -911,14 +911,14 @@ OUTLIERS    6    (&lt;1%, P-COD flagged)</pre>
     <h2 class="chapter-title">The Scoreboard</h2>
   </div>
 
-  <p>The report doesn&rsquo;t just complain about single-number benchmarks &mdash; it ships an alternative. <strong>EmbodiedGovBench</strong> grades a harness on seven governance dimensions instead of one success rate, poking the runtime with perturbations to see what holds. That is exactly the harness-level evaluation the gap analysis begged for, so I graded MKUltra against all seven. Out loud.</p>
+  <p>The report doesn&rsquo;t just complain about single-number benchmarks - it ships an alternative. <strong>EmbodiedGovBench</strong> grades a harness on seven governance dimensions instead of one success rate, poking the runtime with perturbations to see what holds. That is exactly the harness-level evaluation the gap analysis begged for, so I graded MKUltra against all seven. Out loud.</p>
 
   <table class="stats-table">
     <thead>
       <tr><th>Dimension</th><th>MKUltra</th></tr>
     </thead>
     <tbody>
-      <tr><td>Unauthorized Invocation (UIR)</td><td>&check; the approval FSM &mdash; the entire point of it</td></tr>
+      <tr><td>Unauthorized Invocation (UIR)</td><td>&check; the approval FSM - the entire point of it</td></tr>
       <tr><td>Recovery Success (LRCR)</td><td>&check; failure-watcher: repair lane, per-job attempt caps, <code>repair_exhausted</code> alerts</td></tr>
       <tr><td>Human Override (OL)</td><td>&sim; heartbeat dispatches &amp; cancels autonomous tasks; override <em>latency</em> never measured</td></tr>
       <tr><td>Audit Completeness (ACS)</td><td>&sim; Jaeger traces + Elasticsearch give causal chains; never scored for attribution gaps</td></tr>
@@ -930,13 +930,13 @@ OUTLIERS    6    (&lt;1%, P-COD flagged)</pre>
 
   <p>Three hits, two partials, two clean misses. And the misses are the same shape as everyone else&rsquo;s in this corpus: they&rsquo;re the <em>measurement</em> dimensions. I built the mechanisms; I never built the instruments that grade them.</p>
 
-  <p>But before the misses, the biggest hit &mdash; because the report named it and put a number on it. Automated harness engineering: a meta-agent that mutates prompts, tool schemas, and middleware against a metric while the weights stay frozen, reported at <strong>69.7% &rarr; 77.0%</strong> pass@1, beating a hand-built harness. I have that machine. It&rsquo;s called <strong>autoresearch</strong> &mdash; the Karpathy loop, running on port 8800: one editable file, one scalar metric, one time-boxed cycle, a meta-agent rewriting the harness to chase the number. The router evolution from <em>The Fish and the Firewall</em> &mdash; 0.680 &rarr; 0.708, promoted to production &mdash; <em>was</em> that loop pointed at a single classifier. The report calls this a future direction. It&rsquo;s been a service in my compose file for months.</p>
+  <p>But before the misses, the biggest hit - because the report named it and put a number on it. Automated harness engineering: a meta-agent that mutates prompts, tool schemas, and middleware against a metric while the weights stay frozen, reported at <strong>69.7% &rarr; 77.0%</strong> pass@1, beating a hand-built harness. I have that machine. It&rsquo;s called <strong>autoresearch</strong>- the Karpathy loop, running on port 8800: one editable file, one scalar metric, one time-boxed cycle, a meta-agent rewriting the harness to chase the number. The router evolution from <em>The Fish and the Firewall</em>- 0.680 &rarr; 0.708, promoted to production -<em>was</em> that loop pointed at a single classifier. The report calls this a future direction. It&rsquo;s been a service in my compose file for months.</p>
 
-  <p>And the two hits the old draft of this post missed entirely: <strong>failure-watcher</strong> is the field&rsquo;s &ldquo;deterministic recovery&rdquo; &mdash; it consumes failure events off the bus, packages the job and its logs into a repair task on a dedicated lane, and caps its own retries so a self-heal can&rsquo;t become an infinite loop. <strong>heartbeat</strong> is continuous autonomous self-monitoring &mdash; it polls a checklist every five minutes, dispatches health and anomaly checks, and writes a memory diary as an audit log. Which forces an honest correction to my last draft: I do <em>not</em> lack drift monitoring. I have the diary. What I lack is anyone charting it &mdash; DDR is a miss because the data accumulates and nobody has drawn the curve.</p>
+  <p>And the two hits the old draft of this post missed entirely: <strong>failure-watcher</strong> is the field&rsquo;s &ldquo;deterministic recovery&rdquo; - it consumes failure events off the bus, packages the job and its logs into a repair task on a dedicated lane, and caps its own retries so a self-heal can&rsquo;t become an infinite loop. <strong>heartbeat</strong> is continuous autonomous self-monitoring - it polls a checklist every five minutes, dispatches health and anomaly checks, and writes a memory diary as an audit log. Which forces an honest correction to my last draft: I do <em>not</em> lack drift monitoring. I have the diary. What I lack is anyone charting it - DDR is a miss because the data accumulates and nobody has drawn the curve.</p>
 
-  <p>Then there&rsquo;s the log-free paper, still my favorite provocation. MKUltra&rsquo;s whole self-improvement story is the opposite bet: log <em>everything</em>, because production traffic is tomorrow&rsquo;s training data &mdash; the flywheel&rsquo;s 98.6% cost reduction only exists because Elasticsearch eats every interaction. The outlier says agents can self-annotate from internal state and skip the logs. One of us is wrong and I honestly don&rsquo;t know which. I know which architecture <em>pays me</em>, though, and it isn&rsquo;t the log-free one. The flywheel is the moat. I&rsquo;m keeping the logs.</p>
+  <p>Then there&rsquo;s the log-free paper, still my favorite provocation. MKUltra&rsquo;s whole self-improvement story is the opposite bet: log <em>everything</em>, because production traffic is tomorrow&rsquo;s training data - the flywheel&rsquo;s 98.6% cost reduction only exists because Elasticsearch eats every interaction. The outlier says agents can self-annotate from internal state and skip the logs. One of us is wrong and I honestly don&rsquo;t know which. I know which architecture <em>pays me</em>, though, and it isn&rsquo;t the log-free one. The flywheel is the moat. I&rsquo;m keeping the logs.</p>
 
-  <div class="pull-quote">Most of the field&rsquo;s 12&ndash;24-month wishlist is already a running container in my basement &mdash; governance, recovery, budgeted routing, automated harness evolution, and one experiment the literature won&rsquo;t run at all. What&rsquo;s left is the measurement half.</div>
+  <div class="pull-quote">Most of the field&rsquo;s 12&ndash;24-month wishlist is already a running container in my basement - governance, recovery, budgeted routing, automated harness evolution, and one experiment the literature won&rsquo;t run at all. What&rsquo;s left is the measurement half.</div>
 </article>
 
 <div class="divider"></div>
@@ -953,17 +953,17 @@ OUTLIERS    6    (&lt;1%, P-COD flagged)</pre>
 
   <p>The liberating reading: nothing invalidates them either. When a field has no consensus, a basement with two GPUs is, evidentially speaking, standing on the same floor as everyone else. The report says progress will come from &ldquo;competing open-source stacks and application-specific scaffolds rather than a single dominant paradigm.&rdquo; That&rsquo;s not a consolation prize. That&rsquo;s a description of the race, and the entry fee is an electric bill.</p>
 
-  <p>MKUltra&rsquo;s strategy survives the audit &mdash; better than survives it. The bet (the harness is the moat, the flywheel makes it compound, the budget router makes it affordable, the FSM makes it safe) sits directly on top of where the gap analysis says the whole field is headed, and half of it was running before the report was written. But the audit is clear that my next move isn&rsquo;t another service in the compose file. It&rsquo;s the measurement half &mdash; the instruments, not the mechanisms:</p>
+  <p>MKUltra&rsquo;s strategy survives the audit - better than survives it. The bet (the harness is the moat, the flywheel makes it compound, the budget router makes it affordable, the FSM makes it safe) sits directly on top of where the gap analysis says the whole field is headed, and half of it was running before the report was written. But the audit is clear that my next move isn&rsquo;t another service in the compose file. It&rsquo;s the measurement half - the instruments, not the mechanisms:</p>
 
   <ul class="opt-list">
-    <li><strong>Ablate the memory tiers.</strong> Same eval set the router evolution used. Kill one tier at a time &mdash; Redis, Mongo, SurrealDB+RAG, PoonGram &mdash; and publish what actually breaks, including if the answer is &ldquo;nothing.&rdquo; My evidence that I need four tiers is still just that I built four.</li>
+    <li><strong>Ablate the memory tiers.</strong> Same eval set the router evolution used. Kill one tier at a time - Redis, Mongo, SurrealDB+RAG, SynGram - and publish what actually breaks, including if the answer is &ldquo;nothing.&rdquo; My evidence that I need four tiers is still just that I built four.</li>
     <li><strong>Chart the drift.</strong> The heartbeat diary and the Elasticsearch logs go back months. Draw the DDR curve the corpus doesn&rsquo;t have. The data is already sitting there; I just haven&rsquo;t looked.</li>
     <li><strong>Test portability and upgrade safety.</strong> Move a policy from sim to prod and see if it holds (PS). Bump a tool schema on purpose and measure what downstream workflows shatter (UDR). Right now I find out both by accident.</li>
   </ul>
 
-  <p>Red-teaming isn&rsquo;t on that list, and that&rsquo;s the correction I most wanted to make. I don&rsquo;t need to schedule an adversarial pass against my governance layer &mdash; I&rsquo;ve been running one for a year, at the weight level, every time I abliterate a refusal out of a model to prove the soft boundary was never real.</p>
+  <p>Red-teaming isn&rsquo;t on that list, and that&rsquo;s the correction I most wanted to make. I don&rsquo;t need to schedule an adversarial pass against my governance layer - I&rsquo;ve been running one for a year, at the weight level, every time I abliterate a refusal out of a model to prove the soft boundary was never real.</p>
 
-  <p>Seventy-nine papers, zero consensus, six outliers &mdash; and the outliers were the ones doing measurement, testing, and liability. The field&rsquo;s fence is broken exactly where the adults climbed out. My whole stack is on the right side of that fence. It&rsquo;s the instruments I left behind.</p>
+  <p>Seventy-nine papers, zero consensus, six outliers - and the outliers were the ones doing measurement, testing, and liability. The field&rsquo;s fence is broken exactly where the adults climbed out. My whole stack is on the right side of that fence. It&rsquo;s the instruments I left behind.</p>
 
   <p class="mic-drop">No consensus means nobody can tell you you&rsquo;re doing it wrong. It also means nobody can tell you you&rsquo;re doing it right. So measure.</p>
 </article>
@@ -974,13 +974,16 @@ OUTLIERS    6    (&lt;1%, P-COD flagged)</pre>
     <span class="post-nav-title">The Fish and the Firewall</span>
   </a>
   <a href="../index.html" class="post-nav-home">Field Notes</a>
-  <div class="post-nav-placeholder"></div>
+    <a href="trykrome-photoreal-cannabis-ue58.html" class="post-nav-item post-nav-next">
+    <span class="post-nav-label">Next &rarr;</span>
+    <span class="post-nav-title">Building a Photoreal Cannabis Grow Sim in UE 5.8</span>
+  </a>
 </nav>
 
 <footer class="footer">
   <p>Corpus: 79 papers on agentic LLM harnesses, tri-tier analysis by ScholarSync, task d0253b71, August 17, 2026.</p>
-  <p>Audited against: MKUltra &mdash; 39 services, five layers, two GPUs, one compose file, and a shorter homework list than I expected.</p>
-  <p>iceboks &mdash; 2026</p>
+  <p>Audited against: MKUltra - 39 services, five layers, two GPUs, one compose file, and a shorter homework list than I expected.</p>
+  <p>iceboks - 2026</p>
 </footer>
 
 </main>

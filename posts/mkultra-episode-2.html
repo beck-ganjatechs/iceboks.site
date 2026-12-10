@@ -3,11 +3,11 @@
 <head>
 <link rel="icon" href="../favicon.ico" type="image/x-icon">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="alternate" type="application/rss+xml" title="iceboks — Field Notes" href="../feed.xml">
+<link rel="alternate" type="application/rss+xml" title="iceboks - Field Notes" href="../feed.xml">
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MKUltra II: The OS That Learned to Run Itself &mdash; iceboks</title>
+<title>MKUltra II: The OS That Learned to Run Itself - iceboks</title>
 <link rel="stylesheet" href="../style.css">
 <style>
   :root {
@@ -243,7 +243,7 @@
 <section class="hero" id="hero">
   <div class="hero-title">MKUltra II</div>
   <div class="hero-subtitle">The OS That Learned to Run Itself</div>
-  <div class="hero-byline">iceboks + claude &mdash; april 2026 &middot; ~15 min read</div>
+  <div class="hero-byline">iceboks + claude - april 2026 &middot; ~15 min read</div>
   <div class="hero-scroll">Scroll</div>
 </section>
 
@@ -273,13 +273,13 @@
 
   <p>In the early days, MKUltra was something you used. You sent a query, the roundtable responded, you checked Grafana, you restarted a container. Human in the loop for everything. The stack was 22 services and they were all yours to operate.</p>
 
-  <p>Then we added a heartbeat. Then autoresearch. Then the OPRO optimizer running at 3AM. Then the ExpeL ingestion loop every hour. Then the flywheel trigger every six. And at some point the system stopped being something you used and started being something that runs &mdash; with you as more of an observer than an operator.</p>
+  <p>Then we added a heartbeat. Then autoresearch. Then the OPRO optimizer running at 3AM. Then the ExpeL ingestion loop every hour. Then the flywheel trigger every six. And at some point the system stopped being something you used and started being something that runs - with you as more of an observer than an operator.</p>
 
   <p>This is Episode 2. Not a feature list. A report on what it feels like when the thing you built starts doing things you didn't ask it to.</p>
 
-  <div class="pull-quote">The goal was never to build an agent. The goal was to build the ground the agents stand on &mdash; and then to make that ground self-maintaining.</div>
+  <div class="pull-quote">The goal was never to build an agent. The goal was to build the ground the agents stand on - and then to make that ground self-maintaining.</div>
 
-  <p>Five execution loops now run continuously on this machine. They don't ask for permission. They don't wait for a human to notice a problem. They check, ingest, optimize, research, and dispatch &mdash; on their own schedules, compounding on each other, writing memory diary entries so the next session knows what happened while nobody was watching.</p>
+  <p>Five execution loops now run continuously on this machine. They don't ask for permission. They don't wait for a human to notice a problem. They check, ingest, optimize, research, and dispatch - on their own schedules, compounding on each other, writing memory diary entries so the next session knows what happened while nobody was watching.</p>
 
   <p>Here's what that actually looks like.</p>
 </article>
@@ -295,14 +295,14 @@
 
   <p>At some point it became obvious that a system this autonomous needed to know what it was.</p>
 
-  <p>Not in a philosophical sense. In a practical one. Every autonomous loop we added &mdash; every agent that runs at 2AM, every workflow that dispatches tasks to roundtable, every optimizer that rewrites system prompts &mdash; needed a shared source of truth about the rules. What's allowed. What's forbidden. What the failure modes are. What to do when two loops conflict.</p>
+  <p>Not in a philosophical sense. In a practical one. Every autonomous loop we added - every agent that runs at 2AM, every workflow that dispatches tasks to roundtable, every optimizer that rewrites system prompts - needed a shared source of truth about the rules. What's allowed. What's forbidden. What the failure modes are. What to do when two loops conflict.</p>
 
   <p>We wrote <code>SOUL.md</code>.</p>
 
   <p>It's the organizational memory upstream of every agent in the stack. Not a README. Not documentation for humans. It's machine-readable first, loaded into context by every meta-agent, every autoresearch run, every new session. It codifies the things we kept re-discovering and re-explaining.</p>
 
   <div class="code-block">
-    <div class="code-block-header">SOUL.md &mdash; non-negotiables</div>
+    <div class="code-block-header">SOUL.md - non-negotiables</div>
     <pre>1. All compute runs on 10.0.0.43. .106 has no GPU.
 2. All secrets come from .env. Never hardcode.
 3. Elevated privileges use pkexec, never sudo.
@@ -314,7 +314,7 @@
 
   <p>That last one is the most important. It came from a painful lesson: you can ask an agent to "make the system better" and it will produce something that looks like improvement while optimizing for whatever proxy it found that's easiest to game. The verifiability constraint forces every optimization target to be a number. If you can't measure it, you can't improve it. If you can't improve it provably, you shouldn't automate it.</p>
 
-  <p>SOUL.md also contains a failure mode catalog &mdash; not just things the system should avoid, but specific failure patterns we observed and named, so we don't rediscover them.</p>
+  <p>SOUL.md also contains a failure mode catalog - not just things the system should avoid, but specific failure patterns we observed and named, so we don't rediscover them.</p>
 
   <table class="stats-table">
     <thead>
@@ -328,9 +328,9 @@
     </tbody>
   </table>
 
-  <p>The model empathy rules came from a different kind of failure. If you're optimizing a Claude-driven prompt, use Claude as the meta-agent &mdash; not Ollama. If you're optimizing an Ollama prompt, use Ollama as the meta-agent. The model that generates the prompt and the model that evaluates it need to share a latent space, or you're doing architecture mismatch in the open.</p>
+  <p>The model empathy rules came from a different kind of failure. If you're optimizing a Claude-driven prompt, use Claude as the meta-agent - not Ollama. If you're optimizing an Ollama prompt, use Ollama as the meta-agent. The model that generates the prompt and the model that evaluates it need to share a latent space, or you're doing architecture mismatch in the open.</p>
 
-  <div class="pull-quote">SOUL.md is the document that turns 25 services into one coherent system. Without it, every loop learns different rules. Without it, the OS doesn't have a self &mdash; it just has parts.</div>
+  <div class="pull-quote">SOUL.md is the document that turns 25 services into one coherent system. Without it, every loop learns different rules. Without it, the OS doesn't have a self - it just has parts.</div>
 
   <p>We've never seen another agentic project publish anything like this. Most systems either have no such document (the rules live in someone's head) or bury the constraints in code comments. SOUL.md makes them first-class. Every agent loads it. Every new loop is written against it. The OS has a constitution.</p>
 </article>
@@ -349,7 +349,7 @@
   <p>That's it. That's the whole implementation. And it changes everything about how the system feels to operate.</p>
 
   <div class="code-block">
-    <div class="code-block-header">HEARTBEAT.md &mdash; recurring checks</div>
+    <div class="code-block-header">HEARTBEAT.md - recurring checks</div>
     <pre>- [ ] Check that all MKUltra docker services are healthy
       and report any that are down or unhealthy
 - [ ] Check the flywheel job queue and report any
@@ -358,7 +358,7 @@
       mkultra-events index and flag any anomalies</pre>
   </div>
 
-  <p>Every five minutes, the system checks itself. Not because a human queried it. Because it does that now. The results go into <code>memory/YYYY-MM-DD.md</code> &mdash; a running diary of what the OS observed while nobody was watching. You can pick up any session and read what happened.</p>
+  <p>Every five minutes, the system checks itself. Not because a human queried it. Because it does that now. The results go into <code>memory/YYYY-MM-DD.md</code>- a running diary of what the OS observed while nobody was watching. You can pick up any session and read what happened.</p>
 
   <p>Want to add a one-time task? Drop it in HEARTBEAT.md as an unchecked item. The system picks it up within five minutes. Want to force an immediate cycle? <code>POST /trigger</code>. The heartbeat is both a monitor and a task queue, and the interface to both is a markdown file you can edit with any text editor.</p>
 
@@ -373,7 +373,7 @@
       <tr><td>ExpeL ingestion</td><td>Every hour</td><td>MongoDB interactions &rarr; Elasticsearch for flywheel training</td></tr>
       <tr><td>Flywheel trigger</td><td>Every 6 hours</td><td>Check record count &rarr; if 50+ new, start LoRA fine-tune</td></tr>
       <tr><td>OPRO optimization</td><td>Daily at 3AM</td><td>Meta-LLM rewrites agent system prompts against eval suite</td></tr>
-      <tr><td>Autoresearch</td><td>Nightly at 2AM</td><td>Agent harness engineering &mdash; agents improving agents</td></tr>
+      <tr><td>Autoresearch</td><td>Nightly at 2AM</td><td>Agent harness engineering - agents improving agents</td></tr>
     </tbody>
   </table>
 
@@ -397,7 +397,7 @@
 
   <p>It does not work for long, multi-step tasks that span minutes, require planning and replanning, need parallelism, and have to survive partial failures without starting over.</p>
 
-  <p>This is the conductor problem. And solving it required understanding exactly why the standard approach &mdash; ReAct &mdash; fails.</p>
+  <p>This is the conductor problem. And solving it required understanding exactly why the standard approach - ReAct - fails.</p>
 
   <p><strong>ReAct</strong> is the inner loop of almost every modern agent. Thought &rarr; Action &rarr; Observation &rarr; repeat. It's elegant and it works. Until it doesn't. The failure mode is mechanical: every prior thought, action, and observation gets prepended to the next prompt. The context grows with every step. On a 20-step task, the LLM is reading a novel before it can take action. Goal drift sets in. The LLM starts reasoning about its own reasoning instead of the task. Token budgets collapse.</p>
 
@@ -411,14 +411,14 @@
   [current thought?]
 
 Ledger pattern context on step 20:
-  [system prompt — cached]
+  [system prompt - cached]
   [goal: what we're trying to accomplish]
   [sub-task: what this specific step does]
   [outputs from dependency steps, summarized]
   [current attempt number + reflection if retry]</pre>
   </div>
 
-  <p>The ledger pattern comes from <strong>Magentic-One</strong> &mdash; Microsoft's multi-agent system that consistently outperforms ReAct on long tasks. The conductor never accumulates conversation history. Instead it rebuilds context from structured state on every call: a task ledger (the goal, the plan, dependencies between sub-tasks) and a progress ledger (what's done, what succeeded, what failed, what the outputs were).</p>
+  <p>The ledger pattern comes from <strong>Magentic-One</strong>- Microsoft's multi-agent system that consistently outperforms ReAct on long tasks. The conductor never accumulates conversation history. Instead it rebuilds context from structured state on every call: a task ledger (the goal, the plan, dependencies between sub-tasks) and a progress ledger (what's done, what succeeded, what failed, what the outputs were).</p>
 
   <p>The context doesn't grow. It stays exactly as large as the current step needs it to be. No drift. No context explosion. No "I seem to have been asked to accomplish X, let me reconsider from the beginning" hallucinations at step 15.</p>
 
@@ -429,16 +429,16 @@ Ledger pattern context on step 20:
       <tr><th>Pattern</th><th>Source</th><th>Status</th></tr>
     </thead>
     <tbody>
-      <tr><td>Ledger-based state</td><td>Magentic-One</td><td>Not yet &mdash; must build</td></tr>
+      <tr><td>Ledger-based state</td><td>Magentic-One</td><td>Not yet - must build</td></tr>
       <tr><td>Budget reservation (20% for synthesis)</td><td>EcoOptiGen + production experience</td><td>Not yet</td></tr>
       <tr><td>Two-stage tool selection (semantic + LLM)</td><td>SWE-agent</td><td>Not yet</td></tr>
-      <tr><td>System prompt caching</td><td>Anthropic</td><td>Not yet &mdash; 75% cost reduction available</td></tr>
+      <tr><td>System prompt caching</td><td>Anthropic</td><td>Not yet - 75% cost reduction available</td></tr>
       <tr><td>Structured output validation as quality gate</td><td>Reflexion + CrewAI</td><td>Partial (RAG has it, main loop doesn't)</td></tr>
       <tr><td>ExpeL experience pool injection at task start</td><td>ExpeL (AAAI 2024)</td><td>Partial (workflow exists, not wired yet)</td></tr>
     </tbody>
   </table>
 
-  <p>The conductor service is what closes these gaps. It's not a replacement for roundtable &mdash; it uses roundtable for all multi-agent planning and execution. It's the layer above: given a goal, break it into a plan, execute the plan step by step with verification, handle failures, stay within budget, and write the experience back to the pool so the next run starts smarter.</p>
+  <p>The conductor service is what closes these gaps. It's not a replacement for roundtable - it uses roundtable for all multi-agent planning and execution. It's the layer above: given a goal, break it into a plan, execute the plan step by step with verification, handle failures, stay within budget, and write the experience back to the pool so the next run starts smarter.</p>
 
   <div class="pull-quote">The roundtable is the process manager. The conductor is the program. The roundtable knows how to do things. The conductor knows what to do and in what order, and what to do when the plan breaks.</div>
 
@@ -461,7 +461,7 @@ Ledger pattern context on step 20:
   <p>Those guardrails are the <strong>Karpathy Triplet</strong>. Every project in <code>autoresearch_projects/</code> must define exactly three things:</p>
 
   <div class="code-block">
-    <div class="code-block-header">the Karpathy Triplet &mdash; hard rules for every autoresearch project</div>
+    <div class="code-block-header">the Karpathy Triplet - hard rules for every autoresearch project</div>
     <pre>1. EDITABLE ASSET
    Exactly one file: agent.py
    Nothing else is mutable. Ever.
@@ -475,7 +475,7 @@ Ledger pattern context on step 20:
    No exceptions.</pre>
   </div>
 
-  <p>The single-file constraint is not arbitrary. It's a blast radius limiter. An agent allowed to edit its own infrastructure will eventually edit its own evaluation harness. An agent allowed to edit only <code>agent.py</code> can only get better at the task &mdash; it can't change what "better" means.</p>
+  <p>The single-file constraint is not arbitrary. It's a blast radius limiter. An agent allowed to edit its own infrastructure will eventually edit its own evaluation harness. An agent allowed to edit only <code>agent.py</code> can only get better at the task - it can't change what "better" means.</p>
 
   <p>The scalar metric constraint is the verifiability rule from SOUL.md made concrete. We had a project early on where the optimization target was "improve response quality." The autoresearch agent produced longer responses and declared success. Length isn't quality. The rule now is: if you can't write a <code>run.sh</code> that emits a float, you can't run autoresearch on it. Find the scalar or don't start.</p>
 
@@ -495,7 +495,7 @@ Ledger pattern context on step 20:
 
   <div class="pull-quote">At 2AM, the system is engineering itself. Not metaphorically. The autoresearch service is rewriting agent.py, running eval harnesses, measuring scores, and promoting improvements. You wake up to a diff and a score.</div>
 
-  <p>This is the FireAct pattern (2023) taken to its logical conclusion. FireAct showed that fine-tuning agents on full trajectories &mdash; not just outputs, but the entire reasoning chain &mdash; produces dramatic improvements over fine-tuning on final answers alone. The autoresearch loop generates those trajectories. The flywheel ingests them. The whole thing compounds.</p>
+  <p>This is the FireAct pattern (2023) taken to its logical conclusion. FireAct showed that fine-tuning agents on full trajectories - not just outputs, but the entire reasoning chain - produces dramatic improvements over fine-tuning on final answers alone. The autoresearch loop generates those trajectories. The flywheel ingests them. The whole thing compounds.</p>
 
   <p>One risk worth naming: reward hacking. An agent optimizing for a scalar metric will eventually find the path of least resistance, and that path may not be the one you intended. The spot-check protocol in SOUL.md exists precisely for this. Every OPRO-optimized prompt gets a human-readable transcript alongside the score. Every autoresearch promotion gets a diff inspection. Scores rise; transcripts confirm the rise is real.</p>
 </article>
@@ -511,7 +511,7 @@ Ledger pattern context on step 20:
 
   <p>Here's the part we don't always see in project write-ups: the thing we built fast has debt, and we know exactly where it is.</p>
 
-  <p>The stack grew from 22 to 25+ services. The growth happened fast &mdash; event bus, event indexer, service registry, queue manager, Jaeger tracing, Discord bridge, heartbeat, Grafana proxy, log proxy, flywheel exporter. Each new service added in a day or two, wired with direct HTTP calls and hardcoded URLs, because that's the fastest way to get something running.</p>
+  <p>The stack grew from 22 to 25+ services. The growth happened fast - event bus, event indexer, service registry, queue manager, Jaeger tracing, Discord bridge, heartbeat, Grafana proxy, log proxy, flywheel exporter. Each new service added in a day or two, wired with direct HTTP calls and hardcoded URLs, because that's the fastest way to get something running.</p>
 
   <p>The result: 14 services hit Redis directly. 8 services talk to MongoDB directly. Services use hardcoded internal URLs to reach each other. There are no circuit breakers. A Redis restart can cascade across 14 services simultaneously. A single-service failure propagates to every service that calls it synchronously, because there are no retries, no fallbacks, no timeouts that actually kill the connection.</p>
 
@@ -531,7 +531,7 @@ No circuit breakers. No service discovery. No load balancing.
 Every URL is hardcoded in docker-compose.yml environment vars.</pre>
   </div>
 
-  <p>We commissioned a full interoperability analysis. The findings confirmed what we already knew, and quantified it: 50% of the current service-to-service latency is attributable to synchronous HTTP in the hot path. 75% of production incidents &mdash; when services go down and don't come back cleanly &mdash; trace to cascade failures from the coupling.</p>
+  <p>We commissioned a full interoperability analysis. The findings confirmed what we already knew, and quantified it: 50% of the current service-to-service latency is attributable to synchronous HTTP in the hot path. 75% of production incidents - when services go down and don't come back cleanly - trace to cascade failures from the coupling.</p>
 
   <p>The target architecture is an event-driven service mesh. Istio for discovery, load balancing, mTLS, and circuit breakers. Kafka or Redis Streams for asynchronous communication between services that don't need synchronous responses. A standardized event schema registry. Centralized configuration instead of environment variable sprawl.</p>
 
@@ -550,7 +550,7 @@ Every URL is hardcoded in docker-compose.yml environment vars.</pre>
 
   <div class="pull-quote">Velocity has a price. We moved fast. The stack works. But "works" is different from "scales" and different again from "degrades gracefully." We know the difference now because we measured it.</div>
 
-  <p>This is the honest part of building fast. The 25-service stack that runs in a single compose file and deploys in under two minutes is genuinely impressive. It is also a ball of yarn. Pulling one thread doesn't necessarily unravel everything &mdash; but you can see the tension. The service mesh migration is Phase 1 of the next major build cycle. It's not glamorous. It doesn't ship a feature. But it's the difference between a system that works in a lab and a system that runs for six months without a human restarting it.</p>
+  <p>This is the honest part of building fast. The 25-service stack that runs in a single compose file and deploys in under two minutes is genuinely impressive. It is also a ball of yarn. Pulling one thread doesn't necessarily unravel everything - but you can see the tension. The service mesh migration is Phase 1 of the next major build cycle. It's not glamorous. It doesn't ship a feature. But it's the difference between a system that works in a lab and a system that runs for six months without a human restarting it.</p>
 </article>
 
 <div class="divider"></div>
@@ -572,7 +572,7 @@ Every URL is hardcoded in docker-compose.yml environment vars.</pre>
 
   <p><strong>The flywheel trigger</strong> is waiting on 50 interactions in Elasticsearch. Six of them exist right now. Every heartbeat cycle, every autoresearch run, every roundtable query contributes. When the count hits 50, the first LoRA fine-tune fires automatically on the AMD RX 7900 XTX via ROCm. The first generation of the stack's own model comes out of that run. It gets evaluated. If it's better, it gets promoted to production. The first loop closes.</p>
 
-  <p><strong>The service mesh</strong> migration addresses the coupling crisis. Not all at once &mdash; phased, starting with the data pipeline (MongoDB &rarr; Kafka &rarr; Elasticsearch) and the most failure-prone direct connections. Each phase is independently deployable and testable. Each phase reduces the blast radius of any single-service failure.</p>
+  <p><strong>The service mesh</strong> migration addresses the coupling crisis. Not all at once - phased, starting with the data pipeline (MongoDB &rarr; Kafka &rarr; Elasticsearch) and the most failure-prone direct connections. Each phase is independently deployable and testable. Each phase reduces the blast radius of any single-service failure.</p>
 
   <p><strong>System prompt caching</strong> is the most immediate cost win available. Every Anthropic API call in the roundtable re-sends the full system prompt every time. With caching enabled, that's a 75% cost reduction on the token overhead that makes up most of the per-query cost. It's two lines of code. We have not written them yet. That is embarrassing. We will write them.</p>
 
@@ -580,7 +580,7 @@ Every URL is hardcoded in docker-compose.yml environment vars.</pre>
     The operating system is running. It monitors itself, optimizes itself, and improves itself on a schedule. The conductor will make it capable of arbitrary multi-step goals. The service mesh will make it reliable. The flywheel will make it cheaper every month. The only remaining question is: what do you run on an OS like this?
   </div>
 
-  <p>We have answers to that question. Domain specialists in healthcare, security, trading, marketing, and code. A voice pipeline via Pipecat. Projects running on this infrastructure as products &mdash; not demos, not prototypes. Real things that people use.</p>
+  <p>We have answers to that question. Domain specialists in healthcare, security, trading, marketing, and code. A voice pipeline via Pipecat. Projects running on this infrastructure as products - not demos, not prototypes. Real things that people use.</p>
 
   <p>Episode 3 will be about what those products are and how they run. The OS is mature enough now that the interesting stories happen at the application layer.</p>
 
@@ -590,9 +590,9 @@ Every URL is hardcoded in docker-compose.yml environment vars.</pre>
 </article>
 
 <nav class="post-nav">
-  <a href="ghost-mac.html" class="post-nav-item post-nav-prev">
+  <a href="autoresearch.html" class="post-nav-item post-nav-prev">
     <span class="post-nav-label">&larr; Previous</span>
-    <span class="post-nav-title">GHOST.MAC</span>
+    <span class="post-nav-title">Autoresearch</span>
   </a>
   <a href="../index.html" class="post-nav-home">Field Notes</a>
   <a href="mkultra-episode-3.html" class="post-nav-item post-nav-next">
@@ -603,13 +603,13 @@ Every URL is hardcoded in docker-compose.yml environment vars.</pre>
 
 <footer class="footer">
   <p>New since Episode 1: SOUL.md, HEARTBEAT.md, heartbeat service, autoresearch (Karpathy Loop), OPRO daily optimization, ExpeL hourly ingestion, flywheel-exporter, event-bus, event-indexer, service-registry, queue-manager, Jaeger, Discord bridge, Grafana proxy, log proxy. 25+ services. Five loops. One compose file.</p>
-  <p>iceboks &mdash; 2026</p>
+  <p>iceboks - 2026</p>
 </footer>
 
 </main>
 
 <script>
-// Synapse canvas — more chaotic for Ep2, indigo/violet tones
+// Synapse canvas - more chaotic for Ep2, indigo/violet tones
 (function() {
   const canvas = document.getElementById('synapse-canvas');
   if (!canvas) return;

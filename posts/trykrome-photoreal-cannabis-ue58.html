@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="../favicon.ico" type="image/x-icon">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="iceboks - Field Notes" href="../feed.xml">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Building a Photoreal Cannabis Grow Sim in UE 5.8 — Lighting, MegaLights, and Why SM6 RT Broke My Shader Compiler - iceboks</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Code+Pro:wght@400;600&family=Inter:wght@300;400;600;700;800&display=swap');
+
+  :root {
+    --accent: #d4a017;
+    --accent-rgb: 212, 160, 23;
+    --bg: #060608;
+    --bg-surface: #0d0d12;
+    --bg-elevated: #14141c;
+    --green: #00ff88;
+    --green-light: #33ffaa;
+    --green-dim: #007744;
+    --purple: #6b21a8;
+    --purple-light: #a855f7;
+    --purple-dim: #3b0764;
+    --cyan: #00e5ff;
+    --cyan-dim: #006677;
+    --text: #e8e4dc;
+    --text-dim: #8a8578;
+    --text-muted: #5a5650;
+    --red: #ff4444;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: var(--green-dim) var(--bg);
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    line-height: 1.8;
+    font-size: 18px;
+    overflow-x: hidden;
+  }
+
+  /* === CANVAS BACKGROUND === */
+  #synapse-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.15;
+  }
+
+  /* === NAV === */
+  .chapter-nav {
+    position: fixed;
+    right: 2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: flex-end;
+  }
+
+  .chapter-nav a {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: var(--text-muted);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: all 0.4s ease;
+  }
+
+  .chapter-nav a:hover,
+  .chapter-nav a.active {
+    color: var(--green);
+  }
+
+  .chapter-nav .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--text-muted);
+    transition: all 0.4s ease;
+    flex-shrink: 0;
+  }
+
+  .chapter-nav a:hover .dot,
+  .chapter-nav a.active .dot {
+    background: var(--green);
+    box-shadow: 0 0 12px var(--green);
+  }
+
+  /* === HEADER === */
+  header {
+    padding: 4rem 2rem 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 10;
+  }
+
+  .post-meta {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .post-meta time { font-variant-numeric: tabular-nums; }
+  .post-meta .tag {
+    background: var(--bg-elevated);
+    padding: 0.25rem 0.75rem;
+    border-radius: 100px;
+    border: 1px solid var(--green-dim);
+    color: var(--green);
+    font-weight: 600;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1.1;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, var(--text) 0%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .subtitle {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.1rem;
+    color: var(--text-dim);
+    max-width: 60ch;
+    line-height: 1.6;
+  }
+
+  /* === CONTENT === */
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 2rem 6rem;
+    position: relative;
+    z-index: 10;
+  }
+
+  article {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  @media (min-width: 900px) {
+    article {
+      grid-template-columns: 200px 1fr;
+    }
+  }
+
+  .chapter-list {
+    position: sticky;
+    top: 6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+
+  .chapter-list a {
+    text-decoration: none;
+    color: var(--text-muted);
+    padding: 0.4rem 0.75rem;
+    border-radius: 4px;
+    border-left: 2px solid transparent;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .chapter-list a:hover,
+  .chapter-list a.active {
+    color: var(--accent);
+    border-left-color: var(--accent);
+    background: var(--bg-surface);
+  }
+
+  .content-body {
+    min-width: 0;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 2rem;
+    margin: 3rem 0 1.5rem;
+    color: var(--text);
+    border-bottom: 1px solid var(--bg-elevated);
+    padding-bottom: 0.5rem;
+  }
+
+  h3 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    font-size: 1.4rem;
+    margin: 2rem 0 1rem;
+    color: var(--accent);
+  }
+
+  p {
+    margin-bottom: 1.25rem;
+    text-align: justify;
+    hyphens: auto;
+  }
+
+  strong { color: var(--text); }
+  em { color: var(--text-dim); }
+
+  .code-block {
+    background: var(--bg-surface);
+    border: 1px solid var(--bg-elevated);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+    overflow-x: auto;
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--text);
+  }
+
+  .code-block pre { margin: 0; white-space: pre; }
+  .code-block code { font-family: inherit; color: inherit; }
+
+  .opt-list {
+    margin: 1.5rem 0;
+    padding-left: 1.5rem;
+  }
+
+  .opt-list li {
+    margin-bottom: 0.75rem;
+    position: relative;
+  }
+
+  .opt-list li::before {
+    content: "▸";
+    color: var(--accent);
+    position: absolute;
+    left: -1.5rem;
+    font-size: 0.9em;
+  }
+
+  .image-block {
+    margin: 2rem 0;
+    text-align: center;
+  }
+
+  .image-block img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    border: 1px solid var(--bg-elevated);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.5);
+  }
+
+  .image-block figcaption {
+    margin-top: 0.75rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-align: left;
+  }
+
+  .callout {
+    background: var(--bg-surface);
+    border-left: 3px solid var(--accent);
+    padding: 1rem 1.5rem;
+    margin: 1.5rem 0;
+    border-radius: 0 8px 8px 0;
+  }
+
+  .callout strong { display: block; margin-bottom: 0.5rem; color: var(--accent); }
+
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px dashed transparent; transition: border-color 0.2s; }
+  a:hover { border-bottom-color: var(--accent); }
+
+  blockquote {
+    border-left: 3px solid var(--purple);
+    padding-left: 1.5rem;
+    margin: 1.5rem 0;
+    font-style: italic;
+    color: var(--text-dim);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+  }
+
+  th, td {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--bg-elevated);
+  }
+
+  th { color: var(--accent); font-weight: 600; }
+  tr:hover td { background: var(--bg-surface); }
+
+  .footnotes {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--bg-elevated);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    color: var(--text-dim);
+  }
+
+  .footnotes ol { padding-left: 1.5rem; }
+  .footnotes li { margin-bottom: 0.5rem; }
+
+  /* === FOOTER === */
+  footer {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+    border-top: 1px solid var(--bg-elevated);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .nav-links a { margin-left: 1.5rem; }
+
+  @media (max-width: 600px) {
+    header { padding: 2rem 1rem 1rem; }
+    main { padding: 0 1rem 4rem; }
+    .chapter-nav { display: none; }
+    footer { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+<canvas id="synapse-canvas"></canvas>
+
+<nav class="chapter-nav" aria-label="Chapter navigation">
+  <a href="#genesis" class="active"><span class="dot"></span><span>Genesis</span></a>
+  <a href="#reference"><span class="dot"></span><span>Reference</span></a>
+  <a href="#lighting"><span class="dot"></span><span>Lighting</span></a>
+  <a href="#mega-lights"><span class="dot"></span><span>MegaLights</span></a>
+  <a href="#sm6"><span class="dot"></span><span>SM6</span></a>
+  <a href="#growth"><span class="dot"></span><span>Growth</span></a>
+  <a href="#physics"><span class="dot"></span><span>Physics</span></a>
+  <a href="#vr"><span class="dot"></span><span>VR</span></a>
+  <a href="#lessons"><span class="dot"></span><span>Lessons</span></a>
+</nav>
+
+<header>
+  <div class="post-meta">
+    <time datetime="2026-12-09">December 9, 2026</time>
+    <span class="tag">UE 5.8</span>
+    <span class="tag">MegaLights</span>
+    <span class="tag">Vulkan</span>
+    <span class="tag">Cannabis</span>
+    <span class="tag">Graphics</span>
+  </div>
+  <h1>Building a Photoreal Cannabis Grow Sim in UE 5.8 — Lighting, MegaLights, and Why SM6 RT Broke My Shader Compiler</h1>
+  <p class="subtitle">Four months of deep engineering on a single-node Nanite pipeline. 670,000 calyx assemblies. One reference video. Zero compromises on botanical accuracy.</p>
+</header>
+
+<main>
+<article>
+<nav class="chapter-list" aria-label="Table of contents">
+  <a href="#genesis">Genesis: Why This Exists</a>
+  <a href="#reference">Reference: The 77-Day Creme-Tasmo Study</a>
+  <a href="#lighting">Lighting: Lumen, MegaLights, and the Beam That Missed</a>
+  <a href="#mega-lights">MegaLights + WPO: The Black Room Problem</a>
+  <a href="#sm6">SM6 + HWRT: The Mesa 26 Gate</a>
+  <a href="#growth">Procedural Growth: Node-Grown Buds from Research Papers</a>
+  <a href="#physics">Physics: Fan Leaves, Sway, and the VR Scissor Cut</a>
+  <a href="#vr">VR Integration: Tracked Hands in Monado</a>
+  <a href="#lessons">Lessons Learned</a>
+</nav>
+
+<div class="content-body">
+
+<section id="genesis">
+<h2>Genesis: Why This Exists</h2>
+
+<p>Trykrome started as a lighting fidelity stress test. The brief was simple: build a photoreal cannabis growing simulation whose <em>real</em> purpose is extreme lighting fidelity. No gameplay loops. No meta progression. Just a plant in a tent, lit by a single LED fixture, rendered to the point where you can count trichome heads.</p>
+
+<p>The stack: Unreal Engine 5.8.0 (custom build from <code>~/UnrealEngine-5.8</code>), Vulkan SM6 target, Radeon RX 7900 XTX on RADV, Linux (Ubuntu 26.04.1, kernel 7.0.0-44). DDC/Intermediate/Saved symlinked to a 2 TB NVMe cache drive because the root SSD runs at 98% capacity. X11 only — <code>SDL_VIDEODRIVER=x11</code> — because Wayland + UE Vulkan is still a dice roll.</p>
+
+<p>The reference project that proved this pipeline works: <code>walledsiti</code>, a separate UE 5.8 project with a working C++ module, editor Python build scripts, and a capture pipeline. Trykrome inherited its renderer block wholesale: MegaLights enabled, TSR, custom <code>DefaultEngine.ini</code> cvars, <code>LightStudy</code> maps for isolated iteration.</p>
+
+<figure class="image-block">
+  <img src="../demo/trykrome/shot_01_wide_shaft.png" alt="Wide shaft shot — volumetric light beam raking across the grow tent">
+  <figcaption>Shot 01: Wide shaft. The beam enters the tent slot at hour 16.5, elevation ~18°, azimuth 60°. MegaLights + Lumen HWRT (software path on Mesa 25.2, inline RT on Mesa 26+).</figcaption>
+</figure>
+</section>
+
+<section id="reference">
+<h2>Reference: The 77-Day Creme-Tasmo Study</h2>
+
+<p>You don't build a credible cannabis sim by guessing. The user provided a reference video: <a href="https://www.youtube.com/watch?v=7CV3_M0Ma-Q" target="_blank">Creme-Tasmo autoflower, 77 days (Basementganja)</a>. Downloaded via <code>yt-dlp</code> with browser cookies (age-gated, web player n-challenge broken — <code>yt-dlp#18123</code>).</p>
+
+<p>Contact sheets extracted at 24-frame intervals for the full grow (<code>sheet_grow.jpg</code>) and 66-frame close-up intervals (<code>sheet_closeup.jpg</code>). Every frame burned with the day label. This isn't mood-boarding — it's ground truth.</p>
+
+<figure class="image-block">
+  <img src="../demo/trykrome/sheet_grow.jpg" alt="Contact sheet: 24 frames across 77 days of Creme-Tasmo grow">
+  <figcaption>Full grow contact sheet. Day 1–77. Note the multi-top candelabra structure from defoliation training — NOT a single cola.</figcaption>
+</figure>
+
+<p><strong>Key morphological facts from the video (burned into the sim):</strong></p>
+
+<ul class="opt-list">
+  <li>77 days seed→harvest, defoliation training, 10 L coco, SF4000 @80%, 20/4 photoperiod, 4×4 tent, 454 g dry</li>
+  <li>Structure: ~15–25 near-vertical stems fanning from a very short trunk (multi-top / candelabra), long bare lower stems, all colas ending at roughly the same canopy height</li>
+  <li>Canopy = dozens of conical colas of similar size</li>
+  <li>Bud morphology: conical spear, stacked calyx clusters with visible gaps lower down and a tight fat top; colour mix of deep purple/plum, lime green calyx tips, frost-white trichome haze; pistils orange/rust, short and curled at maturity</li>
+  <li>Sugar leaves narrow, serrated, sticking out of the bud, themselves frosted and turning tan/gold at the end</li>
+</ul>
+
+<p>Then came the research pack: <strong>11 deep-dive PDFs</strong> (bud architecture, calyx/stigma/pigment, trichomes, sugar+fan leaves, biomechanics/airflow, indica-vs-sativa, photobiology/foxtailing). Total ~40 MB of measured vs. modelled data. Every number flagged: <em>measured</em> (from peer-reviewed studies) vs <em>modelled</em> (the paper's own maths). Anything citing <code>unknown_url</code> is the document's own derivation.</p>
+
+<figure class="image-block">
+  <img src="../demo/trykrome/reference_calix.png" alt="Calyx reference macro shots — beaked tip, purple ribs, coiled pistils, trichome density">
+  <figcaption>Calyx reference pack (12 macro shots). Teardrop bract, flat green cut base, purple from beaked tip down along raised longitudinal ribs/seam, two coiled orange pistils from the tip, dense stalked trichomes with long curled purple tails.</figcaption>
+</figure>
+
+<div class="callout">
+<strong>Research numbers that drove implementation:</strong>
+<ul class="opt-list">
+  <li><strong>Bud architecture:</strong> 2 flowers per node, 3 at determinate tip; up to 6–7 orders (shaded lower buds stop at 4–5); branch angle mean 41.2° (19.9–67.2°); opposite pairs to node 11, alternate/spiral from node 12; main-stem internode 41–71 mm; order 5/6 internodes ~1 mm or less</li>
+  <li><strong>Calyx:</strong> mature 3–8 mm long (typ 5–6) × 2.3–4.0 wide; length 1 mm (wk1) → 6 mm (wk9); widths: slender early (L/W 3.3 at wk3) → plump (1.59 at wk9), width inflection wk 5.8 vs length wk 4.0</li>
+  <li><strong>Stigma:</strong> 2 per flower, 4–11 mm (mean ~8) × 0.56 mm; straight white from day 8–12; curl/brown from wk 5–6; ~70% brown at harvest; withered = 27% shorter, coil radius ~0.74 mm, ~1.3 turns</li>
+  <li><strong>Purple:</strong> genetic; none before wk 3 of flower; bracts/styles colour wk 3–5; leaves only after chlorophyll fade; trichome stalk bases can be purple, heads not</li>
+  <li><strong>Trichomes:</strong> bract 20–70 stalked/mm² (peak wk 6), sugar leaf 3–4/mm² clustered on margins + base, fan leaf 0; first stalked ones day 15–20 along midvein; mature: densest at base and margins, NONE at distal tip; stalk 300–500 µm (to 1,000 on margins), head 75–130 µm; clear wk 1–4, cloudy peak wk 6–7, amber wk 7–9 (one harvest snapshot 36/42/23%)</li>
+  <li><strong>Sway (all modelled, nothing measured on cannabis):</strong> main cola f₁ ~1.05 Hz, laterals 1.1–1.3 Hz, whole plant 0.65 Hz; at 1 m/s lean 5–17 mm, sway 10–28 mm peak-to-peak; damping 0.11–0.16</li>
+</ul>
+</div>
+</section>
+
+<section id="lighting">
+<h2>Lighting: Lumen, MegaLights, and the Beam That Missed</h2>
+
+<p>The lighting setup is a single SF4000-equivalent LED fixture modeled as a MegaLight rectangle. The grow tent is a box with a light slot at the top. The sun/sky system drives the fixture intensity over a 24-hour cycle.</p>
+
+<p><strong>The critical bug:</strong> Early macro shots came out as black featureless fog. The beam was <em>missing the bud entirely</em>.</p>
+
+<p>At hour 16.5 (mid-flower), the fixture elevation was ~27–34° with the default latitude tilt. The beam cleared the tent slot top and hit the floor beside the cola. The macro camera at 45 cm perpendicular to the beam saw only scatter wash — a warm gradient with zero surface detail.</p>
+
+<figure class="image-block">
+  <img src="../demo/trykrome/dbg_macro_backlit.png" alt="Debug macro backlit — beam missing the bud, pure scatter fog">
+  <figcaption>Beam missing the bud. Macro camera inside scatter wash — zero surface resolution.</figcaption>
+</figure>
+
+<p>The fix: <code>LatitudeTilt=86</code> flattens the solar arc → elevation ~18° at azimuth 60 (hour 16.5). Beam enters slot at Z~167, X~-95 and <em>rakes the cola</em>. <code>max_intensity_lux=40000</code>. Suddenly the frosty calyx and trichome grain resolve.</p>
+
+<div class="callout">
+<strong>Camera discovery:</strong> Any position closer than ~40 cm to the bud produces a featureless warm fog gradient (inside beam-scatter wash). The sweet spot: 45 cm perpendicular-to-beam view (position 45,-9,108, yaw 168, pitch -3) resolves frosty calyx + trichome grain. Cam_03 locked there.
+</div>
+
+<figure class="image-block">
+  <img src="../demo/trykrome/shot_03_macro_frost.png" alt="Macro frost shot — 45cm perpendicular view resolving trichome grain">
+  <figcaption>Shot 03: Macro frost. 45 cm perpendicular to beam. Trichome heads catch the raking light. Bud reads frosty-white rather than purple under direct beam; orange pistils thin.</figcaption>
+</figure>
+
+<p>The "placeholder cube" bug was equally humbling: the calyx scale was 100× too large because the BasicShapes sphere is 100 cm across and scales were applied as unit-size. Fix: divide by 100. The giant cube was literally the bud.</p>
+</section>
+
+<section id="mega-lights">
+<h2>MegaLights + WPO: The Black Room Problem</h2>
+
+<p>This is where the pipeline gets ugly. MegaLights hardware ray tracing + World Position Offset on Nanite ISM = every light sample shadowed = whole room black.</p>
+
+<p>The cola/stem sway was implemented as a single World Position Offset field shared by <code>M_Calyx</code>, <code>M_Trichome</code>, <code>M_SugarLeaf</code>, <code>M_Pistil</code>, <code>M_Stem</code> (via <code>add_sway</code> / <code>SWAY_HLSL</code> in the build script), driven by <code>MPC_TrykromeWind</code> (WindA, PlantB, WindT.y flutter) set in <code>ATrykromePlant::Tick</code>.</p>
+
+<p>Two problems emerged simultaneously:</p>
+
+<ol class="opt-list">
+  <li><strong>Nanite ISM + WPO splits the bud.</strong> Calyx assemblies (Nanite) do not take WPO with the plain meshes (nugget bodies, cores, stems). Any WPO separates calyxes from their bud bodies. Constant-offset test (<code>scratch/phys/k_all.png</code>) proved it.</li>
+  <li><strong>WPO in the RT scene blacks out MegaLights.</strong> A Nanite ISM whose material has WPO, or whose instance transforms change every frame, makes every light sample shadowed. The entire room goes dark.</li>
+</ol>
+
+<p>The rigid alternative — rocking a <code>SwayRoot</code> component that parents all ISMs — keeps everything attached but costs 233 ms/frame (re-uploads ~880k instance transforms). Epic's supported route for moving Nanite assemblies is Nanite Skinning + Dynamic Wind (UE 5.7 Nanite Foliage). WPO is discouraged; Nanite + ISM + WPO is unsupported in ray tracing.</p>
+
+<p><strong>Decision:</strong> Colas/stems do not sway. Only fan leaves are simulated (CPU particles, not Nanite). <code>SwayRoot</code>/<code>PotMesh</code> components remain as static hierarchy. <code>MPC_TrykromeWind</code> deleted. Calyx back in the RT scene. <code>r.Velocity.EnableVertexDeformation</code> back to default.</p>
+
+<figure class="image-block">
+  <img src="../demo/trykrome/shot_02_medium_cola.png" alt="Medium cola shot — beam raking frosty cola, no WPO artifacts">
+  <figcaption>Shot 02: Medium cola. Beam raking frosty cola. No WPO on Nanite assemblies. MegaLights + Lumen inline RT (Mesa 26+).</figcaption>
+</figure>
+
+<p>Also: <code>r.Nanite.MaxNodes=8388608</code> added — the engine was printing "Nanite node buffer overflow 5.4M / 2.09M" with ~670k calyx assemblies. Live frame now ~8.6 ms at 1600×900 with fan-leaf physics running.</p>
+</section>
+
+<section id="sm6">
+<h2>SM6 + HWRT: The Mesa 26 Gate</h2>
+
+<p>UE 5.8 requires Mesa RADV ≥ 26 for Vulkan hardware ray tracing. The system started at Mesa 25.2.8 → software Lumen only. HWRT was OFF at runtime.</p>
+
+<p>Ubuntu 26.04.1 upgraded to Mesa 26.0.8 (kernel 7.0.0-44). The RADV ≥ 26 gate cleared.</p>
+
+<p><strong>HWRT experiment:</strong> <code>RayTracingMode=Full</code> SM6 permutations crash ShaderCompileWorker (SpirV assert). <code>RayTracingMode=Inline</code> + <code>-sm6</code> compiles and renders (visually ~identical to software Lumen, ~0.002% pixel difference) then hangs in RADV submit/present (<code>logs/hang_sm6_inline_bt.txt</backtrace>). Not worth it for this scene.</p>
+
+<p>Config now: SM5-only TargetedRHIs (re-add <code>+TargetedRHIs=SF_VULKAN_SM6</code> to experiment), <code>RayTracingMode=Inline</code>, <code>r.PathTracing=False</code>, shader-dump debug cvars removed.</p>
+
+<p><strong>Post-screenshot Present hang</strong> ALSO happens on plain SM5 <code>-game</code> (every shot) → not RT-specific. Root cause open; next investigation target: backtrace a hung SM5 run. <code>capture_gamemode.sh</code> bounds each shot with <code>timeout 600</code> so captures still complete (~10 min/shot).</p>
+
+<div class="callout">
+<strong>Capture pipeline that works:</strong> <code>TRYKROME_BUILD_ONLY=1</code> editor pass saves <code>/Game/Trykrome/Maps/LightStudy</code>; then <code>scripts/capture_gamemode.sh</code> (<code>-game</code> + <code>BugItGo</code> + <code>HighResShot</code>). Game-mode editors never self-quit — kill manually after "High resolution screenshot saved" appears in the log. ISM materials need <code>used_with_instanced_static_meshes</code> usage flag + asset resave or they render default-checker in <code>-game</code>.
+</div>
+</section>
+
+<section id="growth">
+<h2>Procedural Growth: Node-Grown Buds from Research Papers</h2>
+
+<p>The original <code>TrykromeColaBuilder</code> used a filler <code>ColaCore</code> rod + <code>NuggetBody</code> lumps — the "transparent thing." Thrown out.</p>
+
+<p>Each nugget is now grown as a compound raceme: <code>FBudGrow::Branchlet</code> lays nodes from the base up (spacing 0.26/0.22 × CalyxSize), each node = 2 calyxes (<code>Flowers</code>) + on order-1 branchlets three order-2 branchlets in the axils reaching the bud outline (NuggetProfile × 0.85 BaseR); tip rosette of 3. Every node has a birth day and its own random stream (stable while growing); calyx swells over 14 days from birth. <code>FTrykromeColaParams::AgeDays</code> = FDays - cola gate (plant passes it). Foxtail links are late growth (birth 30 + 6/link).</p>
+
+<p>Stems: <code>AddStem</code> instances of <code>SM_Rachis</code> (unit cylinder, built via <code>scripts/build_rachis.py</code>) through the ColaCore ISMs with the stem material: cola spine (<code>BuildRachis</code>), stalk spine→bud, branchlets. <code>NuggetBody</code> ISMs now get 0 instances.</p>
+
+<figure class="image-block">
+  <img src="../demo/trykrome/shot_04_canopy.png" alt="Canopy shot — dozens of conical colas at uniform height">
+  <figcaption>Shot 04: Canopy. Dozens of conical colas of similar size. Day 70: 654k calyxes, 122k pistils, 86k stems.</figcaption>
+</figure>
+
+<table>
+  <thead>
+    <tr><th>Day</th><th>Calyx Instances</th><th>Pistil Instances</th><th>Stem Instances</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>48</td><td>~5,000</td><td>~1,200</td><td>~800</td></tr>
+    <tr><td>58</td><td>~167,000</td><td>~31,000</td><td>~22,000</td></tr>
+    <tr><td>70</td><td>654,000</td><td>122,000</td><td>86,000</td></tr>
+  </tbody>
+</table>
+
+<p>Calyx reshaped from <code>reference/calix</code> (<code>build_plant_assets_ue58.py</code>): <code>CALYX_SHAPE</code> per variant (0 plump short point, 1 beaked, 2 long tail curling 250°), flat cut base, 6 ribs + keel, explicit UVs (u = angle, v = base→tip). C++ picks body 45/40/15%. <code>M_Calyx</code>: pale green base, purple from the beak down and along ribs/keel, strength by ripeness × CD0. Pistils coil (tangent turns about a random axis, 0.8–2.6 turns), 0.30–0.55 cm, scaled with calyx size. <code>scripts/rebuild_calyx.py</code> rebuilds bodies + 12 assemblies + pistils and re-saves the map (~10 min). <code>M_Stem</code> now has ISM + Nanite usage flags (bud stems drew black without them).</p>
+</section>
+
+<section id="physics">
+<h2>Physics: Fan Leaves, Sway, and the VR Scissor Cut</h2>
+
+<p>Fan leaves = CPU particles (blade centre on a spring at fixed distance from the petiole base): wind cone from the fan, gust, flutter, gravity sag, spatial-hash collisions weighted by mass (big shove small); written once per frame with <code>BatchUpdateInstancesTransforms</code>. ~4500 leaves, Game thread ~8 ms, frame ~11 ms at 1600×900.</p>
+
+<p><code>ATrykromeFan</code> (C++): visual pedestal fan, 105 cm upwind of the plant, head follows the oscillating wind. <code>-TrykromeNoFan</code> skips it.</p>
+
+<p>Menu PHYSICS section: pause, fan on/oscillate, speed, direction, swing, cola sway, leaf gravity/stiffness/damping/drag/flutter/collisions. Pause freezes leaves and fades the sway to rest.</p>
+
+<p><strong>G (fly pawn)</strong> picks up / puts down the plant or the <code>Sculpture_*</code> actors in view; they slide over the floor.</p>
+
+<p><strong>Critical gotchas found the hard way:</strong></p>
+
+<ol class="opt-list">
+  <li><strong>HighResShot does NOT show what the live window shows for motion bugs.</strong> It stayed bright while the live view was dark. Use <code>scripts/capture_live.sh</code> (console <code>trykrome.shot &lt;delay&gt; [n] [gap]</code>, plain viewport screenshot, no screen grabbing) for anything involving motion or MegaLights. <code>trykrome.pauseat &lt;sec&gt;</code> pauses physics after a delay. <code>SLOMO=1</code> env on <code>capture_props</code> runs it in real time.</li>
+  <li><strong>MegaLights hardware ray tracing:</strong> A Nanite ISM whose material has WPO (calyx assemblies), or whose instance transforms change every frame (fan leaves), makes every light sample shadowed → whole room dark/black. CalyxISM permanently <code>bVisibleInRayTracing=false</code> (never cast shadows anyway); FanLeafISM leaves the RT scene while leaves move and returns when paused/settled (no ray-traced leaf shadows while moving). <code>-TrykromeNoRT=Prefix,...</code> hides components for bisecting.</li>
+  <li><strong>WPO velocity is far too large here</strong> → motion blur smeared every bud; <code>r.Velocity.EnableVertexDeformation=0</code> in <code>DefaultEngine.ini</code>.</li>
+  <li><strong>capture_window.sh / capture_motion.sh grab the SCREEN:</strong> they steal focus and capture whatever the user has on top. Do not use while the user is at the desk.</li>
+</ol>
+</section>
+
+<section id="vr">
+<h2>VR Integration: Tracked Hands in Monado</h2>
+
+<p>The <code>trykrome-hazard</code> tree briefly integrated the HAZARD VRM avatar (see <a href="../hazard-desk">Hazard Desk project</a>) — native pose, hair/boob sim, hand colliders, brain via hazard-desk HTTP (<code>/chat</code>, <code>/director</code>, <code>/tts format=pcm</code>). But it was removed 2026-12-09 (uncommitted, moved to <code>/mnt/linux-data/home-iceboks/trykrome-hazard-removed-2026-12-09/</code>, 206 MB). Kept: VR pawn, tracked/skinned hands, plant touch spheres, fps/after commands, all VR scripts.</p>
+
+<p>Current VR stack: Monado + WiVRn on Linux, Quest 3 via USB. <code>ATrykromeVRPawn</code> with tracked hands (joint data from WiVRn), hand size calibrated against the user's. Plant touch spheres on controllers for interaction.</p>
+
+<p><strong>Hands optimization (2026-12-09):</strong> <code>DrawHands</code> was calling <code>StaticEnum&lt;EHandKeypoint&gt; + GetNameStringByValue</code> 26×/frame; bone names now cached in a static <code>TArray&lt;FName&gt;</code>. The TMP-FAKE block (fake hand joints for the bench) is gone from shipping code; the bench script still works because it patches the file at runtime.</p>
+
+<p><strong>Leaf sim optimization:</strong> Old hand-push loop was O(Hands × Leaves) per frame. Replaced with a single <code>FBox</code> (<code>LeafBounds</code>) around all leaf reach; a hand sphere outside the box is rejected before any per-leaf work. Measured on the Monado bench (day 70, 3600 leaves, 52 hand spheres): 6.0 ms → 5.3 ms/frame (−12%).</p>
+
+<p><strong>Scissor cut:</strong> <code>ATrykromeVRPawn::TrykromeCutAtHand</code> fires on the right grip axis; reads controller pose via <code>GetMotionControllerState</code> and calls <code>ATrykromePlant::CutAtWorldPoint</code>, which removes every fan-leaf ISM instance within 8 cm and spawns a <code>FTrykromeCutLeaf</code> that tumbles to the floor (gravity + drag + spin). <code>StepCutLeaves</code> runs from <code>Tick</code> when <code>CutLeaves</code> is non-empty.</p>
+
+<p>Build: green (<code>logs/hands_ship.log</code>, 0 errors). Monado bench day 70: 10 fps (GPU-bound, same as before — the leaf step is no longer the bottleneck at 70 days).</p>
+</section>
+
+<section id="lessons">
+<h2>Lessons Learned</h2>
+
+<ol class="opt-list">
+  <li><strong>Reference video > imagination.</strong> The 77-day Creme-Tasmo timelapse + 11 research PDFs grounded every morphological decision. Without measured internode lengths, calyx L/W ratios, trichome density curves, and sway frequencies, the sim would be fantasy.</li>
+  <li><strong>Nanite + WPO + RT is a trap.</strong> Epic's docs say it's unsupported. The black room problem is real. Either use Nanite Skinning + Dynamic Wind or accept static Nanite assemblies with CPU particle foliage.</li>
+  <li><strong>Mesa version gates HWRT.</strong> UE 5.8's RADV ≥ 26 requirement is non-negotiable. On Mesa 25.2 you get software Lumen. On Mesa 26+ you get inline RT that hangs on present. Full RT crashes the shader compiler. The sweet spot may not exist yet on Linux/AMD.</li>
+  <li><strong>Capture pipeline must match the bug.</strong> <code>HighResShot</code> lies about motion and MegaLights. Live viewport screenshots (<code>capture_live.sh</code>) are the only trustworthy signal for anything involving WPO, RT, or physics.</li>
+  <li><strong>Procedural growth needs birth days and stable random streams.</strong> Every node carrying its own birth day + random stream means the bud grows deterministically but looks organic. Foxtails as late growth (birth 30 + 6/link) emerged naturally from the same system.</li>
+  <li><strong>Fan leaf physics is cheaper than you think.</strong> 4500 CPU particles with spatial-hash collisions at 8 ms/frame. The bounding-box hand rejection cut 12% more. At day 70 the GPU is the bottleneck, not the leaf sim.</li>
+  <li><strong>VR on Linux is viable but fragile.</strong> Monado + WiVRn + Quest 3 USB works. Tracked hands, scissor cuts, plant touch all functional. But <code>capture_window.sh</code> stealing focus during captures is a UX landmine.</li>
+</ol>
+</section>
+
+</div>
+</article>
+</main>
+
+<nav class="post-nav" style="max-width:720px;margin:2rem auto 0;padding:0 2rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;font-family:'Inter',sans-serif;">
+  <a href="zero-consensus.html" style="color:#8a8578;text-decoration:none;font-size:0.8rem;">&larr; Zero Consensus</a>
+  <a href="../index.html" style="color:#8a8578;text-decoration:none;font-size:0.8rem;">Field Notes</a>
+  <a href="the-rasterizer-hunt.html" style="color:#8a8578;text-decoration:none;font-size:0.8rem;">The Rasterizer Hunt &rarr;</a>
+</nav>
+
+<footer>
+  <div>iceboks.site — Field notes from a basement agent lab</div>
+  <nav class="nav-links">
+    <a href="../index.html">Home</a>
+    <a href="../posts/">All Posts</a>
+    <a href="../demo/">Demos</a>
+    <a href="../feed.xml">RSS</a>
+  </nav>
+</footer>
+
+<script src="../site.assets/analytics.js"></script>
+<script src="../site.assets/synapse-bg.js"></script>
+</body>
+</html>
