@@ -122,7 +122,7 @@ class SiteHandler(SimpleHTTPRequestHandler):
         catalog.append(entry)
         save_catalog(catalog)
 
-        print(f"[art] Saved: {filename} ({len(file_data)} bytes) — {entry['title']}")
+        print(f"[art] Saved: {filename} ({len(file_data)} bytes) - {entry['title']}")
 
         self.send_response(200)
         self.send_header('Content-Type', 'application/json')

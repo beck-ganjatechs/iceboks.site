@@ -3,11 +3,11 @@
 <head>
 <link rel="icon" href="../favicon.ico" type="image/x-icon">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="alternate" type="application/rss+xml" title="iceboks — Field Notes" href="../feed.xml">
+<link rel="alternate" type="application/rss+xml" title="iceboks - Field Notes" href="../feed.xml">
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Consensus, Nuance, Outliers — iceboks</title>
+<title>Consensus, Nuance, Outliers - iceboks</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Code+Pro:wght@400;600&family=Inter:wght@300;400;600;700;800&display=swap');
 
@@ -736,7 +736,7 @@
 <section class="hero" id="hero">
   <div class="hero-title">Consensus,<br>Nuance,<br>Outliers</div>
   <div class="hero-subtitle">Building a spec-first research engine that reads 120 papers, argues with itself in three tiers, and tells you when it only found 70</div>
-  <div class="hero-byline">iceboks &mdash; 2026 &middot; ~6 min read</div>
+  <div class="hero-byline">iceboks - 2026 &middot; ~6 min read</div>
   <div class="hero-scroll">Scroll</div>
 </section>
 
@@ -760,7 +760,7 @@
 
   <p>Most of my projects start with a feeling and end with a repo. This one started with a document I wasn&rsquo;t allowed to edit.</p>
 
-  <p><code>instructions.md</code> &mdash; the original brief for ScholarSync, frozen on purpose. Scrape academic papers across three sources. Run a Map-Reduce analysis that splits findings into <strong>Consensus</strong>, <strong>Nuance</strong>, and <strong>Outliers</strong>. Let a human chat with the corpus. Draw the semantic clusters. Render a report a person would actually read.</p>
+  <p><code>instructions.md</code>- the original brief for ScholarSync, frozen on purpose. Scrape academic papers across three sources. Run a Map-Reduce analysis that splits findings into <strong>Consensus</strong>, <strong>Nuance</strong>, and <strong>Outliers</strong>. Let a human chat with the corpus. Draw the semantic clusters. Render a report a person would actually read.</p>
 
   <p>Then I did something I normally skip: I built it spec-first, with GitHub&rsquo;s Spec-Kit, which forces you to write a <em>constitution</em> before you write a function. Seven binding principles. Async-first. Library-first decomposition. Type safety end to end. Modularity by service boundary. Observability. Spec-driven evolution.</p>
 
@@ -783,13 +783,13 @@
 
   <p>First real smoke test, the corpus came back at <strong>70</strong>.</p>
 
-  <p>ArXiv gave me 40. Crossref gave me 40. Semantic Scholar gave me nothing at all &mdash; anonymous tier, <code>429</code>, rate limited into silence.</p>
+  <p>ArXiv gave me 40. Crossref gave me 40. Semantic Scholar gave me nothing at all - anonymous tier, <code>429</code>, rate limited into silence.</p>
 
   <div class="code-block">
-    <div class="code-block-header">smoke &mdash; /search</div>
+    <div class="code-block-header">smoke - /search</div>
     <pre>healthz: ok
 corpus:  70   (40 arxiv + 40 crossref)
-s2:      0    (429 — anon tier rate limit)</pre>
+s2:      0    (429 - anon tier rate limit)</pre>
   </div>
 
   <p>There are two things you can do here. You can quietly relabel the feature &ldquo;up to 120 papers&rdquo; and let the marketing carry the shortfall. Or you can write down that a third of your evidence base didn&rsquo;t show up, put the number on the health endpoint, and let the user decide whether a 70-paper consensus is worth anything.</p>
@@ -811,12 +811,12 @@ s2:      0    (429 — anon tier rate limit)</pre>
 
   <p><strong>Map:</strong> every paper gets summarized independently. No cross-talk. Each one gets read on its own terms so a loud abstract can&rsquo;t colour its neighbours.</p>
 
-  <p><strong>Reduce, three ways.</strong> This is the part I actually care about. Instead of collapsing seventy summaries into one authoritative paragraph &mdash; the thing every &ldquo;AI research assistant&rdquo; does, and the thing that quietly launders disagreement into false confidence &mdash; the reducer runs three separate passes over the same evidence:</p>
+  <p><strong>Reduce, three ways.</strong> This is the part I actually care about. Instead of collapsing seventy summaries into one authoritative paragraph - the thing every &ldquo;AI research assistant&rdquo; does, and the thing that quietly launders disagreement into false confidence - the reducer runs three separate passes over the same evidence:</p>
 
   <ul class="opt-list">
-    <li><strong>Consensus</strong> &mdash; what does the corpus broadly agree on?</li>
-    <li><strong>Nuance</strong> &mdash; where does it agree with caveats, conditions, contested mechanisms?</li>
-    <li><strong>Outliers</strong> &mdash; which papers disagree with the pack, and are they cranks or early?</li>
+    <li><strong>Consensus</strong>- what does the corpus broadly agree on?</li>
+    <li><strong>Nuance</strong>- where does it agree with caveats, conditions, contested mechanisms?</li>
+    <li><strong>Outliers</strong>- which papers disagree with the pack, and are they cranks or early?</li>
   </ul>
 
   <p>Outliers get detected structurally, not vibes-based, and they come back with paper IDs attached so you can go read the dissent yourself.</p>
@@ -850,7 +850,7 @@ outliers  = await detect_outliers(...)</pre>
 
   <p>At bootstrap, LiquidBrain was not listening. (Regular readers will recall what was wrong with LiquidBrain around this era. It was busy being a parrot.)</p>
 
-  <p>So the provider abstraction did its job: probe failed, connection refused, fall through to Ollama on 11434, keep going. And then &mdash; the part that matters &mdash; it <em>said so</em>:</p>
+  <p>So the provider abstraction did its job: probe failed, connection refused, fall through to Ollama on 11434, keep going. And then - the part that matters - it <em>said so</em>:</p>
 
   <div class="code-block">
     <div class="code-block-header">/healthz</div>
@@ -859,7 +859,7 @@ outliers  = await detect_outliers(...)</pre>
 
   <p>Not <code>"ollama"</code>. Not a silent swap. The health endpoint tells you the primary died and you&rsquo;re running on the understudy.</p>
 
-  <p>Every silent fallback I&rsquo;ve ever written has eventually cost me a week. A system that degrades gracefully and doesn&rsquo;t mention it isn&rsquo;t resilient &mdash; it&rsquo;s just lying with extra steps.</p>
+  <p>Every silent fallback I&rsquo;ve ever written has eventually cost me a week. A system that degrades gracefully and doesn&rsquo;t mention it isn&rsquo;t resilient - it&rsquo;s just lying with extra steps.</p>
 </article>
 
 <div class="divider"></div>
@@ -872,9 +872,9 @@ outliers  = await detect_outliers(...)</pre>
 
   <p>Small chapter. Purely for anyone who runs too many services on one box and thinks it&rsquo;s only their problem.</p>
 
-  <p>Backend was specced for <code>:8000</code>. Port taken &mdash; a nginx container from an entirely unrelated healthcare project sitting on it.</p>
+  <p>Backend was specced for <code>:8000</code>. Port taken - a nginx container from an entirely unrelated healthcare project sitting on it.</p>
 
-  <p>Frontend was specced for <code>:3000</code>. Also taken &mdash; by the MKUltra frontend.</p>
+  <p>Frontend was specced for <code>:3000</code>. Also taken - by the MKUltra frontend.</p>
 
   <p>ScholarSync lives on <code>:8088</code> and <code>:3088</code> because my own past projects are squatting the default ports on my own machine like pigeons on a statue.</p>
 
@@ -893,11 +893,11 @@ outliers  = await detect_outliers(...)</pre>
 
   <p>Three fixes, in order of increasing shamelessness:</p>
 
-  <p><strong>Split the models by job.</strong> The map stage is bulk work &mdash; seventy cheap summarizations where quality per call barely moves the final answer. The reduce stage is where the actual thinking happens. So they got separate model configs: a cheap fast one for bulk, an opt-in heavy override for reduce. Spend your good tokens on the synthesis, not the grunt work.</p>
+  <p><strong>Split the models by job.</strong> The map stage is bulk work - seventy cheap summarizations where quality per call barely moves the final answer. The reduce stage is where the actual thinking happens. So they got separate model configs: a cheap fast one for bulk, an opt-in heavy override for reduce. Spend your good tokens on the synthesis, not the grunt work.</p>
 
   <p><strong>Rate-gate the provider.</strong> Requests get paced so the pipeline degrades into <em>slow</em> instead of <em>failed</em>.</p>
 
-  <p><strong>Rotate the free-tier keys.</strong> I wrote a Gemini key rotator. It is exactly what it sounds like. I&rsquo;m not going to pretend it&rsquo;s elegant &mdash; it&rsquo;s a pile of free-tier keys in a trench coat &mdash; but a research tool you can&rsquo;t afford to run is a research tool you don&rsquo;t run.</p>
+  <p><strong>Rotate the free-tier keys.</strong> I wrote a Gemini key rotator. It is exactly what it sounds like. I&rsquo;m not going to pretend it&rsquo;s elegant - it&rsquo;s a pile of free-tier keys in a trench coat - but a research tool you can&rsquo;t afford to run is a research tool you don&rsquo;t run.</p>
 
   <p>Every honest local-AI project has one component like this. Mine rotates API keys.</p>
 </article>
@@ -937,7 +937,7 @@ outliers  = await detect_outliers(...)</pre>
 
 <footer class="footer">
   <p>Stack: FastAPI &middot; Python 3.13 &middot; asyncio &middot; httpx &middot; Next.js 16 (RSC) &middot; Tailwind v4 &middot; Zustand &middot; D3 &middot; Recharts &middot; TanStack</p>
-  <p>Sources: Semantic Scholar &middot; ArXiv &middot; Crossref &mdash; Embeddings: <code>nomic-embed-text</code></p>
+  <p>Sources: Semantic Scholar &middot; ArXiv &middot; Crossref - Embeddings: <code>nomic-embed-text</code></p>
   <p>LLM: LiquidBrain (default) &rarr; Ollama (fallback) &rarr; Gemini / Anthropic / OpenAI</p>
   <p>Spec-first via GitHub Spec-Kit. Constitution v1.0.0, seven principles, one of which was load-bearing.</p>
 </footer>

@@ -1,4 +1,4 @@
-// Synaptic Neuron Fatigue Web — shared background for all pages
+// Synaptic Neuron Fatigue Web - shared background for all pages
 // Hexagonal neural network with signal propagation and fatigue mechanics
 // Covers 100% of viewport, fixed position, subtle opacity
 (function() {
@@ -29,7 +29,7 @@
     // Center node
     nodes.push({ x: cx, y: cy, energy: 0.2, fatigue: 0, cooldown: 0, ring: 0 });
 
-    // Hexagonal rings — enough to cover full viewport
+    // Hexagonal rings - enough to cover full viewport
     const maxRing = Math.ceil(Math.max(W, H) / spacing / 1.5) + 1;
     for (let ring = 1; ring <= maxRing; ring++) {
       const r = ring * spacing;

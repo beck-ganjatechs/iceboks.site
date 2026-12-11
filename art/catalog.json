@@ -9,13 +9,15 @@
     "src": "art/images/0e157f7b-320.jpeg",
     "title": "Ai, artwork",
     "description": "Knuck if you buck",
-    "category": "shrooms, katanas, ui/ux"
+    "category": "shrooms, katanas, ui/ux",
+    "nsfw": true
   },
   {
     "src": "art/images/10b2f46b-08d.jpeg",
     "title": "Ai, artwork",
     "description": "Knuck if you buck",
-    "category": "shrooms, katanas, ui/ux"
+    "category": "shrooms, katanas, ui/ux",
+    "nsfw": true
   },
   {
     "src": "art/images/16610.png",
@@ -75,13 +77,15 @@
     "src": "art/images/63a093de-d90.png",
     "title": "Ai, artwork",
     "description": "Knuck if you buck",
-    "category": "shrooms, katanas, ui/ux"
+    "category": "shrooms, katanas, ui/ux",
+    "nsfw": true
   },
   {
     "src": "art/images/63c7a5a5-593.jpeg",
     "title": "Ai, artwork",
     "description": "Knuck if you buck",
-    "category": "shrooms, katanas, ui/ux"
+    "category": "shrooms, katanas, ui/ux",
+    "nsfw": true
   },
   {
     "src": "art/images/68eb2eff5d9bfa57ebca6b845e5d1e2df0718891373a7d1b1e3bb7032a617280.png",
@@ -423,7 +427,8 @@
     "src": "art/images/b0313adf-422.jpeg",
     "title": "Ai, artwork",
     "description": "Knuck if you buck",
-    "category": "shrooms, katanas, ui/ux"
+    "category": "shrooms, katanas, ui/ux",
+    "nsfw": true
   },
   {
     "src": "art/images/b9fd1442-7aa5-49d0-90b6-c2f353bb04e0.png",
@@ -501,7 +506,8 @@
     "src": "art/images/d5f59af9-1db.jpeg",
     "title": "Ai, artwork",
     "description": "Knuck if you buck",
-    "category": "shrooms, katanas, ui/ux"
+    "category": "shrooms, katanas, ui/ux",
+    "nsfw": true
   },
   {
     "src": "art/images/d9f428d2-794d-4624-a2d0-f063b9092c55.png",
@@ -537,25 +543,29 @@
     "src": "art/images/forest_nymph__fungal__provacative_S1182876766_St30_G7.5.png",
     "title": "forest nymph fungal provacative S1182876766 St30 G7.5",
     "description": "",
-    "category": "art"
+    "category": "art",
+    "nsfw": true
   },
   {
     "src": "art/images/forest_nymph__fungal__sensual__Graphic_Novel__Detailed_and_Intricate_S3798980_St50_G7.5.png",
     "title": "forest nymph fungal sensual Graphic Novel Detailed and In...",
     "description": "",
-    "category": "art"
+    "category": "art",
+    "nsfw": true
   },
   {
     "src": "art/images/glass__ray_traced__LSD_rendering__high_detail__ambient_occlusion__wide_S7034742_St50_G7.5.png",
     "title": "glass ray traced LSD rendering high detail ambient occlus...",
     "description": "",
-    "category": "art"
+    "category": "art",
+    "nsfw": true
   },
   {
     "src": "art/images/glass__ray_traced__LSD_rendering__high_detail__ambient_occlusion__wide_S84818078_St120_G12.5.png",
     "title": "glass ray traced LSD rendering high detail ambient occlus...",
     "description": "",
-    "category": "art"
+    "category": "art",
+    "nsfw": true
   },
   {
     "src": "art/images/grok_image_1770923726345.jpg",
@@ -597,13 +607,15 @@
     "src": "art/images/sensual-figure-i.png",
     "title": "Sensual Figure I",
     "description": "",
-    "category": "art"
+    "category": "art",
+    "nsfw": true
   },
   {
     "src": "art/images/sensual-figure-ii.png",
     "title": "Sensual Figure II",
     "description": "",
-    "category": "art"
+    "category": "art",
+    "nsfw": true
   },
   {
     "src": "art/images/red_and_black_ink__samurai_girl__yakuza_tattoos_covering_body__traditi_S2_St60_G10.9.png",
@@ -615,7 +627,8 @@
     "src": "art/images/scroll_work__nude__beautiful__Street_Art__Comic_Book__Intricate_Enviro_S790281285_St30_G11.8.71.png",
     "title": "scroll work nude beautiful Street Art Comic Book Intricat...",
     "description": "",
-    "category": "art"
+    "category": "art",
+    "nsfw": true
   },
   {
     "src": "art/images/treble-clef-soft-focus.png",
@@ -627,7 +640,8 @@
     "src": "art/images/tattooed_redhead__celtic_runes__sensual__warrior__valkarye__Detailed_a_S5721781_St50_G7.5.png",
     "title": "tattooed redhead celtic runes sensual warrior valkarye De...",
     "description": "",
-    "category": "art"
+    "category": "art",
+    "nsfw": true
   },
   {
     "src": "art/images/the_female_body_through_Ludwig_van_Beethoven_eyes__Glass_Caustics__Mel_S1285116328_St120_G12.5.png",

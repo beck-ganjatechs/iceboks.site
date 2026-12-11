@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Work | iceboks</title>
+<link rel="icon" href="favicon.ico" type="image/x-icon">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="Work summary for iceboks: agent runtimes, memory systems, evaluation harnesses, and self-hosted infrastructure on bare metal. Selected case studies and contact.">
+<meta property="og:title" content="Work | iceboks">
+<meta property="og:description" content="Agent infrastructure and local-first AI systems engineer. Case studies, capabilities, and contact.">
+<meta property="og:image" content="https://iceboks.site/art/images/iceboks-logo.png">
+<meta property="og:url" content="https://iceboks.site/hire.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="iceboks | Field Notes" href="feed.xml">
+<link rel="stylesheet" href="style.css">
+<script src="site.assets/analytics.js?v=20260828"></script>
+<style>
+  :root {
+    --accent: #d4a017;
+    --accent-light: #f0c94b;
+    --accent-dim: #8a6a10;
+  }
+  .hero { min-height: 42vh; padding-top: 5rem; }
+  .hero-title {
+    font-family: 'Inter', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    letter-spacing: -0.03em;
+    background: linear-gradient(135deg, #f0c94b, #d4a017, #34d399);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 1.5rem 4rem;
+  }
+  .lead {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--text-dim);
+    line-height: 1.7;
+    margin: 1.5rem 0 2.5rem;
+  }
+  h2 {
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin: 2.5rem 0 1rem;
+  }
+  .card {
+    background: var(--bg-surface);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px;
+    padding: 1.35rem 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .card strong {
+    color: var(--accent-light);
+    font-family: 'Inter', sans-serif;
+  }
+  ul.clean {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  ul.clean li {
+    padding: 0.55rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    color: var(--text-dim);
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+  ul.clean li:last-child { border-bottom: none; }
+  a.inline {
+    color: var(--accent-light);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(212, 160, 23, 0.35);
+  }
+  a.inline:hover { color: #fff; border-bottom-color: var(--accent); }
+  .contact-box {
+    background: rgba(212, 160, 23, 0.08);
+    border: 1px solid rgba(212, 160, 23, 0.3);
+    border-radius: 10px;
+    padding: 1.15rem 1.35rem;
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .contact-label {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--accent-light);
+  }
+  .contact-email {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #fff;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: color 0.2s ease;
+  }
+  .contact-email:hover {
+    color: var(--accent-light);
+  }
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.7rem 1.15rem;
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    transition: all 0.25s ease;
+  }
+  .btn-primary {
+    background: var(--accent-dim);
+    border: 1px solid var(--accent);
+    color: #fff;
+  }
+  .btn-primary:hover { background: var(--accent); color: #fff; }
+  .btn-ghost {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.12);
+    color: var(--text-dim);
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent-light); }
+  .receipt a {
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .receipt a:hover { color: var(--accent-light); }
+  .receipt .why {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 0.25rem;
+    font-family: 'Source Code Pro', monospace;
+  }
+  .site-footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 3rem 2rem;
+    border-top: 1px solid rgba(255,255,255,0.04);
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .site-footer p { color: var(--text-muted); font-style: italic; font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<canvas id="synapse-canvas"></canvas>
+<a href="index.html" class="back-link">&larr; iceboks.site</a>
+<section class="hero" id="hero">
+  <div class="hero-title">Work</div>
+  <div class="hero-byline">agent infrastructure &middot; evaluation harnesses &middot; local-first AI systems</div>
+</section>
+<div class="wrap">
+  <p class="lead">
+    I build and operate agent infrastructure on real hardware: multi-agent runtimes, memory systems,
+    evaluation harnesses, and the self-hosted platforms they run on. I publish what worked and what failed, with the numbers.
+  </p>
+
+  <h2>What I do</h2>
+  <div class="card">
+    <ul class="clean">
+      <li><strong>Agent runtimes and harness engineering.</strong> Multi-agent execution loops, hierarchical memory tiers, budget routing between models, and verification rails that check an agent actually did what it reported.</li>
+      <li><strong>Evaluation and model research.</strong> Sealed evals, benchmark stress testing, steering and abliteration work on open-weight models, run on local GPU hardware.</li>
+      <li><strong>Local inference and infrastructure.</strong> Open-weight serving stacks (vLLM, SGLang, Ollama) and containerized multi-service systems on bare metal, self-hosted by default.</li>
+      <li><strong>Product and front end.</strong> Production web builds and interactive demos, plus security fixes in authorization and access control.</li>
+    </ul>
+  </div>
+
+  <h2>Selected work</h2>
+  <div class="card receipt">
+    <p><a href="posts/mkultra-episode-3.html">MKUltra III: From Blueprint to Operating System</a>
+      <span class="why">multi-agent architecture, memory routing, service mesh reliability</span></p>
+    <p><a href="posts/the-lab-report.html">The Lab Report</a>
+      <span class="why">audit of 433 projects and 165 GB of code</span></p>
+    <p><a href="demo/nordic-analytical/">Nordic Analytical</a>
+      <span class="why">front-end rebuild for an analytical testing lab, Next.js static export</span></p>
+    <p><a href="posts/the-fish-and-the-firewall.html">The Fish and the Firewall</a>
+      <span class="why">research &rarr; sealed eval &rarr; production (0.680 &rarr; 0.708)</span></p>
+    <p><a href="posts/zero-consensus.html">Zero Consensus</a>
+      <span class="why">harness literature tested against a real 39-service stack</span></p>
+    <p><a href="posts/claims-removed.html">Claims Removed Pending Real Implementation</a>
+      <span class="why">engineering integrity: removing README claims the code did not back</span></p>
+  </div>
+
+  <h2>How I work</h2>
+  <div class="card">
+    <ul class="clean">
+      <li><strong>Proof first.</strong> Claims come with an eval, a log, or a commit. If a result does not hold up, the write-up says so.</li>
+      <li><strong>High agency.</strong> Comfortable taking a research paper or a whiteboard sketch to running, containerized infrastructure without a large team around it.</li>
+      <li><strong>Written record.</strong> Design decisions and failure reports are documented in public <a class="inline" href="index.html">field notes</a>.</li>
+    </ul>
+  </div>
+
+  <h2>Contact</h2>
+  <div class="card">
+    <div class="contact-box">
+      <div class="contact-info">
+        <span class="contact-label">Direct Email</span>
+        <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;">
+          <a href="mailto:iceboks@duck.com" class="contact-email">iceboks@duck.com</a>
+          <button class="btn btn-ghost" id="copy-email-btn" title="Copy email address" aria-label="Copy email address" style="padding:0.3rem 0.65rem;font-size:0.7rem;cursor:pointer;border-radius:6px;">
+            <span id="copy-icon">&#9112;</span> <span id="copy-text">Copy</span>
+          </button>
+        </div>
+      </div>
+      <a class="btn btn-primary" href="mailto:iceboks@duck.com">&#9993; Email</a>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-ghost" href="https://github.com/beck-ganjatechs" target="_blank" rel="noopener">GitHub: beck-ganjatechs</a>
+      <a class="btn btn-ghost" href="collaborate.html">About &amp; collaborate</a>
+      <a class="btn btn-ghost" href="index.html">Field notes</a>
+    </div>
+    <p style="margin-top:1.25rem;font-family:'Source Code Pro',monospace;font-size:0.75rem;color:var(--text-muted);letter-spacing:0.06em;">
+      Aurora / Denver, Colorado
+    </p>
+  </div>
+</div>
+<footer class="site-footer">
+  <p style="font-style:normal;font-family:Inter,sans-serif;font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--accent-dim);">iceboks.site &middot; 2026</p>
+</footer>
+<script src="site.assets/synapse-bg.js"></script>
+<script>
+document.getElementById('copy-email-btn')?.addEventListener('click', function() {
+  navigator.clipboard.writeText('iceboks@duck.com').then(function() {
+    var text = document.getElementById('copy-text');
+    if (text) { text.textContent = 'Copied'; setTimeout(function() { text.textContent = 'Copy'; }, 2000); }
+  }).catch(function() {
+    var text = document.getElementById('copy-text');
+    if (text) text.textContent = 'iceboks@duck.com';
+  });
+});
+</script>
+</body>
+</html>

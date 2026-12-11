@@ -3,7 +3,7 @@
 <head>
 <link rel="icon" href="../favicon.ico" type="image/x-icon">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="alternate" type="application/rss+xml" title="iceboks — Field Notes" href="../feed.xml">
+<link rel="alternate" type="application/rss+xml" title="iceboks - Field Notes" href="../feed.xml">
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -759,7 +759,7 @@
 <section class="hero" id="hero">
   <div class="hero-title">The SSH<br>Heist</div>
   <div class="hero-subtitle">How We Broke Back Into Our Own Server Using n8n, Playwright, and Post-Quantum Cryptography Ignorance</div>
-  <div class="hero-byline">March 14, 2026 &mdash; iceboks + Claude &middot; ~7 min read</div>
+  <div class="hero-byline">March 14, 2026 - iceboks + Claude &middot; ~7 min read</div>
   <div class="hero-scroll">Scroll</div>
 </section>
 
@@ -787,9 +787,9 @@
 
   <p>"Can you check the server."</p>
 
-  <p>A ping to <code>192.168.192.52</code> &mdash; the home lab beast sitting on a ZeroTier virtual network, running Ollama, LiquidBrain, n8n, MinIO, ComfyUI, PostgreSQL, and about a dozen other services. The kind of box that runs hot and does everything.</p>
+  <p>A ping to <code>192.168.192.52</code>- the home lab beast sitting on a ZeroTier virtual network, running Ollama, LiquidBrain, n8n, MinIO, ComfyUI, PostgreSQL, and about a dozen other services. The kind of box that runs hot and does everything.</p>
 
-  <p>SSH was dead. Not "connection refused" dead. Not "timeout" dead. The sneaky kind of dead &mdash; where the connection <em>starts</em>, the handshake <em>begins</em>, and then... silence. The server closes the connection mid-key-exchange without a word.</p>
+  <p>SSH was dead. Not "connection refused" dead. Not "timeout" dead. The sneaky kind of dead - where the connection <em>starts</em>, the handshake <em>begins</em>, and then... silence. The server closes the connection mid-key-exchange without a word.</p>
 
   <div class="code-block">
     <div class="code-block-header">ssh debug output</div>
@@ -815,7 +815,7 @@ Connection closed by 192.168.192.52 port 22</pre>
 
   <div class="big-quote">Just a locked door and a bunch of services still happily running behind it.</div>
 
-  <p>Every tool in the standard playbook required the one thing we didn't have &mdash; a shell. We could see the server on the network. We could ping it. We could watch its services respond to HTTP requests. But we couldn't <em>talk</em> to it. Not in any way that mattered.</p>
+  <p>Every tool in the standard playbook required the one thing we didn't have - a shell. We could see the server on the network. We could ping it. We could watch its services respond to HTTP requests. But we couldn't <em>talk</em> to it. Not in any way that mattered.</p>
 
   <p>The clock was ticking. Not because anything was on fire, but because the longer SSH stayed broken, the more likely we were to compound the problem by trying things that would make it worse. Every failed connection attempt was another data point the server could use against us.</p>
 </article>
@@ -849,7 +849,7 @@ Connection closed by 192.168.192.52 port 22</pre>
 
   <p>Everything was alive <em>except</em> the one thing we needed.</p>
 
-  <p>Then we spotted it: <strong>n8n</strong> &mdash; the workflow automation tool &mdash; sitting on port 5678, accessible through a Cloudflare tunnel at <code>n8n.americannex.com</code>. n8n has an SSH node. If we could log in, we could use n8n to SSH from the server to <em>itself</em> and run commands.</p>
+  <p>Then we spotted it: <strong>n8n</strong>- the workflow automation tool - sitting on port 5678, accessible through a Cloudflare tunnel at <code>n8n.americannex.com</code>. n8n has an SSH node. If we could log in, we could use n8n to SSH from the server to <em>itself</em> and run commands.</p>
 
   <div class="pull-quote">A workflow automation tool with SSH capabilities, accessible from the public internet. Our way back in was hiding in plain sight.</div>
 </article>
@@ -863,11 +863,11 @@ Connection closed by 192.168.192.52 port 22</pre>
     <h2 class="chapter-title">Lateral Movement</h2>
   </div>
 
-  <p>We drove Playwright &mdash; a browser automation framework &mdash; directly into the n8n web interface. Navigated to the login page, authenticated, and started building a workflow.</p>
+  <p>We drove Playwright - a browser automation framework - directly into the n8n web interface. Navigated to the login page, authenticated, and started building a workflow.</p>
 
   <p><strong>Attempt 1: Code Node</strong></p>
 
-  <p>First we tried the Code node with a shell command. n8n sandboxes its Code node &mdash; no raw Node.js modules allowed. Fair play, n8n. Fair play.</p>
+  <p>First we tried the Code node with a shell command. n8n sandboxes its Code node - no raw Node.js modules allowed. Fair play, n8n. Fair play.</p>
 
   <p><strong>Attempt 2: SSH Node to localhost</strong></p>
 
@@ -893,7 +893,7 @@ Connection closed by 192.168.192.52 port 22</pre>
 
   <p>We abandoned the UI. Went to n8n's settings, created an API key, and started driving everything through REST calls.</p>
 
-  <p>First, we created a clean workflow via the API &mdash; just a webhook trigger wired directly to an SSH node. No broken nodes in between. Activated it. Hit the webhook URL:</p>
+  <p>First, we created a clean workflow via the API - just a webhook trigger wired directly to an SSH node. No broken nodes in between. Activated it. Hit the webhook URL:</p>
 
   <div class="code-block">
     <div class="code-block-header">terminal</div>
@@ -922,7 +922,7 @@ srclimit_penalise: ipv4: new 192.168.192.199/32 deferred penalty of 10 seconds</
     <h2 class="chapter-title">The Real Culprit</h2>
   </div>
 
-  <p>OpenSSH 10 introduced <strong>PerSourcePenalties</strong> &mdash; a built-in rate limiter that penalizes IPs with repeated authentication failures. Our IP had been accumulating penalties from every failed SSH attempt we'd made during debugging. The server was deliberately delaying and dropping our connections.</p>
+  <p>OpenSSH 10 introduced <strong>PerSourcePenalties</strong>- a built-in rate limiter that penalizes IPs with repeated authentication failures. Our IP had been accumulating penalties from every failed SSH attempt we'd made during debugging. The server was deliberately delaying and dropping our connections.</p>
 
   <p>It was never fail2ban. It was SSH itself, punishing us for trying to fix it.</p>
 
@@ -941,7 +941,7 @@ srclimit_penalise: ipv4: new 192.168.192.199/32 deferred penalty of 10 seconds</
 
   <p>Still broken.</p>
 
-  <div class="pull-quote">Two hypotheses down. Each one plausible. Each one wrong. The real answer was hiding in a place we hadn't thought to look yet &mdash; the cryptographic handshake itself.</div>
+  <div class="pull-quote">Two hypotheses down. Each one plausible. Each one wrong. The real answer was hiding in a place we hadn't thought to look yet - the cryptographic handshake itself.</div>
 </article>
 
 <div class="divider"></div>
@@ -969,7 +969,7 @@ srclimit_penalise: ipv4: new 192.168.192.199/32 deferred penalty of 10 seconds</
     <span class="attribution">The climax</span>
   </div>
 
-  <p><strong>OpenSSH 10 defaults to <code>sntrup761x25519-sha512</code></strong> &mdash; a post-quantum hybrid key exchange algorithm. It's the future of cryptography. It's also <em>large</em>. The initial key exchange packets are ~1.5KB, which is fine on regular networks but gets fragmented traversing ZeroTier's tunnel. The fragments were getting silently dropped, causing the handshake to hang at <code>SSH2_MSG_KEX_ECDH_REPLY</code> indefinitely.</p>
+  <p><strong>OpenSSH 10 defaults to <code>sntrup761x25519-sha512</code></strong>- a post-quantum hybrid key exchange algorithm. It's the future of cryptography. It's also <em>large</em>. The initial key exchange packets are ~1.5KB, which is fine on regular networks but gets fragmented traversing ZeroTier's tunnel. The fragments were getting silently dropped, causing the handshake to hang at <code>SSH2_MSG_KEX_ECDH_REPLY</code> indefinitely.</p>
 
   <p>The classic <code>curve25519-sha256</code> produces smaller packets that fit cleanly through the tunnel.</p>
 
@@ -983,7 +983,7 @@ srclimit_penalise: ipv4: new 192.168.192.199/32 deferred penalty of 10 seconds</
 
   <p>Permanent. Clean. One line.</p>
 
-  <p>We went through fail2ban, PerSourcePenalties, iptables INPUT rules, OUTPUT rules, kube-router netpol, conntrack, and UFW &mdash; all dead ends. The actual fix was one line in SSH config. The diagnosis was harder than the cure.</p>
+  <p>We went through fail2ban, PerSourcePenalties, iptables INPUT rules, OUTPUT rules, kube-router netpol, conntrack, and UFW - all dead ends. The actual fix was one line in SSH config. The diagnosis was harder than the cure.</p>
 </article>
 
 <div class="divider"></div>
@@ -995,7 +995,7 @@ srclimit_penalise: ipv4: new 192.168.192.199/32 deferred penalty of 10 seconds</
     <h2 class="chapter-title">Victory Lap</h2>
   </div>
 
-  <p>With SSH restored, we went further &mdash; setting up a full ZeroTier bridge to the home LAN (<code>10.0.0.0/24</code>).</p>
+  <p>With SSH restored, we went further - setting up a full ZeroTier bridge to the home LAN (<code>10.0.0.0/24</code>).</p>
 
   <p><strong>Server side</strong> (persistent via UFW):</p>
 
@@ -1014,7 +1014,7 @@ srclimit_penalise: ipv4: new 192.168.192.199/32 deferred penalty of 10 seconds</
 # Pushed to all ZeroTier members automatically</pre>
   </div>
 
-  <p>Now every device on the ZeroTier network &mdash; phone, tablet, laptop, wherever in the world &mdash; can reach every device on the home LAN.</p>
+  <p>Now every device on the ZeroTier network - phone, tablet, laptop, wherever in the world - can reach every device on the home LAN.</p>
 
   <div class="mic-drop">From locked out to full LAN bridge in one hour.</div>
 </article>
@@ -1031,8 +1031,8 @@ srclimit_penalise: ipv4: new 192.168.192.199/32 deferred penalty of 10 seconds</
   <ol class="opt-list">
     <li><strong>Post-quantum crypto is here and it breaks things.</strong> OpenSSH 10's default kex algorithm produces packets too large for some VPN tunnels. If SSH hangs during key exchange over a tunnel, force <code>curve25519-sha256</code> before blaming the firewall.</li>
     <li><strong>n8n is a legitimate remote access tool.</strong> If you have n8n running with SSH credentials configured, you have a web-accessible shell. With the webhook pattern, you can even script it from curl. Secure accordingly.</li>
-    <li><strong>The diagnosis was harder than the fix.</strong> We went through fail2ban, PerSourcePenalties, iptables INPUT rules, OUTPUT rules, kube-router netpol, conntrack, and UFW &mdash; all dead ends. The actual fix was one line in SSH config. The attack surface analysis, lateral movement through n8n, and systematic elimination of hypotheses is what got us there.</li>
-    <li><strong>Always have a second way in.</strong> If SSH is your only remote access, you're one misconfiguration away from a drive to the data center. n8n, Cockpit, Tailscale, WireGuard, a webhook-triggered script &mdash; have <em>something</em> else running.</li>
+    <li><strong>The diagnosis was harder than the fix.</strong> We went through fail2ban, PerSourcePenalties, iptables INPUT rules, OUTPUT rules, kube-router netpol, conntrack, and UFW - all dead ends. The actual fix was one line in SSH config. The attack surface analysis, lateral movement through n8n, and systematic elimination of hypotheses is what got us there.</li>
+    <li><strong>Always have a second way in.</strong> If SSH is your only remote access, you're one misconfiguration away from a drive to the data center. n8n, Cockpit, Tailscale, WireGuard, a webhook-triggered script - have <em>something</em> else running.</li>
     <li><strong>Red-team your own infrastructure.</strong> We found that n8n was accessible through Cloudflare with full admin access. The SSH node could run arbitrary commands as a user with sudo. MinIO's console was exposed. PostgreSQL was listening on all interfaces. This was a fun exercise. It would not be fun if someone else did it first.</li>
   </ol>
 </article>
@@ -1061,9 +1061,9 @@ srclimit_penalise: ipv4: new 192.168.192.199/32 deferred penalty of 10 seconds</
       <tr><td>0:35</td><td>Session expires mid-operation</td></tr>
       <tr><td>0:40</td><td>API key created, webhook shell built</td></tr>
       <tr><td>0:42</td><td>First server output: PerSourcePenalties logs</td></tr>
-      <tr><td>0:45</td><td>Penalties disabled, sshd restarted &mdash; still broken</td></tr>
-      <tr><td>0:48</td><td>iptables rules added &mdash; still broken</td></tr>
-      <tr><td>0:50</td><td>KexAlgorithms curve25519-sha256 &mdash; WE'RE IN</td></tr>
+      <tr><td>0:45</td><td>Penalties disabled, sshd restarted - still broken</td></tr>
+      <tr><td>0:48</td><td>iptables rules added - still broken</td></tr>
+      <tr><td>0:50</td><td>KexAlgorithms curve25519-sha256 - WE'RE IN</td></tr>
       <tr><td>0:55</td><td>ZeroTier bridge configured</td></tr>
       <tr><td>1:00</td><td>Managed route pushed to all devices</td></tr>
     </tbody>
@@ -1074,10 +1074,7 @@ srclimit_penalise: ipv4: new 192.168.192.199/32 deferred penalty of 10 seconds</
 
 <!-- ===== FOOTER ===== -->
 <nav class="post-nav">
-  <a href="the-poon-chronicle.html" class="post-nav-item post-nav-prev">
-    <span class="post-nav-label">&larr; Previous</span>
-    <span class="post-nav-title">The Poon Chronicle</span>
-  </a>
+  <span class="post-nav-item post-nav-prev" aria-hidden="true"></span>
   <a href="../index.html" class="post-nav-home">Field Notes</a>
   <a href="tom-horigachi-saga.html" class="post-nav-item post-nav-next">
     <span class="post-nav-label">Next &rarr;</span>

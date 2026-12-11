@@ -1,5 +1,5 @@
 /**
- * iceboks.site → Umami (tracker only — no UI/layout).
+ * iceboks.site → Umami (tracker only - no UI/layout).
  * - Skip localhost / LAN previews
  * - Domain lock to iceboks.site
  * - Capture UTMs in sessionStorage

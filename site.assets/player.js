@@ -1,4 +1,4 @@
-// Persistent music player — works across all pages via sessionStorage
+// Persistent music player - works across all pages via sessionStorage
 // Injects the now-playing bar, restores state on page load, saves on unload
 (function() {
   var BASE = (function() {

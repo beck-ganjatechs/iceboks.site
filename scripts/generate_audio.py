@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
-generate_audio.py — TTS narration for every iceboks.site post.
+generate_audio.py - TTS narration for every iceboks.site post.
 
 For each posts/*.html:
   1. Extract readable narration (title, subtitle, headings, prose, pull-quotes;
      skips nav, code blocks, tables, scripts).
   2. Synthesize speech via the local Kokoro-FastAPI server (OpenAI-compatible),
      chunked and stitched with ffmpeg into posts/audio/<slug>.mp3.
-  3. Inject a styled audio player into the post (idempotent — marker-guarded).
+  3. Inject a styled audio player into the post (idempotent - marker-guarded).
 
 Idempotent: existing audio is skipped unless --force. Player injection is
 guarded by an HTML marker so re-runs don't duplicate it.
@@ -52,7 +52,7 @@ RETRY_BACKOFF = 5    # seconds, doubled each attempt (capped at 60)
 
 MARKER = "<!-- post-audio -->"
 
-# Posts with no prose body (interactive/demo pages) — nothing to narrate.
+# Posts with no prose body (interactive/demo pages) - nothing to narrate.
 SKIP = {"tom-horigachi-interface"}
 
 
@@ -101,7 +101,9 @@ def extract_narration(html: str) -> tuple[str, str]:
 
 
 def _clean(s: str) -> str:
-    s = s.replace("—", ", ").replace("–", "-").replace("&", "and")
+    # The site now writes dashes as " - " (em dashes were removed 2026-12-03);
+    # read both forms as a pause.
+    s = s.replace("—", ", ").replace(" - ", ", ").replace("–", "-").replace("&", "and")
     s = re.sub(r"\s+", " ", s).strip()
     # ensure sentence-ish termination so chunks flow
     if s and s[-1] not in ".!?:,;":
@@ -259,7 +261,7 @@ def main() -> None:
         title, text = extract_narration(path.read_text())
         words = len(text.split())
         if words < 20:
-            print(f"  too little text ({words} words) — skipping")
+            print(f"  too little text ({words} words) - skipping")
             continue
         print(f"  {words} words")
         try:

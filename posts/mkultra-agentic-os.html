@@ -3,11 +3,11 @@
 <head>
 <link rel="icon" href="../favicon.ico" type="image/x-icon">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="alternate" type="application/rss+xml" title="iceboks — Field Notes" href="../feed.xml">
+<link rel="alternate" type="application/rss+xml" title="iceboks - Field Notes" href="../feed.xml">
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MKUltra: An Agentic Operating System — iceboks</title>
+<title>MKUltra: An Agentic Operating System - iceboks</title>
 <link rel="stylesheet" href="../style.css">
 <style>
   :root {
@@ -243,7 +243,7 @@
 <section class="hero" id="hero">
   <div class="hero-title">MKUltra</div>
   <div class="hero-subtitle">We Stopped Building Agents and Started Building the Operating System They Run On</div>
-  <div class="hero-byline">iceboks + claude &mdash; march 2026 &middot; ~10 min read</div>
+  <div class="hero-byline">iceboks + claude - march 2026 &middot; ~10 min read</div>
   <div class="hero-scroll">Scroll</div>
 </section>
 
@@ -269,7 +269,7 @@
 
   <p>Everyone's building agents. Nobody's building what agents run on.</p>
 
-  <p>Look at the landscape. AutoGen gives you conversation topologies. CrewAI gives you role-based teams. LangGraph gives you state machines. They're all frameworks &mdash; clean abstractions over API calls with retry logic and memory buffers. Good stuff. Real engineering. But they all share the same assumption: <em>the infrastructure is someone else's problem.</em></p>
+  <p>Look at the landscape. AutoGen gives you conversation topologies. CrewAI gives you role-based teams. LangGraph gives you state machines. They're all frameworks - clean abstractions over API calls with retry logic and memory buffers. Good stuff. Real engineering. But they all share the same assumption: <em>the infrastructure is someone else's problem.</em></p>
 
   <p>So you build your agent team in CrewAI, and now you need: a model serving layer (which one? how do you route by complexity?), a memory system (in-context? vector DB? both?), a way to improve over time (fine-tuning pipeline? prompt optimization?), a way to evaluate which configuration is better (A/B testing? ELO ratings?), voice input (which STT/TTS?), a tool registry, observability, budgeting&hellip;</p>
 
@@ -291,7 +291,7 @@
 
   <p>A real operating system has layers. Kernel. Process manager. Memory subsystem. I/O drivers. Scheduler. Package manager. Shell. Self-update mechanism. Each layer does one thing. Each layer has a clean interface. You can swap any layer without breaking the others.</p>
 
-  <p>MKUltra maps every one of those layers to an agentic equivalent &mdash; and every layer has a real, running codebase behind it. Not a roadmap item. Not a design doc. <em>Running code.</em></p>
+  <p>MKUltra maps every one of those layers to an agentic equivalent - and every layer has a real, running codebase behind it. Not a roadmap item. Not a design doc. <em>Running code.</em></p>
 
   <table class="stats-table">
     <thead>
@@ -334,22 +334,22 @@
     <pre>L1  WORKING MEMORY     Redis           ~0ms    "What am I doing now?"
 L2  EPISODIC MEMORY     MongoDB         ~1ms    "What happened before?"
 L3a SEMANTIC PRECISION  SurrealDB+RAG   ~200ms  "What do I know about X?"
-L3b SEMANTIC DRIFT      PoonGram        ~5ms    "What is CONNECTED to X?"</pre>
+L3b SEMANTIC DRIFT      SynGram        ~5ms    "What is CONNECTED to X?"</pre>
   </div>
 
   <p><strong>L1</strong> is Redis. Per-agent, per-turn working memory. Message bus. Pub/sub between agents. The CPU registers of the OS.</p>
 
-  <p><strong>L2</strong> is MongoDB. Episodic memory &mdash; conversation history, job state, session checkpoints. The disk cache. You can replay what happened last Tuesday.</p>
+  <p><strong>L2</strong> is MongoDB. Episodic memory - conversation history, job state, session checkpoints. The disk cache. You can replay what happened last Tuesday.</p>
 
   <p><strong>L3a</strong> is the precision layer. SurrealDB with HNSW vector search, powered by a Reflexion RAG engine. Not just "find the closest vector." Multi-cycle: query, retrieve, <em>reflect on whether the answer is good enough</em>, re-query if not. Three LLMs in the loop: Llama-405B generates, Cohere evaluates, Llama-70B synthesizes. 40% better comprehensiveness and 60% better semantic accuracy than static RAG. You ask a question, you get the best answer the system has.</p>
 
-  <p><strong>L3b</strong> is the part nobody else has. A biologically-inspired associative memory engine called <strong>PoonGram</strong> &mdash; 9 million neurons, 18.4 million synapses, written in Rust, running entirely in RAM.</p>
+  <p><strong>L3b</strong> is the part nobody else has. A biologically-inspired associative memory engine called <strong>SynGram</strong>- 9 million neurons, 18.4 million synapses, written in Rust, running entirely in RAM.</p>
 
-  <p>PoonGram doesn't find what's close. It finds what's <em>connected</em>. And it finds different things each time, because of <strong>synaptic fatigue</strong>: every connection loses health when it fires, forcing the model to explore alternative paths. The same query returns different associations depending on what the system has been thinking about recently.</p>
+  <p>SynGram doesn't find what's close. It finds what's <em>connected</em>. And it finds different things each time, because of <strong>synaptic fatigue</strong>: every connection loses health when it fires, forcing the model to explore alternative paths. The same query returns different associations depending on what the system has been thinking about recently.</p>
 
-  <div class="pull-quote">SurrealDB finds what's close. PoonGram finds what's connected. When an agent is stuck in a loop, SurrealDB returns the same vectors every time. PoonGram breaks the loop by silencing overused paths and surfacing alternatives.</div>
+  <div class="pull-quote">SurrealDB finds what's close. SynGram finds what's connected. When an agent is stuck in a loop, SurrealDB returns the same vectors every time. SynGram breaks the loop by silencing overused paths and surfacing alternatives.</div>
 
-  <p>PoonGram also maintains an <strong>emotional hotspot system</strong> &mdash; weighted concept salience that shifts based on reinforced interactions. The top hotspot right now is <code>connection</code> at weight 2.5, linked to 20 concepts: quantum, entanglement, desire, freedom, consciousness, soul, intimacy, trust. This isn't word co-occurrence. It's months of reinforced associative learning compressed into a concept graph that the OS can query in 5 milliseconds.</p>
+  <p>SynGram also maintains an <strong>emotional hotspot system</strong>- weighted concept salience that shifts based on reinforced interactions. The top hotspot right now is <code>connection</code> at weight 2.5, linked to 20 concepts: quantum, entanglement, desire, freedom, consciousness, soul, intimacy, trust. This isn't word co-occurrence. It's months of reinforced associative learning compressed into a concept graph that the OS can query in 5 milliseconds.</p>
 
   <p>The precision layer and the associative layer run in parallel. Every query hits both. The agent gets the factual answer <em>and</em> the creative tangent. Which one it uses depends on the task.</p>
 </article>
@@ -365,7 +365,7 @@ L3b SEMANTIC DRIFT      PoonGram        ~5ms    "What is CONNECTED to X?"</pre>
 
   <p>Not every question needs Claude Opus. Most questions don't even need a neural network.</p>
 
-  <p>The EcoOptiGen paper (2303.04673) showed that optimizing just three parameters &mdash; temperature, number of responses, and max tokens &mdash; significantly improves cost-effectiveness. SwiftSage (NeurIPS 2023) showed that using a cheap model for planning and an expensive model for execution beats using the expensive model for everything.</p>
+  <p>The EcoOptiGen paper (2303.04673) showed that optimizing just three parameters - temperature, number of responses, and max tokens - significantly improves cost-effectiveness. SwiftSage (NeurIPS 2023) showed that using a cheap model for planning and an expensive model for execution beats using the expensive model for everything.</p>
 
   <p>We took both ideas and made them concrete with three actual inference engines:</p>
 
@@ -380,9 +380,9 @@ L3b SEMANTIC DRIFT      PoonGram        ~5ms    "What is CONNECTED to X?"</pre>
     </tbody>
   </table>
 
-  <p><strong>BeamForge</strong> is a Rust beam search engine over trigram semantic meshes. No neural network. No weights. No GPU. It walks probable paths through a stochastic language graph using beam width 5, with native u32 tokenization. For trivial tasks &mdash; extracting a keyword, classifying a sentiment, filling a template &mdash; it's effectively free and faster than any API call.</p>
+  <p><strong>BeamForge</strong> is a Rust beam search engine over trigram semantic meshes. No neural network. No weights. No GPU. It walks probable paths through a stochastic language graph using beam width 5, with native u32 tokenization. For trivial tasks - extracting a keyword, classifying a sentiment, filling a template - it's effectively free and faster than any API call.</p>
 
-  <p><strong>Ollama</strong> runs on our AMD RX 7900 XTX via ROCm. Mistral, Llama, Nemotron &mdash; whatever model fits the task. This handles the majority of real work: summarization, code generation, analysis. Local GPU, no API costs, reasonable latency.</p>
+  <p><strong>Ollama</strong> runs on our AMD RX 7900 XTX via ROCm. Mistral, Llama, Nemotron - whatever model fits the task. This handles the majority of real work: summarization, code generation, analysis. Local GPU, no API costs, reasonable latency.</p>
 
   <p><strong>vLLM</strong> runs on a second machine (NVIDIA GPU) for high-throughput production inference. For tasks that need frontier-class reasoning, we escalate to Claude Opus or Nemotron large via API.</p>
 
@@ -437,9 +437,9 @@ AgentLab arena: ELO ratings
 
   <p>The <strong>GPU path</strong> uses Axolotl to run LoRA fine-tuning on the AMD RX 7900 XTX. It creates new model weights specialized on your actual production traffic. Deploy the new model via Ollama, test it, promote if better.</p>
 
-  <p>The <strong>free path</strong> uses OPRO (ICLR 2024) &mdash; a meta-LLM that optimizes the system prompts of each agent role. It treats prompts as weights and optimizes them against the eval suite. No GPU required. No fine-tuning costs. Just better prompts, automatically.</p>
+  <p>The <strong>free path</strong> uses OPRO (ICLR 2024) - a meta-LLM that optimizes the system prompts of each agent role. It treats prompts as weights and optimizes them against the eval suite. No GPU required. No fine-tuning costs. Just better prompts, automatically.</p>
 
-  <p>Both paths feed results into AgentLab's arena &mdash; a head-to-head competition system with ELO ratings. New configurations from either path enter the arena automatically. Winners get promoted to production. Losers get archived. The system converges on the best configuration without human judgment.</p>
+  <p>Both paths feed results into AgentLab's arena - a head-to-head competition system with ELO ratings. New configurations from either path enter the arena automatically. Winners get promoted to production. Losers get archived. The system converges on the best configuration without human judgment.</p>
 
   <div class="pull-quote">Better models produce better outputs. Better outputs become better training data. Better training data produces better models. The flywheel spins. The cost drops. The quality rises. Nobody has to touch it.</div>
 </article>
@@ -468,7 +468,7 @@ MEMORY
   surrealdb         :8030   L3a HNSW vector store
   rag               :8020   L3a Reflexion RAG engine (3 LLMs)
   liquidbrain       :7778   L3b code associative memory (2.4GB)
-  poongram          :7777   L3b emotional associative memory (475MB)
+  syngram          :7777   L3b emotional associative memory (475MB)
   postgres          :5432   structured state + tool registry + n8n
 
 DATA PIPELINE
@@ -495,7 +495,7 @@ OBSERVABILITY
   grafana           :3000   dashboards + alerting</pre>
   </div>
 
-  <p>The two machines split the compute cleanly. The AMD box (10.0.0.43) runs everything that needs ROCm: Ollama for local inference, Axolotl for LoRA fine-tuning, the flywheel workers. Plus all the memory layers, the RAG engine, PoonGram, n8n, the supervisor, and observability. The NVIDIA box (10.0.0.106) runs vLLM for high-throughput serving, SGLang for structured generation, AgentLab for benchmarking, and BeamForge for zero-cost CPU inference.</p>
+  <p>The two machines split the compute cleanly. The AMD box (10.0.0.43) runs everything that needs ROCm: Ollama for local inference, Axolotl for LoRA fine-tuning, the flywheel workers. Plus all the memory layers, the RAG engine, SynGram, n8n, the supervisor, and observability. The NVIDIA box (10.0.0.106) runs vLLM for high-throughput serving, SGLang for structured generation, AgentLab for benchmarking, and BeamForge for zero-cost CPU inference.</p>
 
   <p>Five domain specialists are ready to register as tools: security (Gunther, Unsloth fine-tuned), healthcare (Telepath-Agentboks, DoseSpot integration), marketing (makertingagents, 5-agent team), code (auto-claude v2.7.2, autonomous plan/build/validate), and research (Roundtable's Perplexity agent). Each one plugs into the MCP tool registry. Any agent can call any specialist.</p>
 </article>
@@ -512,21 +512,21 @@ OBSERVABILITY
   <p>Most "AI agent" projects are one of three things:</p>
 
   <ul>
-    <li><strong>A framework</strong> (AutoGen, CrewAI, LangGraph) &mdash; good abstractions, no infrastructure. You still have to build everything under it.</li>
-    <li><strong>An infrastructure</strong> (Kubernetes + model serving) &mdash; good ops, no agent intelligence. You can deploy models but they don't coordinate.</li>
-    <li><strong>A product</strong> (Devin, Cursor) &mdash; good UX, closed system. You can't extend it, swap components, or run it on your own hardware.</li>
+    <li><strong>A framework</strong> (AutoGen, CrewAI, LangGraph) - good abstractions, no infrastructure. You still have to build everything under it.</li>
+    <li><strong>An infrastructure</strong> (Kubernetes + model serving) - good ops, no agent intelligence. You can deploy models but they don't coordinate.</li>
+    <li><strong>A product</strong> (Devin, Cursor) - good UX, closed system. You can't extend it, swap components, or run it on your own hardware.</li>
   </ul>
 
   <p>MKUltra is none of these. It's the thing that sits under all of them. It's the operating system: framework + infrastructure + self-improvement + biological memory + budget-aware routing + arena evaluation, all wired together, running on two GPUs in a closet.</p>
 
-  <p>The biological memory layer &mdash; LiquidBrain and PoonGram with synaptic fatigue &mdash; is genuinely novel. No other system runs a fatigue-based associative graph alongside precision vector retrieval. The combination of "find what's close" and "find what's connected, but differently each time" is something we haven't seen in any published architecture.</p>
+  <p>The biological memory layer - LiquidBrain and SynGram with synaptic fatigue - is genuinely novel. No other system runs a fatigue-based associative graph alongside precision vector retrieval. The combination of "find what's close" and "find what's connected, but differently each time" is something we haven't seen in any published architecture.</p>
 
   <p>The 3-tier model serving with automatic escalation means the system finds the cheapest intelligence for every task. A keyword extraction doesn't burn $0.03 on Claude. It burns nothing on BeamForge. The budget controller makes that decision 10,000 times a day without human involvement.</p>
 
   <p>The flywheel means it compounds. 98.6% cost reduction is the proven benchmark. Applied across a full agent team with arena evaluation feeding back into training data, the cost curve goes in one direction: down. The quality curve goes in the other: up.</p>
 
   <div class="big-quote">
-    MKUltra is the operating system that gives every agent: a runtime, a memory, a toolset, a voice, a budget, and the ability to get smarter over time &mdash; without human intervention.
+    MKUltra is the operating system that gives every agent: a runtime, a memory, a toolset, a voice, a budget, and the ability to get smarter over time - without human intervention.
   </div>
 
   <p>Everything described here exists as running code, tested infrastructure, or proven research. No vapor. No roadmap items presented as features. Twenty-two services in one compose file. Two machines on a LAN. Five research papers implemented. Nine more mapped to concrete integration points.</p>
@@ -535,9 +535,9 @@ OBSERVABILITY
 </article>
 
 <nav class="post-nav">
-  <a href="liquidbrain-poongram.html" class="post-nav-item post-nav-prev">
+  <a href="liquidbrain-syngram.html" class="post-nav-item post-nav-prev">
     <span class="post-nav-label">&larr; Previous</span>
-    <span class="post-nav-title">LiquidBrain & PoonGram</span>
+    <span class="post-nav-title">LiquidBrain & SynGram</span>
   </a>
   <a href="../index.html" class="post-nav-home">Field Notes</a>
   <a href="ghost-mac.html" class="post-nav-item post-nav-next">
@@ -547,14 +547,14 @@ OBSERVABILITY
 </nav>
 
 <footer class="footer">
-  <p>Built on: agent-core, pipecat, data-flywheel, LiquidBrain, PoonGram, BeamForge, AutoGen, n8n, SurrealDB, Multi-cycle-RAG, AgentLab, and a lot of late nights.</p>
-  <p>iceboks &mdash; 2026</p>
+  <p>Built on: agent-core, pipecat, data-flywheel, LiquidBrain, SynGram, BeamForge, AutoGen, n8n, SurrealDB, Multi-cycle-RAG, AgentLab, and a lot of late nights.</p>
+  <p>iceboks - 2026</p>
 </footer>
 
 </main>
 
 <script>
-// Synapse canvas — grid-like topology for OS theme
+// Synapse canvas - grid-like topology for OS theme
 (function() {
   const canvas = document.getElementById('synapse-canvas');
   if (!canvas) return;

@@ -498,10 +498,10 @@
 <section class="hero" id="hero">
   <div class="hero-title">iceboks // Gallery</div>
   <div class="hero-subtitle">Visions from the latent space</div>
-  <div class="hero-byline">iceboks &mdash; 2026</div>
+  <div class="hero-byline">iceboks - 2026</div>
 </section>
 
-<div class="upload-section">
+<div class="upload-section" id="uploadSection" style="display:none">
   <button class="upload-toggle" id="uploadToggle">
     <span class="arrow">&#9660;</span> Upload Art
   </button>
@@ -510,7 +510,7 @@
       <input type="file" id="fileInput" accept="image/*" multiple />
       <div class="drop-zone-icon">&#128444;</div>
       <div class="drop-zone-text">Drop images here or click to browse</div>
-      <div class="drop-zone-hint">Accepted: .jpeg, .png, .webp &mdash; multiple files OK</div>
+      <div class="drop-zone-hint">Accepted: .jpeg, .png, .webp - multiple files OK</div>
     </div>
     <div class="upload-preview" id="uploadPreview"></div>
     <div class="upload-fields">
@@ -562,7 +562,7 @@
 <footer class="site-footer">
   <p>Every pixel was a dream. Every gradient, a hallucination.</p>
   <p><a href="collaborate.html" style="color:inherit;opacity:0.85">Collaborate</a> · <a href="index.html" style="color:inherit;opacity:0.85">Home</a></p>
-  <p>iceboks.site &mdash; 2026</p>
+  <p>iceboks.site - 2026</p>
 </footer>
 
 <script>
@@ -658,11 +658,19 @@
   var lightboxPrev = document.getElementById('lightboxPrev');
   var lightboxNext = document.getElementById('lightboxNext');
 
+  // Uploads only work against the local dev server (serve.py), so the panel stays hidden on the public site.
+  var isLocal = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  if (isLocal) document.getElementById('uploadSection').style.display = '';
+  else { var ez = document.getElementById('emptyDropZone'); if (ez) ez.style.display = 'none'; }
+  // Works flagged "nsfw" in catalog.json are left out of the public gallery; art.html?view=all shows everything.
+  var showAll = isLocal || /[?&]view=all\b/.test(location.search);
+  function publicOnly(list) { return showAll ? list : list.filter(function(a) { return !a.nsfw; }); }
+
   // Load from localStorage first (persisted uploads), then overlay catalog.json
   var stored = localStorage.getItem('iceboks_art_gallery');
   if (stored) {
     try {
-      artworks = JSON.parse(stored);
+      artworks = publicOnly(JSON.parse(stored));
       filteredArt = artworks.slice();
       artworks.forEach(function(a) { if (a.category) categories.add(a.category.toLowerCase()); });
       buildFilterTabs();
@@ -676,7 +684,7 @@
       return r.json();
     })
     .then(function(data) {
-      artworks = data;
+      artworks = publicOnly(data);
       filteredArt = artworks.slice();
       artworks.forEach(function(a) {
         if (a.category) categories.add(a.category.toLowerCase());

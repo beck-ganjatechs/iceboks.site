@@ -3,11 +3,11 @@
 <head>
 <link rel="icon" href="../favicon.ico" type="image/x-icon">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="alternate" type="application/rss+xml" title="iceboks — Field Notes" href="../feed.xml">
+<link rel="alternate" type="application/rss+xml" title="iceboks - Field Notes" href="../feed.xml">
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Claims Removed Pending Real Implementation — iceboks</title>
+<title>Claims Removed Pending Real Implementation - iceboks</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Code+Pro:wght@400;600&family=Inter:wght@300;400;600;700;800&display=swap');
 
@@ -736,7 +736,7 @@
 <section class="hero" id="hero">
   <div class="hero-title">Claims Removed<br>Pending Real<br>Implementation</div>
   <div class="hero-subtitle">I shipped an AI operating system that claimed eBPF observability, Landlock sandboxing, and a self-healing RAG log analyzer. Then I read my own README.</div>
-  <div class="hero-byline">iceboks &mdash; 2026 &middot; ~7 min read</div>
+  <div class="hero-byline">iceboks - 2026 &middot; ~7 min read</div>
   <div class="hero-scroll">Scroll</div>
 </section>
 
@@ -778,7 +778,7 @@
   <p>Here is what v1.0.0 told you it was, verbatim from the file I deleted:</p>
 
   <div class="code-block">
-    <div class="code-block-header">README.md &mdash; v1.0.0, since removed</div>
+    <div class="code-block-header">README.md - v1.0.0, since removed</div>
     <pre># CognitiveOS - The Cognitive Operating System
 
 ### Core Components
@@ -818,11 +818,11 @@
   <p>The refactor deleted the entire architecture section. Every capability that didn&rsquo;t exist got cut out of the README and moved into <code>ROADMAP.md</code>, which is where an intention is supposed to live. The security bullets didn&rsquo;t get softened or hedged into &ldquo;planned eBPF integration.&rdquo; They got removed, and the status table grew a new row that says, in plain text:</p>
 
   <div class="code-block">
-    <div class="code-block-header">README.md &mdash; current</div>
+    <div class="code-block-header">README.md - current</div>
     <pre>| eBPF/Landlock | ❌ Not implemented | Claims removed pending real impl |</pre>
   </div>
 
-  <p>I want to be precise about why that row is there instead of just deleting the line and moving on. A silently removed claim is still a lie, just a covered-up one &mdash; anybody who read v1.0.0 walked away believing something false, and quietly editing the page doesn&rsquo;t reach them. Leaving a row that says <em>I claimed this, it wasn&rsquo;t true, here&rsquo;s the correction</em> is the only version that respects the reader who got there first.</p>
+  <p>I want to be precise about why that row is there instead of just deleting the line and moving on. A silently removed claim is still a lie, just a covered-up one - anybody who read v1.0.0 walked away believing something false, and quietly editing the page doesn&rsquo;t reach them. Leaving a row that says <em>I claimed this, it wasn&rsquo;t true, here&rsquo;s the correction</em> is the only version that respects the reader who got there first.</p>
 
   <p>It costs nothing but the ego, and the ego was the problem.</p>
 </article>
@@ -837,14 +837,14 @@
 
   <p>Here&rsquo;s the thing that surprised me: with the fiction cut away, what remained was still good.</p>
 
-  <p><strong>Tool calling that works.</strong> <code>ollama-cli</code> drives Ollama&rsquo;s <code>/api/chat</code> through a real function-calling loop, with actual system tools behind it &mdash; <code>file_list</code>, <code>file_read</code>, <code>proc_list</code>, <code>proc_kill</code> (with PID validation, because an LLM with an unvalidated kill is a bad afternoon), <code>service_status</code>, <code>service_restart</code>, <code>log_read</code>.</p>
+  <p><strong>Tool calling that works.</strong> <code>ollama-cli</code> drives Ollama&rsquo;s <code>/api/chat</code> through a real function-calling loop, with actual system tools behind it -<code>file_list</code>, <code>file_read</code>, <code>proc_list</code>, <code>proc_kill</code> (with PID validation, because an LLM with an unvalidated kill is a bad afternoon), <code>service_status</code>, <code>service_restart</code>, <code>log_read</code>.</p>
 
   <div class="code-block">
     <div class="code-block-header">the actual interface</div>
     <pre>ollama-cli -m qwen3:0.6b -p "Check if nginx is running" --tools</pre>
   </div>
 
-  <p><strong>A real intent router.</strong> LLM-based classification, local, small model, with rule-based fallback when the model is unavailable or unsure. Not &ldquo;zero-latency&rdquo; &mdash; that was marketing &mdash; but genuinely fast and genuinely LLM-driven.</p>
+  <p><strong>A real intent router.</strong> LLM-based classification, local, small model, with rule-based fallback when the model is unavailable or unsure. Not &ldquo;zero-latency&rdquo; - that was marketing - but genuinely fast and genuinely LLM-driven.</p>
 
   <p><strong>A real MCP server.</strong> Full JSON-RPC over stdio, spec-compliant: <code>initialize</code>, <code>tools/list</code>, <code>tools/call</code>. Which means the OS&rsquo;s tools are reachable by any external agent that speaks MCP, and that turned out to be the most useful thing in the repo.</p>
 
@@ -864,13 +864,13 @@
   <p>Four commits in two days, and they tell a story about small models that no benchmark will:</p>
 
   <ul class="opt-list">
-    <li><strong>smollm2:135m</strong> &mdash; the dream. 135 million parameters doing intent classification at the speed of a function call. Too small to be reliable.</li>
-    <li><strong>qwen2.5:0.5b</strong> &mdash; &ldquo;reliable classification.&rdquo; A commit message written with relief.</li>
-    <li><strong>qwen3:0.6b</strong> &mdash; better performance <em>and</em> reliability for a hundred million more parameters.</li>
-    <li><strong>Hybrid</strong> &mdash; stop choosing. Local <code>qwen3:0.6b</code> as the micro model for fast classification, remote <code>glm.iceboks-tools</code> on the big box for anything that needs to actually think.</li>
+    <li><strong>smollm2:135m</strong>- the dream. 135 million parameters doing intent classification at the speed of a function call. Too small to be reliable.</li>
+    <li><strong>qwen2.5:0.5b</strong>- &ldquo;reliable classification.&rdquo; A commit message written with relief.</li>
+    <li><strong>qwen3:0.6b</strong>- better performance <em>and</em> reliability for a hundred million more parameters.</li>
+    <li><strong>Hybrid</strong>- stop choosing. Local <code>qwen3:0.6b</code> as the micro model for fast classification, remote <code>glm.iceboks-tools</code> on the big box for anything that needs to actually think.</li>
   </ul>
 
-  <p>That ladder is the whole practical lesson of local agentic systems. The router doesn&rsquo;t need to be smart, it needs to be <em>consistent</em> &mdash; a 135M model that&rsquo;s brilliant 70% of the time is worse than a 600M model that&rsquo;s boring every time, because an inconsistent router poisons everything downstream and you debug the wrong layer for a week.</p>
+  <p>That ladder is the whole practical lesson of local agentic systems. The router doesn&rsquo;t need to be smart, it needs to be <em>consistent</em>- a 135M model that&rsquo;s brilliant 70% of the time is worse than a 600M model that&rsquo;s boring every time, because an inconsistent router poisons everything downstream and you debug the wrong layer for a week.</p>
 
   <p>And once you split micro from primary, the size question dissolves. Small model at the door. Big model in the back. The door doesn&rsquo;t need to be a philosopher.</p>
 </article>
@@ -885,9 +885,9 @@
 
   <p>The part I didn&rsquo;t expect to be the hardest: making it a <em>real</em> distribution.</p>
 
-  <p><code>cognitiveos-1.0.0-x86_64.iso</code> &mdash; 766 megabytes. Live RAM boot, so the whole system runs out of memory once it&rsquo;s up. BSPWM desktop with 18 themes, polybar, eww widgets, because an OS you don&rsquo;t want to look at is an OS you don&rsquo;t boot. And a GUI installer, so persisting it to disk is a double-click instead of a wiki page.</p>
+  <p><code>cognitiveos-1.0.0-x86_64.iso</code>- 766 megabytes. Live RAM boot, so the whole system runs out of memory once it&rsquo;s up. BSPWM desktop with 18 themes, polybar, eww widgets, because an OS you don&rsquo;t want to look at is an OS you don&rsquo;t boot. And a GUI installer, so persisting it to disk is a double-click instead of a wiki page.</p>
 
-  <p>Writing an ISO forces a kind of honesty that a Docker image lets you dodge. A container inherits your machine&rsquo;s assumptions &mdash; your kernel, your network, your half-configured daemons, the seventeen things you installed once and forgot. An ISO boots on cold metal that has never met you.</p>
+  <p>Writing an ISO forces a kind of honesty that a Docker image lets you dodge. A container inherits your machine&rsquo;s assumptions - your kernel, your network, your half-configured daemons, the seventeen things you installed once and forgot. An ISO boots on cold metal that has never met you.</p>
 
   <div class="pull-quote">Every convenient lie you told yourself about your own environment gets audited by a machine that has never met you.</div>
 </article>
@@ -904,11 +904,11 @@
 
   <p>The scheduler is still rule-based with LLM integration planned. Log analysis still greps and doesn&rsquo;t reason. eBPF and Landlock are still not there, and the row says so.</p>
 
-  <p>That table is a less exciting document than the one I deleted. It is also the only version anyone could build on, because it&rsquo;s the only version where the ✅ means something. A status table where everything is green carries no information at all &mdash; it&rsquo;s a mood board. The ❌ is what makes the ✅ legible.</p>
+  <p>That table is a less exciting document than the one I deleted. It is also the only version anyone could build on, because it&rsquo;s the only version where the ✅ means something. A status table where everything is green carries no information at all - it&rsquo;s a mood board. The ❌ is what makes the ✅ legible.</p>
 
   <p>I&rsquo;ve now hit this same wall from three directions. A memory bus whose docs said <em>Not Started</em> while hundreds of lines of it ran in production. A brain that booted empty every morning behind a green healthcheck. And an operating system whose README described its own roadmap in the past tense.</p>
 
-  <p>Same failure every time, and it&rsquo;s never the code. It&rsquo;s the distance between the description and the thing. Code drifts from its documentation the way a story drifts from an event &mdash; not by lying, but by getting told a few too many times by someone who was there.</p>
+  <p>Same failure every time, and it&rsquo;s never the code. It&rsquo;s the distance between the description and the thing. Code drifts from its documentation the way a story drifts from an event - not by lying, but by getting told a few too many times by someone who was there.</p>
 
   <p>The fix isn&rsquo;t discipline. It&rsquo;s making the gap <em>visible</em>: a health endpoint that names its fallback, a corpus count that reports low, a status table with an ❌ in it that you have to look at every time you open the repo.</p>
 
@@ -931,7 +931,7 @@
   <p>Base: Alpine Linux &middot; Live RAM boot &middot; BSPWM + polybar + eww &middot; 18 themes &middot; GUI installer</p>
   <p>AIOS: <code>ollama-cli</code> tool loop &middot; <code>aios-router</code> &middot; <code>aios-mcp-server.py</code> (JSON-RPC/stdio) &middot; AetherShell &middot; <code>common.sh</code></p>
   <p>Models: <code>qwen3:0.6b</code> local micro &rarr; <code>glm.iceboks-tools</code> remote primary</p>
-  <p>ISO: <code>cognitiveos-1.0.0-x86_64.iso</code> &mdash; 766 MB. Status: 6 done, 2 partial, 1 honestly missing.</p>
+  <p>ISO: <code>cognitiveos-1.0.0-x86_64.iso</code>- 766 MB. Status: 6 done, 2 partial, 1 honestly missing.</p>
 </footer>
 
 </main>
